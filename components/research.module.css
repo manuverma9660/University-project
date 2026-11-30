@@ -5,9 +5,14 @@
 .pendingMenuItem small { flex-shrink: 0; margin-top: 2px; padding: 2px 6px; border-radius: 4px; background: #f3f3f7; color: #737386; font-size: 9px; white-space: nowrap; }
 .page { background: #fff; color: #526079; font-family: Arial, Helvetica, sans-serif; }
 .page p { text-wrap: pretty; }
-.hero { position: relative; isolation: isolate; display: flex; min-height: 435px; align-items: center; overflow: hidden; background: #10283f; color: #fff; }
-.hero::after,.recordHero::after { position:absolute; z-index:0; inset:0; background:linear-gradient(90deg,#10283ff5,#10283fe6 35%,#10283f5c); content:""; }
-.heroContent { position:relative; z-index:2; padding-block:40px 55px; }
+.hero,.recordHero { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:560px; align-items:stretch; overflow:hidden; background:#10283f; color:#fff; }
+.hero::before,.hero::after,.recordHero::before,.recordHero::after { position:absolute; right:0; bottom:-1px; left:0; width:100%; pointer-events:none; content:""; }
+.hero::before,.recordHero::before { z-index:3; height:74px; background:#d71920; clip-path:polygon(0 25%,12% 37%,25% 62%,38% 86%,52% 100%,68% 95%,82% 76%,100% 43%,100% 100%,0 100%); }
+.hero::after,.recordHero::after { z-index:4; height:68px; background:#fff; clip-path:polygon(0 28%,12% 40%,25% 65%,38% 89%,52% 100%,68% 95%,82% 76%,100% 43%,100% 100%,0 100%); }
+.heroImage { position:relative; grid-column:2; grid-row:1; min-width:0; min-height:560px; overflow:hidden; }
+.heroImage::after { position:absolute; inset:0; background:linear-gradient(270deg,transparent 50%,#10283f 100%); content:""; }
+.heroImage img { object-fit:cover; }
+.heroContent,.recordHeroContent { position:relative; z-index:2; grid-column:1; grid-row:1; align-self:center; justify-self:end; width:min(620px,100%); margin:0; padding:58px 30px 88px clamp(24px,5vw,74px); box-sizing:border-box; }
 .breadcrumb { display: inline-flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; color: #d7e5ef; font-size: 12px; }
 .breadcrumb > span { color: #93a8ba; }
 .page .eyebrow { margin: 0 0 15px; color: #E5232B; font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
@@ -47,8 +52,7 @@
 .subjectGrid > a { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 20px; border: 1px solid #e0e4ed; border-radius: 8px; background: #fff; color: #1e2c46; font-size: 13px; font-weight: 600; }
 .subjectGrid > a:hover { border-color: #E5232B; }
 .subjectGrid > a > span { color: #E5232B; }
-.recordHero { position: relative; isolation: isolate; display: flex; min-height: 385px; align-items: center; overflow: hidden; padding-block: 45px 55px; background: #10283f; color: white; }
-.recordHeroContent { position:relative; z-index:2; }
+.recordHero { min-height:560px; }
 .recordHeroContent > p:not(.eyebrow) { max-width: 620px; margin: 20px 0 0; font-size: 16px; line-height: 1.7; text-wrap: pretty; }
 .records { display: grid; gap: 20px; padding-block: 55px 30px; }
 .record { padding: 28px; border: 1px solid #e0e4ed; border-radius: 10px; }
@@ -91,13 +95,13 @@
   .topicContact { align-items: stretch; flex-direction: column; padding: 24px; gap: 20px; }
   .steps { gap: 15px; }
   .steps li { padding-right: 0; }
-  .hero { min-height: 390px; }
-  .hero > img { object-position: 65% center; }
-  .hero::after { background: #10283fd9; }
-  .recordHero { min-height: 420px; }
+  .hero,.recordHero { grid-template-columns:minmax(0,1fr); min-height:0; }
+  .hero::before,.recordHero::before { height:46px; }
+  .hero::after,.recordHero::after { height:40px; }
+  .heroImage { grid-column:1; grid-row:2; min-height:270px; }
+  .heroImage::after { background:linear-gradient(0deg,transparent 55%,#10283f 100%); }
+  .heroContent,.recordHeroContent { grid-column:1; grid-row:1; justify-self:stretch; width:100%; max-width:none; padding:44px 22px 36px; }
   .recordHeroContent > p:not(.eyebrow) { max-width: min(100%, 520px); font-size: 15px; }
-  .recordHero > img { object-position: 65% center; }
-  .recordHero::after { background: linear-gradient(90deg,#10283fee 0%,#10283fdc 64%,#10283fa6 100%); }
   .heroContent { padding-block: 30px 40px; }
   .heroDescription { font-size: 15px; }
   .directory { grid-template-columns: minmax(0, 1fr); padding-block: 45px; }

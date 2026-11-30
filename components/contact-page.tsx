@@ -17,20 +17,25 @@ const admissionsPhone = "+91 7696614978";
 export function ContactPage() {
   return <main id="main-content" className={styles.page}>
     <section className={styles.hero}>
-      <Image src="/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" alt="ITHS faculty member speaking with students during a campus laboratory visit" fill priority sizes="100vw" />
+      <div className={styles.heroImage} aria-label="ITHS partner campuses">
+        {campuses.map((campus, index) => <Link className={styles.heroCampusCard} href={campus.map} target="_blank" rel="noreferrer" aria-label={`View ${campus.title} on Google Maps`} key={campus.title}>
+          <Image src={campus.image} alt={`${campus.partner} campus`} fill priority={index === 0} sizes="(max-width:760px) 50vw, 23vw" />
+          <span className={styles.heroCampusShade} aria-hidden="true" />
+          <span className={styles.heroCampusLabel}><small>ITHS CAMPUS 0{index + 1}</small><strong>{campus.title.replace(" Campus", "")}</strong></span>
+        </Link>)}
+      </div>
       <div className={styles.heroShade} />
       <div className={styles.heroInner}>
-        <p className={styles.eyebrow}>Contact Us</p>
-        <h1>Contact Us</h1>
-        <p>Have questions? Reach out for admissions inquiries, career counseling, or any information about ITHS.</p>
-        <div className={styles.heroActions}><a href={`tel:${admissionsPhone}`}>Call Now <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></a><Link href="#send-message">Send us a Message <span aria-hidden="true"><SiteIcon name="arrowDown" /></span></Link></div>
+        <p className={styles.eyebrow}>Contact ITHS</p>
+        <h1>Let’s plan your next step.</h1>
+        <p>Talk with our team about programmes, eligibility, fees or the campus that suits you.</p>
+        <div className={styles.heroActions}><a href={`tel:${admissionsPhone}`}>Call admissions <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></a><Link href="#send-message">Send an enquiry <span aria-hidden="true"><SiteIcon name="arrowDown" /></span></Link></div>
       </div>
-      <span className={styles.heroNote}>Contact the right campus directly</span>
     </section>
 
     <section className={styles.quickSection} aria-label="Contact options">
       <div className={styles.container}>
-        <div className={styles.sectionHeading}><p className={styles.eyebrow}>Get in Touch</p><h2>Get in Touch</h2></div>
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Contact options</p><h2>Choose how to reach us</h2></div><p>For course and admission questions, call, email or message the admissions team.</p></div>
         <div className={styles.contactCards}>
           <a href={`tel:${admissionsPhone}`}><span className={styles.contactIcon} aria-hidden="true"><SiteIcon name="phone" /></span><span><small>Phone</small><strong>+91 7696614978</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
           <a href="https://wa.me/917696614978" target="_blank" rel="noreferrer"><span className={`${styles.contactIcon} ${styles.whatsapp}`} aria-hidden="true"><SiteIcon name="chat" /></span><span><small>WhatsApp</small><strong>Chat with us instantly</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
@@ -42,14 +47,14 @@ export function ContactPage() {
 
     <section className={styles.messageSection} id="send-message">
       <div className={`${styles.container} ${styles.messageLayout}`}>
-        <div className={styles.messageIntro}><p className={styles.eyebrow}>Contact Us</p><h2>Get in Touch</h2><p>Have questions? Reach out for admissions inquiries, career counseling, or any information about ITHS.</p><div className={styles.responseNote}><span aria-hidden="true"><SiteIcon name="clock" /></span><p><strong>Office Hours</strong><br />Mon-Sat: 9AM-6PM</p></div><p className={styles.disclaimer}>This form is a local preview and does not send or store your details. For an official response, call or email the admissions team.</p></div>
-        <div className={styles.formCard}><h2>Send us a Message</h2><AdmissionEnquiryForm variant="contact" /></div>
+        <div className={styles.messageIntro}><p className={styles.eyebrow}>Send a message</p><h2>Tell us what you’re looking for.</h2><p>Share your programme and campus preference, and include the question you’d like admissions to answer.</p><div className={styles.responseNote}><span aria-hidden="true"><SiteIcon name="arrowRight" /></span><p><strong>Helpful details</strong><br />Your qualification, programme and preferred campus help us understand your enquiry.</p></div><p className={styles.disclaimer}>This form is a local preview; it does not send or store your details. For an official response, call or email admissions.</p></div>
+        <div className={styles.formCard}><div className={styles.formHeading}><div><p className={styles.eyebrow}>Admissions enquiry</p><h2>How can we help?</h2></div><span>Programme · campus · question</span></div><AdmissionEnquiryForm variant="contact" /></div>
       </div>
     </section>
 
     <section className={styles.campusSection}>
       <div className={styles.container}>
-        <div className={styles.campusHeading}><div><p className={styles.eyebrow}>Four campus locations</p><h2>Find your nearest ITHS campus.</h2></div><p>Contact your campus to ask about local programmes and visit information.</p></div>
+        <div className={styles.campusHeading}><div><p className={styles.eyebrow}>Four campus locations</p><h2>Contact a campus directly.</h2></div><p>Ask about local programmes, campus facilities or arranging a visit. Programme availability varies by location.</p></div>
         <div className={styles.campusGrid}>{campuses.map(campus => <article className={styles.campusCard} key={campus.title}>
           <Link className={styles.campusImage} href={campus.map} target="_blank" rel="noreferrer" aria-label={`Find ${campus.title} campus on Google Maps`}><Image src={campus.image} alt={`${campus.partner} campus at ${campus.title}`} fill sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,25vw" /></Link>
           <div className={styles.campusBody}><p className={styles.eyebrow}>ITHS campus</p><h3>{campus.title}</h3><p>{campus.partner}</p><a href={`tel:${campus.phone.replaceAll(" ", "")}`}>{campus.phone}</a><Link className={styles.mapLink} href={campus.map} target="_blank" rel="noreferrer">View map <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link></div>

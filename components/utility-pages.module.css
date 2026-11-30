@@ -3,8 +3,9 @@
 .page h1, .page h2, .page h3 { margin: 0; color: #102748; font-family: inherit; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
 .page h2 { font-size: clamp(26px, 3vw, 35px); }
 .page h3 { font-size: 21px; }
-.hero { position:relative; isolation:isolate; display:flex; min-height:320px; align-items:center; overflow:hidden; padding-block:65px; background:#102748; text-align:left; }
-.heroShade { position:absolute; z-index:0; inset:0; background:radial-gradient(circle at 78% 50%,#648ab52a 0,transparent 35%),linear-gradient(90deg,#102748f5 0%,#102748dc 55%,#10274886 100%); }
+.hero { position:relative; isolation:isolate; display:flex; min-height:360px; align-items:center; overflow:hidden; padding-block:65px; background:#102748; text-align:left; }
+.heroImage { position:absolute; z-index:-2; inset:0; object-fit:cover; }
+.heroShade { position:absolute; z-index:0; inset:0; background:linear-gradient(90deg,#102748f5 0%,#102748e8 38%,#1027489e 66%,#10274866 100%); }
 .hero > .container { position:relative; z-index:2; }
 .hero h1 { color: #fff; font-size: clamp(34px, 4vw, 50px); }
 .eyebrow { margin: 0 0 15px; color: #ff8c96; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -42,6 +43,7 @@
 .page a:focus-visible, .page summary:focus-visible { outline: 3px solid #cf1420; outline-offset: 4px; }
 @media (max-width: 760px) {
   .hero { padding-block: 45px; }
+  .heroShade { background:linear-gradient(90deg,#102748ed 0%,#102748d9 64%,#102748a8 100%); }
   .container { width: calc(100% - 40px); }
   .section { padding-block: 40px; }
   .posts, .workGrid { grid-template-columns: minmax(0, 1fr); }
@@ -75,29 +77,35 @@
 .workFeature p:last-child { color:#e2e9f3; }
 @media (max-width:760px) { .faqFeature { grid-template-columns:1fr; padding:18px; } .faqImage { min-height:190px; } .workFeature { min-height:250px; padding:22px; } }
 .wellnessHero { position:relative; isolation:isolate; display:flex; min-height:510px; align-items:center; overflow:hidden; padding:70px max(24px,calc((100vw - 1100px)/2)); background:#102345; }
-.wellnessHeroShade { position:absolute; z-index:0; inset:0; background:radial-gradient(circle at 80% 50%,#7ed7c31c 0,transparent 36%),linear-gradient(90deg,#102345f5 0%,#102345e8 48%,#102345ae 100%); }
-.wellnessHeroContent { position:relative; z-index:2; width:min(620px,60%); }
+.wellnessHeroShade { position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(90deg,#102345 0%,#102345 40%,#102345c9 51%,#10234535 60%,transparent 69%); }
+.wellnessHeroArt { position:absolute; z-index:0; top:50%; right:max(24px,calc((100vw - 1100px)/2)); width:min(46vw,650px); height:clamp(320px,30vw,430px); overflow:hidden; border:1px solid #ffffff25; border-radius:22px; background:#102345; box-shadow:0 24px 60px #06132c40; transform:translateY(-50%); }
+.wellnessHeroArt img { object-fit:cover; object-position:right center; }
+.wellnessHeroContent { position:relative; z-index:2; width:min(620px,56%); }
 .wellnessHeroContent h1 { color:#fff; font-size:clamp(38px,5vw,62px); letter-spacing:-.04em; line-height:1.08; }
 .wellnessHeroContent > p:not(.eyebrow) { margin:20px 0 27px; color:#e3ecf6; font-size:17px; }
-.wellnessHeroTag { position:absolute; z-index:2; right:max(24px,calc((100vw - 1100px)/2)); bottom:42px; color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-.wellnessSection { padding-block:74px 88px; }
-.wellnessHeading { max-width:720px; margin:0 auto 38px; text-align:center; }
-.wellnessHeading h2 { font-size:clamp(29px,3.5vw,42px); }
-.wellnessHeading > p:last-child { margin-top:14px; }
-.wellnessCards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-.wellnessCards article { min-height:245px; padding:27px; border:1px solid #e0e7ef; border-radius:15px; background:linear-gradient(155deg,#f8fbfd,#f0f5f6); }
-.wellnessCards article > p:first-of-type { margin:23px 0 8px; color:#b71925; font-size:10px; font-weight:800; letter-spacing:.13em; }
+.wellnessSection { padding-block:78px 92px; }
+.wellnessHeading { max-width:750px; margin:0 auto 40px; text-align:center; }
+.wellnessHeading .eyebrow { color:#cf1420; }
+.wellnessHeading h2 { font-size:clamp(30px,3.5vw,43px); letter-spacing:-.035em; }
+.wellnessHeading > p:last-child { max-width:700px; margin:15px auto 0; color:#536079; font-size:16px; line-height:1.75; }
+.wellnessCards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.wellnessCards article { min-height:270px; padding:29px; border:1px solid #dfe7f0; border-radius:18px; background:#fff; box-shadow:0 13px 32px #1023450a; transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
+.wellnessCards article:hover { transform:translateY(-4px); border-color:#c7d5e6; box-shadow:0 18px 38px #10234515; }
+.wellnessCards article > p:first-of-type { margin:23px 0 9px; color:#cf1420; font-size:10px; font-weight:800; letter-spacing:.14em; }
+.wellnessCards article > p:first-of-type span { color:#9aa7b8; }
 .wellnessCards h3 { font-size:22px; }
-.wellnessCards article > p:last-child { margin:11px 0 0; font-size:14px; line-height:1.7; }
-.wellnessIcon { display:grid; width:48px; height:48px; place-items:center; border-radius:50%; background:#dff2ed; color:#176b64; font-size:25px; font-weight:700; }
-.wellnessCards article:nth-child(2) .wellnessIcon { background:#fff0db; color:#9b5d15; }
-.wellnessCards article:nth-child(3) .wellnessIcon { background:#ffe6e8; color:#be2f47; }
-.wellnessFeature { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:42px; margin-top:60px; padding:26px; border-radius:18px; background:#f4f6f9; }
-.wellnessFeatureImage { position:relative; min-height:320px; overflow:hidden; border-radius:13px; }
+.wellnessCards article > p:last-child { margin:11px 0 0; color:#5c6880; font-size:14px; line-height:1.75; }
+.wellnessIcon { display:grid; width:50px; height:50px; place-items:center; border:1px solid #f3d6d9; border-radius:15px; background:#fff0f1; color:#cf1420; font-size:22px; }
+.wellnessCards article:nth-child(2) .wellnessIcon { border-color:#dbe6f3; background:#eff5fc; color:#234c7c; }
+.wellnessCards article:nth-child(3) .wellnessIcon { border-color:#d7e9e4; background:#edf7f4; color:#267467; }
+.wellnessFeature { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:clamp(28px,4vw,52px); margin-top:64px; padding:28px; border:1px solid #dfe7f0; border-radius:22px; background:#fff; box-shadow:0 14px 34px #1023450a; }
+.wellnessFeatureImage { position:relative; min-height:340px; overflow:hidden; border-radius:16px; background:#e1e8f0; }
 .wellnessFeatureImage img { object-fit:cover; }
-.wellnessFeature h2 { font-size:clamp(27px,3vw,36px); }
-.wellnessFeature p:not(.eyebrow) { margin:15px 0 18px; }
-.wellnessNote { display:flex; align-items:center; justify-content:space-between; gap:25px; margin-top:22px; padding:30px; border-radius:16px; background:#102345; }
-.wellnessNote h2 { color:#fff; font-size:27px; }
-.wellnessNote p:not(.eyebrow) { max-width:680px; margin:11px 0 0; color:#dce6f5; }
-@media(max-width:760px) { .wellnessHero { min-height:470px; padding:48px 22px 86px; } .wellnessHeroContent { width:min(100%,580px); } .wellnessHeroShade { background:linear-gradient(90deg,#102345ed 0%,#102345d9 60%,#10234572 100%); } .wellnessHeroTag { right:22px; bottom:25px; font-size:9px; } .wellnessSection { padding-block:48px 58px; } .wellnessCards,.wellnessFeature { grid-template-columns:1fr; } .wellnessFeature { gap:22px; padding:18px; } .wellnessFeatureImage { min-height:230px; } .wellnessNote { align-items:stretch; flex-direction:column; padding:23px; } }
+.wellnessFeature h2 { max-width:440px; font-size:clamp(28px,3vw,38px); letter-spacing:-.035em; }
+.wellnessFeature .eyebrow { color:#cf1420; }
+.wellnessFeature p:not(.eyebrow) { margin:16px 0 19px; color:#536079; line-height:1.75; }
+.wellnessNote { display:flex; align-items:center; justify-content:space-between; gap:25px; margin-top:22px; padding:32px; border-left:4px solid #d71920; border-radius:16px; background:#102345; box-shadow:0 14px 32px #10234518; }
+.wellnessNote h2 { color:#fff; font-size:clamp(23px,2.5vw,29px); }
+.wellnessNote .eyebrow { color:#9fd8d0; }
+.wellnessNote p:not(.eyebrow) { max-width:680px; margin:11px 0 0; color:#dce6f5; line-height:1.7; }
+@media(max-width:760px) { .wellnessHero { min-height:0; align-items:stretch; flex-direction:column; padding:48px 22px 36px; } .wellnessHeroContent { width:100%; } .wellnessHeroShade { background:linear-gradient(180deg,#102345 0%,#102345 58%,#10234566 72%,transparent 84%); } .wellnessHeroArt { position:relative; top:auto; right:auto; width:100%; height:230px; margin-top:30px; border-radius:15px; transform:none; } .wellnessHeroArt img { object-position:right center; } .wellnessSection { padding-block:48px 58px; } .wellnessCards,.wellnessFeature { grid-template-columns:1fr; } .wellnessFeature { gap:22px; padding:18px; } .wellnessFeatureImage { min-height:230px; } .wellnessNote { align-items:stretch; flex-direction:column; padding:23px; } }
