@@ -37,7 +37,15 @@ export const navigation: NavigationGroup[] = [
       { title: "Scholarships and help", items: pages([["ITHS-SET", "/iths-set/"], ["Register for ITHS-SET", "/iths-set/#register"], ["Scholarships and ITHS-SET (up to 100%)", "/admissions/scholarships-iths-set/"], ["National Scholarship Portal (NSP)", "/admissions/national-scholarship-portal/"], ["FAQs", "/faqs/"], ["For Parents", "/admissions/for-parents/"], ["Fee Details", "/enquire/?topic=fees"], ["Contact Admissions", "/contact/#admissions"]]) },
     ]
   },
-  { label: "Life @ ITHS", href: "/campus-life/", items: pages([["ITHS Events", "/events/"], ["Life at ITHS", "/campus-life/"], ["ITHS Wellness Studio", "/wellness-studio/"]]) },
+  {
+    label: "Life @ ITHS",
+    href: "/campus-life/",
+    items: [
+      { title: "ITHS Events", href: "/events/", description: "Workshops, celebrations & campus moments" },
+      { title: "Life at ITHS", href: "/campus-life/", description: "Student community & campus experiences" },
+      { title: "ITHS Wellness Studio", href: "/wellness-studio/", description: "Wellbeing, mindfulness & student support" },
+    ],
+  },
   {
     label: "Research", href: "/research/", columns: [
       { title: "Research at ITHS", items: pages([["Research at ITHS", "/research/"], ["Research and Development", "/research/research-and-development/"], ["Publications", "/research/publications/"], ["Patents", "/research/patents/"], ["PhD Scholars", "/research/phd-scholars/"], ["Research Projects", "/research/projects/"], ["ITHS Research Club (UG and PG research teams)", "/research/research-club/"], ["CIPRI: Centre for Intellectual Property Rights & Innovation", "/research/cipri/"], ["Research Collaborators", "/research/collaborators/"], ["Partnerships", "/partnerships/"], ["University Partners", "/partnerships/university-partners/"]]) },
@@ -98,7 +106,8 @@ export const pageDescriptions: Record<string, string> = {
   "/research/cipri/": "Contact ITHS about the Centre for Intellectual Property Rights and Innovation.",
   "/research/collaborators/": "Enquire about research collaboration with ITHS and its university partners.",
   "/campuses/": "Explore ITHS campus locations and university collaborations.",
-  "/placed-students/": "Meet ITHS graduates who have given written consent to share their placement stories.",
+  "/campus-life/": "Explore student life, campus events, workshops, and wellbeing initiatives across the ITHS community.",
+  "/placed-students/": "Explore career pathways and alumni stories shared only with graduates’ written consent.",
   "/events/": "Explore events, workshops, and moments from the ITHS campus community.",
   "/wellness-studio/": "Explore wellbeing, mindful breaks, healthy study routines, and community support at ITHS.",
   "/contact/": "Contact ITHS admissions for course guidance, campus information, and general enquiries.",

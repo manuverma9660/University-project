@@ -1,4 +1,5 @@
 import { SiteIcon } from "@/components/site-icon";
+import { FaqAccordion } from "@/components/faq-accordion";
 import Image from "next/image";
 import Link from "next/link";
 import articles from "@/lib/news-articles.json";
@@ -12,11 +13,23 @@ const campusGallery = [
 ];
 
 export function CampusLifePage() {
-  return <main id="main-content" className={styles.page}><PageHero label="Learning, community & discovery" title="Life at ITHS" description="Life at ITHS goes beyond classrooms and labs. Explore hands-on learning, campus gatherings and the people who make our community." image="/images/notices/New-Batch-at-ITHS-2026.webp" imagePosition="center 42%" /><section className={`${styles.container} ${styles.section}`}>
-    <div className={styles.campusIntro}><div><p className={styles.eyebrow}>A glimpse of campus</p><h2>Learn together. Grow together.</h2><p>From laboratory exposure to student events, campus life brings learning and community together. Here are a few moments from across ITHS.</p><Link className={styles.button} href="/campuses/">Explore our campuses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div><div className={styles.campusFeature}><Image src="/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" alt="Students taking part in a laboratory exposure session" fill priority sizes="(max-width: 760px) 100vw, 50vw" /></div></div>
-    <h2 className={styles.galleryTitle}>Moments at ITHS</h2><div className={styles.gallery}>{campusGallery.map(([src,alt,title])=><figure key={src}><div><Image src={src} alt={alt} fill sizes="(max-width: 760px) 100vw, 50vw" /></div><figcaption>{title}</figcaption></figure>)}</div>
-    <div className={styles.help}><div><h2>Come see where learning happens.</h2><p>Explore campus locations and ask about the programmes available at each one.</p></div><Link className={styles.button} href="/contact/">Talk to admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
-  </section></main>;
+  return <main id="main-content" className={`${styles.page} ${styles.campusPage}`}>
+    <PageHero className={styles.campusHero} label="Learning · Community · Discovery" title="Life at ITHS" description="Some of the best learning happens beyond a lecture. Step into the labs, meet the community and see the moments that make campus life memorable." image="/images/notices/New-Batch-at-ITHS-2026.webp" imagePosition="center 42%" />
+    <section className={`${styles.container} ${styles.campusSection}`} aria-labelledby="campus-intro-title">
+      <div className={styles.campusIntro}>
+        <div className={styles.campusIntroCopy}><p className={styles.eyebrow}>A glimpse of campus</p><h2 id="campus-intro-title">Learn together.<br/><span>Grow together.</span></h2><p>At ITHS, practical learning and a close-knit student community come together. From time in the laboratory to shared celebrations, each experience adds something to the journey.</p><Link className={styles.button} href="/campuses/">Explore our campuses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+        <div className={styles.campusFeature}><Image src="/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" alt="Students taking part in a laboratory exposure session" fill priority sizes="(max-width: 760px) 100vw, 52vw" /><span>Curiosity in action</span></div>
+      </div>
+      <div className={styles.campusPillars} aria-label="Campus life highlights">
+        <article><span>01 / LEARN</span><h3>Make it hands-on</h3><p>Explore practical learning and get closer to the tools and techniques used in health sciences.</p></article>
+        <article><span>02 / CONNECT</span><h3>Find your people</h3><p>Meet classmates and faculty, share ideas and build connections along the way.</p></article>
+        <article><span>03 / CELEBRATE</span><h3>Mark the moments</h3><p>Take part in campus gatherings that bring the ITHS community together.</p></article>
+      </div>
+      <div className={styles.campusGalleryHead}><div><p className={styles.eyebrow}>The ITHS experience</p><h2>Moments that stay with you.</h2></div><Link className={styles.inlineLink} href="/events/">See campus events <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      <div className={styles.gallery}>{campusGallery.map(([src,alt,title],index)=><figure key={src} className={index === 0 ? styles.galleryFeature : undefined}><div><Image src={src} alt={alt} fill sizes={index === 0 ? "(max-width: 760px) 100vw, 55vw" : "(max-width: 760px) 100vw, 30vw"} /></div><figcaption>{title}</figcaption></figure>)}</div>
+      <div className={styles.help}><div><p className={styles.eyebrow}>Your next chapter starts here</p><h2>Come see where learning happens.</h2><p>Explore our campuses and find out which programmes are available at each location.</p></div><Link className={styles.button} href="/contact/">Talk to admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+    </section>
+  </main>;
 }
 
 export function WellnessStudioPage() {
@@ -47,7 +60,7 @@ export function WellnessStudioPage() {
   </main>;
 }
 
-const questions = [
+const questions: [string, string][] = [
   ["Which courses can I study at ITHS?", "Explore Clinical Embryology & ART, Cancer Biology, Nutrigenetics & Personalised Nutrition, Stem Cell & Regenerative Medicine, Molecular Medicine, Neuroscience and B.Tech Stem Cell & Tissue Engineering. Study levels differ by course."],
   ["How do I check my eligibility?", "Open the relevant course page to review its listed entry requirements. Contact admissions with your qualification, subjects and marks to confirm eligibility for your chosen intake."],
   ["Which university awards the qualification?", "ITHS programmes are delivered in collaboration with partner universities. Confirm the awarding university for your specific course and campus with admissions."],
@@ -58,12 +71,28 @@ const questions = [
   ["How do I apply or enquire?", "Use the Enquire or Apply links on this website, or contact the admissions team directly for guidance on your course and the required documents."],
 ];
 
-function PageHero({label,title,description,image,imagePosition}:{label:string;title:string;description:string;image:string;imagePosition?:string}) {
-  return <section className={styles.hero}><Image className={styles.heroImage} src={image} alt="" fill priority sizes="100vw" style={imagePosition ? { objectPosition:imagePosition } : undefined} /><div className={styles.heroShade} /><div className={styles.container}><p className={styles.eyebrow}>{label}</p><h1>{title}</h1><p>{description}</p></div></section>;
+function PageHero({label,title,description,image,imagePosition,className}:{label:string;title:string;description:string;image:string;imagePosition?:string;className?:string}) {
+  return <section className={`${styles.hero} ${className ?? ""}`}><Image className={styles.heroImage} src={image} alt="" fill priority sizes="100vw" style={imagePosition ? { objectPosition:imagePosition } : undefined} /><div className={styles.heroShade} /><div className={styles.container}><p className={styles.eyebrow}>{label}</p><h1>{title}</h1><p>{description}</p></div></section>;
 }
 
 export function FaqPage() {
-  return <main id="main-content" className={styles.page}><PageHero label="Your questions, answered" title="Frequently Asked Questions" description="Useful information about courses, admissions, campuses and your next step at ITHS." image="/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" imagePosition="center 42%" /><section className={`${styles.container} ${styles.section}`} aria-label="Admissions questions"><div className={styles.faqFeature}><div className={styles.faqImage}><Image src="/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" alt="ITHS students learning in a laboratory" fill sizes="(max-width: 760px) 100vw, 36vw" /></div><div><p className={styles.eyebrow}>A good place to start</p><h2>Planning your next step?</h2><p>Explore the answers below, then contact admissions for details about your course and campus.</p><Link className={styles.inlineLink} href="/programmes/">Browse programmes <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div><div className={styles.faqList}>{questions.map(([question,answer],index)=><details key={question} open={index===0}><summary>{question}<span aria-hidden="true"><SiteIcon name="plus" /></span></summary><p>{answer}</p></details>)}</div><div className={styles.help}><div><h2>Still have a question?</h2><p>Talk to the admissions team about your course and campus.</p></div><Link className={styles.button} href="/contact/">Contact ITHS <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></section></main>;
+  return <main id="main-content" className={styles.page}>
+    <PageHero className={styles.faqHero} label="Your questions, answered" title="Frequently Asked Questions" description="Useful information about courses, admissions, campuses and your next step at ITHS." image="/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" imagePosition="center 42%" />
+    <section className={styles.faqSection} aria-label="Admissions questions">
+      <div className={`${styles.container} ${styles.section}`}>
+      <div className={styles.faqFeature}>
+        <div className={styles.faqImage}><Image src="/images/labs/student-microscopy.jpeg" alt="ITHS students working with a microscope in the teaching laboratory" fill sizes="(max-width: 760px) 100vw, 36vw" /></div>
+        <div><p className={styles.eyebrow}>A good place to start</p><h2>Planning your next step?</h2><p>Explore the answers below, then contact admissions for details about your course and campus.</p><Link className={styles.inlineLink} href="/programmes/">Browse programmes <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      </div>
+      <header className={styles.faqListHeading}><p className={styles.eyebrow}>Quick answers</p><h2>Common questions</h2><p>Choose a question to see the details. For the latest course and campus information, contact admissions.</p></header>
+      <FaqAccordion items={questions} />
+      <div className={styles.help}>
+        <div><h2>Still have a question?</h2><p>Talk to the admissions team about your course and campus.</p></div>
+        <Link className={styles.button} href="/contact/">Contact ITHS <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+      </div>
+      </div>
+    </section>
+  </main>;
 }
 
 export function BlogPage() {

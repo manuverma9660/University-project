@@ -28,9 +28,7 @@
 .photoMark svg { width: 23px; height: 23px; }
 .galleryLink { position: absolute; z-index: 1; right: 24px; bottom: 25px; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #ffffff66; border-radius: 50%; background: #ffffff16; color: white; font-size: 22px; }
 .galleryLink:hover { background: #fff; color: #111c34; }
-.note { display: flex; align-items: flex-start; gap: 16px; padding: 25px; border-radius: 0 0 18px 18px; background: #f3f6fa; color: #1a1a41; }
-.noteIcon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 1px solid #dbe3ed; border-radius: 11px; color: #1a1a41; }
-.noteIcon svg { width: 27px; height: 27px; }
+.note { display: flex; align-items: flex-start; padding: 25px; border-radius: 0 0 18px 18px; background: #f3f6fa; color: #1a1a41; }
 .note .kicker { margin: 0 0 7px; color: #b81625; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
 .note h3 { margin: 0; color: #1a1a41; font-size: 22px; line-height: 1.25; letter-spacing: -.03em; }
 .note .degreeNote { max-width: 430px; margin: 12px 0 0; color: #657188; font-size: 12px; line-height: 1.7; }

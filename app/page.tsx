@@ -1,4 +1,4 @@
-﻿import { SiteIcon } from "@/components/site-icon";
+import { SiteIcon } from "@/components/site-icon";
 import Link from "next/link";
 import Image from "next/image";
 import { HomeEnquiryForm } from "@/components/home-enquiry-form";
@@ -32,7 +32,6 @@ const whyPoints = [
     image: labPhotos.equipment.src,
     imageAlt: labPhotos.equipment.alt,
     imagePosition: labPhotos.equipment.position,
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 18h8" /><path d="M3 22h18" /><path d="m14 2 6 6-4 4-6-6 4-4Z" /><path d="m9 7-5 5 4 4 5-5" /></svg>,
   },
   {
     number: "02",
@@ -42,7 +41,6 @@ const whyPoints = [
     image: "/images/about-iths-dna-research.webp",
     imageAlt: "DNA illustration representing molecular research",
     imagePosition: "50% 50%",
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="M11 8a3 3 0 0 0-3 3" /></svg>,
   },
   {
     number: "03",
@@ -52,7 +50,6 @@ const whyPoints = [
     image: labPhotos.microscopy.src,
     imageAlt: labPhotos.microscopy.alt,
     imagePosition: labPhotos.microscopy.position,
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 2v7.31M14 9.3V2M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0" /></svg>,
   },
   {
     number: "04",
@@ -62,7 +59,6 @@ const whyPoints = [
     image: "/iths-learning-02.webp",
     imageAlt: "Student using a microscope in a laboratory",
     imagePosition: "50% 50%",
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>,
   },
 ];
 
@@ -76,7 +72,16 @@ export default function HomePage() {
     <section className="home-intro">
       <Image className="home-hero-photo" src={labPhotos.microscopy.src} alt={labPhotos.microscopy.alt} fill priority sizes="100vw" />
       <div className="container home-intro-grid">
-        <div className="home-intro-copy"><span className="home-admissions-pill"><span /> Admissions enquiries open</span><h1>Institute of<br />Translational<br />Health Science<span className="home-title-dot">.</span></h1><p className="home-intro-lede">Where laboratory science<br />meets a healthier tomorrow.</p><p>Explore specialised health science programmes, from B.Sc to PhD, with practical learning and partner university collaborations.</p><div className="home-button-row"><Link className="button button-red" href="/apply/">Apply now <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><Link className="button button-outline-light" href="/iths-set/">ITHS-SET 2027</Link></div><div className="home-hero-footnote">Learn in the classroom. Discover at the bench.</div></div>
+        <div className="home-intro-copy">
+          <span className="home-admissions-pill"><span /> Admissions enquiries open</span>
+          <h1>Institute of<br />Translational<br />Health Science<span className="home-title-dot">.</span></h1>
+          <p className="home-intro-lede">Where laboratory science<br />meets a healthier tomorrow.</p>
+          <p>Explore specialised health science programmes, from B.Sc to PhD, with practical learning and partner university collaborations.</p>
+          <div className="home-button-row">
+            <Link className="button button-red" href="/apply/">Apply now <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+            <Link className="button button-outline-light" href="/iths-set/">ITHS-SET 2027</Link>
+          </div>
+        </div>
         <HomeEnquiryForm />
       </div>
     </section>
@@ -184,9 +189,6 @@ export default function HomePage() {
               <div className="home-why-media">
                 <Image src={item.image} alt={item.imageAlt} style={{ objectPosition: item.imagePosition }} fill sizes="(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw" className="home-why-image" />
                 <div className="home-why-media-fade" />
-                <div className="home-why-top">
-                  <span className="home-why-icon" aria-hidden="true">{item.icon}</span>
-                </div>
               </div>
               <div className="home-why-content">
                 <h3>{item.title}</h3>

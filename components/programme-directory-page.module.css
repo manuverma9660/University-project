@@ -41,11 +41,14 @@
 .emptyPathway p:not(.eyebrow) { color:#64748b; }
 .emptyPathway > div:last-child { position:relative; min-height:260px; background:radial-gradient(circle at 65% 35%,#ffffff90 0 9%,transparent 9.5%),radial-gradient(circle at 65% 35%,#dce4ef 0 23%,transparent 23.5%),linear-gradient(135deg,#e8edf4,#d5deea); }
 .fellowshipLanding .emptyPathway,
-.certificateLanding .emptyPathway { max-width:1000px; margin-inline:auto; background:#F2F6FE; }
+.certificateLanding .emptyPathway,
+.trainingLanding .emptyPathway { max-width:1000px; margin-inline:auto; background:#F2F6FE; }
 .fellowshipLanding .emptyPathway > div:first-child,
-.certificateLanding .emptyPathway > div:first-child { background:#F2F6FE; }
+.certificateLanding .emptyPathway > div:first-child,
+.trainingLanding .emptyPathway > div:first-child { background:#F2F6FE; }
 .emptyPathway .availabilityVisual { overflow:hidden; background:#174caa; }
 .availabilityVisual img { object-fit:cover; object-position:68% center; }
+.trainingLanding .availabilityVisual img { object-position:center; }
 .page a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
 @media(max-width:1000px) { .categoryGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } .courseGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:680px) { .container,.heroContent { width:calc(100% - 36px); } .hero { min-height:420px; } .heroContent { padding-block:48px; } .section { padding-block:48px 58px; } .categoryGrid,.courseGrid,.emptyPathway { grid-template-columns:1fr; } .cardImage { height:220px; } .emptyPathway > div:last-child { min-height:220px; order:-1; } }

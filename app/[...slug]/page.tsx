@@ -6,7 +6,8 @@ import { allRoutePages, departmentProgrammes, navigation, pageDescriptions, type
 import { campuses, leadership } from "@/lib/site-content";
 import { AdmissionEnquiryForm } from "@/components/enquiry-form";
 import { siteConfig } from "@/lib/site-config";
-import { CampusProfile, DepartmentDirectory, LeadershipProfiles, ProgrammeDirectory, UniversityPartnersSection } from "@/components/academic-directories";
+import { AcademicsPage } from "@/components/academics-page";
+import { CampusProfile, LeadershipProfiles, ProgrammeDirectory, UniversityPartnersSection } from "@/components/academic-directories";
 import { PlacedStudentsDirectory } from "@/components/placed-students-directory";
 import { BhopalCampusPage, HoshiarpurCampusPage, MohaliCampusPage, ShimlaCampusPage } from "@/components/bhopal-campus";
 import { CancerBiologyPage } from "@/components/cancer-biology-page";
@@ -135,6 +136,7 @@ export default async function ContentPage({ params }: Props) {
   const href = getCourseDestination(normalizedPath(slug));
   const page = lookup(href);
   if (!page) notFound();
+  if (href === "/academics/") return <AcademicsPage />;
   if (href === "/campuses/") return <CampusesPage />;
   if (href === "/faqs/") return <FaqPage />;
   if (href === "/campus-life/") return <CampusLifePage />;
@@ -197,7 +199,7 @@ export default async function ContentPage({ params }: Props) {
     </div></div></section> : <section className={`page-banner page-banner-${visualTheme}`}><div className="container page-banner-inner"><div className="page-banner-copy"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link>{crumbs.map((crumb, index) => <span key={crumb.href}><b aria-hidden="true">/</b>{index === crumbs.length - 1 ? <span aria-current="page">{crumb.title}</span> : <Link href={crumb.href}>{crumb.title}</Link>}</span>)}</nav><p className="eyebrow eyebrow-light">{siteConfig.name} · Academic community</p><h1>{page.title}</h1><p>{pageDescriptions[href] ?? `Explore ${page.title.toLowerCase()} at ${siteConfig.name}.`}</p></div></div></section>)}
     <section className={`page-body section-pad ${href === "/events/" ? "page-body-events" : ""} ${href === "/about/leadership/" ? "page-body-leadership" : ""} ${href.startsWith("/partnerships/") ? "page-body-partners" : ""} ${["/campuses/bhopal/", "/campuses/hoshiarpur/", "/campuses/shimla-hills/", "/campuses/mohali/"].includes(href) ? "page-body-campus" : ""} ${isCancerBiologyPage ? "page-body-cancer-biology" : ""} ${isCourseLandingPage ? "page-body-molecular-medicine" : ""}`}><div className={`container page-content-layout ${href === "/events/" ? "page-content-events" : href === "/contact/" ? "page-content-contact" : href === "/about/leadership/" ? "page-content-leadership-showcase" : href === "/about/" ? "page-content-leadership" : href.startsWith("/partnerships/") ? "page-content-partners" : ["/campuses/bhopal/", "/campuses/hoshiarpur/", "/campuses/shimla-hills/", "/campuses/mohali/"].includes(href) ? "page-content-campus" : isCancerBiologyPage ? "page-content-cancer-biology" : isCourseLandingPage ? "page-content-molecular-medicine" : ""}`}><article className={`page-article ${href === "/contact/" ? "page-article-contact" : ""}`}>
       {!isCancerBiologyPage && !isCourseLandingPage && programmes ? <><p className="eyebrow">Academic department</p><h2>Programmes in {page.title.replace("Department of ", "")}</h2><p>Explore the study options listed for this department. Programme details, eligibility, campus availability, and current admission status can be confirmed with the ITHS admissions team.</p><div className="programme-chip-list">{programmes.map(programme => <span key={programme}>{programme}</span>)}</div><Link className="button button-primary" href="/enquire/">Enquire about this department <span><SiteIcon name="arrowUpRight" /></span></Link></> : null}
-      {href === "/academics/" ? <><p className="eyebrow">Academic departments</p><h2>Explore health science at ITHS.</h2><p>Browse the six departments and their listed study pathways. Programme availability can vary by campus and admission cycle.</p><DepartmentDirectory /></> : null}
+
       {href.startsWith("/programmes/") ? <><p className="eyebrow">Study pathways</p><h2>{href === "/programmes/" ? "Find a programme pathway." : page.title}</h2><p>Explore the programme levels listed for ITHS departments. Detailed curricula, eligibility, duration, fees, and campus availability will be published when confirmed for the 2026–27 admission cycle.</p><ProgrammeDirectory href={href} /></> : null}
       {isCampusPage && campus ? href === "/campuses/bhopal/" ? <BhopalCampusPage /> : href === "/campuses/hoshiarpur/" ? <HoshiarpurCampusPage /> : href === "/campuses/shimla-hills/" ? <ShimlaCampusPage /> : href === "/campuses/mohali/" ? <MohaliCampusPage /> : <><p className="eyebrow">ITHS campus</p><CampusProfile href={href} /></> : null}
       {isCancerBiologyPage ? <CancerBiologyPage /> : null}{isMolecularMedicinePage ? <MolecularMedicinePage /> : null}{isClinicalEmbryologyPage ? <ClinicalEmbryologyPage /> : null}{isNutrigeneticsPage ? <NutrigeneticsPage /> : null}{isStemCellPage ? <StemCellPage /> : null}{isNeurosciencePage ? <NeurosciencePage /> : null}{isBtechPage ? <BtechTissueEngineeringPage /> : null}

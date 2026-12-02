@@ -14,17 +14,18 @@
 #departments .home-programme-filters > p { color: #8490a1; font-size: 11px; line-height: 1.65; }
 #departments .home-department-explorer { --department-header-height: 98px; grid-template-columns: minmax(0, 1fr); gap: 24px; scroll-margin-top: calc(var(--department-header-height) + 16px); }
 #departments .home-department-tabs-shell { position: sticky; top: calc(var(--department-header-height) + 12px); z-index: 20; align-self: start; }
-#departments .home-department-tabs { position: relative; top: auto; z-index: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; padding: 8px; border: 2px solid rgba(26, 26, 65, 0.32); border-radius: 12px; background: #fff; box-shadow: 0 5px 20px #1a1a410d; transition: box-shadow .2s ease; }
-#departments .home-department-tabs-shell[data-stuck="true"] .home-department-tabs { box-shadow: 0 8px 24px rgba(26, 26, 65, .16); }
+#departments .home-department-tabs { position: relative; top: auto; z-index: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 7px; border: 1px solid #e2e8f0; border-radius: 16px; background: #eef2f8; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); transition: box-shadow .22s ease, background-color .22s ease; }
+#departments .home-department-tabs-shell[data-stuck="true"] .home-department-tabs { background: #ffffff; border-color: #d7dfec; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12); }
 .home-department-tabs-arrow { display: none; }
-#departments .home-department-tabs button { display: flex; min-width: 0; min-height: 62px; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 9px 10px; border: 1px solid #edf0f5; border-radius: 12px; background: #f6f7fa; color: #53617a; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; transition: background .22s ease, border-color .22s ease, color .22s ease; }
+#departments .home-department-tabs button { position: relative; display: flex; min-width: 0; min-height: 78px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 11px 10px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: #475569; font-size: 12.5px; font-weight: 600; line-height: 1.28; text-align: center; cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease; }
 #departments .home-department-tabs button:focus-visible { outline: 2px solid #c81020; outline-offset: -2px; }
-#departments .home-department-tabs button:hover { border-color: #c7d1e1; background: #eef2f8; }
-#departments .home-department-tabs button[aria-selected="true"] { border-color: #1a1a41; background: #1a1a41; color: #fff; }
-#departments .home-department-tabs .home-department-tab-icon { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 8px; background: #f8fafc; color: #64748c; }
-#departments .home-department-tab-icon svg { width: 23px; height: 23px; }
-#departments button[aria-selected="true"] .home-department-tab-icon { background: #ffffff12; color: #fff; }
-#departments .home-department-tabs .home-department-tab-label { flex: 0 1 auto; font-size: inherit; }
+#departments .home-department-tabs button:hover { border-color: #e2e8f0; background: #ffffff; color: #1a1a41; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06); transform: translateY(-1px); }
+#departments .home-department-tabs button[aria-selected="true"] { border-color: #1a1a41; background: linear-gradient(135deg, #1a1a41 0%, #25275c 100%); color: #ffffff; box-shadow: 0 8px 20px rgba(26, 26, 65, 0.22); transform: translateY(0); }
+#departments .home-department-tabs .home-department-tab-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 10px; background: #ffffff; color: #475569; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); transition: background .2s ease, color .2s ease; }
+#departments .home-department-tab-icon svg { width: 19px; height: 19px; }
+#departments .home-department-tabs button:hover .home-department-tab-icon { background: #fef2f2; color: #c81020; }
+#departments button[aria-selected="true"] .home-department-tab-icon { background: #c81020; color: #ffffff; box-shadow: 0 4px 10px rgba(200, 16, 32, 0.35); }
+#departments .home-department-tabs .home-department-tab-label { flex: 0 1 auto; font-size: inherit; text-wrap: balance; }
 #departments .home-department-panel { min-width: 0; min-height: 410px; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); border: 1px solid #e3e8f0; border-radius: 23px; background: #fff; }
 #departments .home-department-image { position: relative; min-width: 0; min-height: 350px; margin: 0; overflow: hidden; border-radius: 0; background: #edf3f8; }
 #departments .home-department-image img { object-fit: cover; }
@@ -47,16 +48,16 @@
 #departments .home-course-paths a:hover { background: #102748; border-color: #102748; color: #fff; }
 #departments .home-course-paths a:hover > span { color: #fff; }
 @media (max-width: 1080px) {
-  #departments .home-department-tabs { display: flex; flex-direction: row; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; }
-  #departments .home-department-tabs button { min-height: 54px; flex: 0 0 auto; max-width: 235px; }
+  #departments .home-department-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  #departments .home-department-tabs button { min-height: 62px; max-width: none; }
   #departments .home-department-content { padding: 28px; }
   #departments .home-programme-filters select { font-size: 16px; }
 }
 @media (max-width: 760px) {
   #departments { padding-block: 48px; }
-  #departments .home-department-tabs { padding-inline: 40px; scroll-padding-inline: 40px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  #departments .home-department-tabs { display: flex; flex-direction: row; overflow-x: auto; overscroll-behavior-x: contain; padding-inline: 40px; scroll-padding-inline: 40px; scroll-snap-type: x proximity; scrollbar-width: none; }
   #departments .home-department-tabs::-webkit-scrollbar { display: none; }
-  #departments .home-department-tabs button { flex: 0 0 min(46vw, 210px); max-width: none; scroll-snap-align: start; }
+  #departments .home-department-tabs button { flex: 0 0 min(46vw, 210px); min-height: 54px; max-width: none; scroll-snap-align: start; }
   #departments .home-department-tabs-arrow { position: absolute; top: 50%; z-index: 2; display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 1px solid #dce3ed; border-radius: 50%; background: #fff; color: #1a1a41; box-shadow: 0 2px 8px #1a1a411c; transform: translateY(-50%); cursor: pointer; }
   #departments .home-department-tabs-arrow svg { width: 17px; height: 17px; }
   #departments .home-department-tabs-arrow-prev { left: 5px; }
@@ -71,9 +72,9 @@
 }
 @media (max-width: 560px) {
   #departments .home-department-tabs { gap: 5px; padding: 6px; }
-  #departments .home-department-tabs button { min-height: 50px; justify-content: flex-start; gap: 8px; padding: 8px 10px; }
-  #departments .home-department-tabs .home-department-tab-icon { width: 28px; height: 32px; flex-basis: 28px; border-radius: 8px; }
-  #departments .home-department-tab-icon svg { width: 20px; height: 20px; }
+  #departments .home-department-tabs button { min-height: 66px; justify-content: center; gap: 6px; padding: 8px 10px; }
+  #departments .home-department-tabs .home-department-tab-icon { width: 30px; height: 30px; flex-basis: 30px; border-radius: 8px; }
+  #departments .home-department-tab-icon svg { width: 17px; height: 17px; }
   #departments .home-department-image { min-height: 230px; }
   #departments .home-department-content { padding: 23px 20px; }
   #departments .home-department-content h3 { font-size: 24px; }
@@ -150,6 +151,9 @@
   #departments .home-course-paths { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #departments .home-course-paths strong { grid-column: 1 / -1; }
   #departments .home-course-paths strong br { display: none; }
+}
+@media (max-width: 900px) {
+  #departments .home-course-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   #departments { padding-block: 52px; }

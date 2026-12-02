@@ -803,7 +803,7 @@ h2 em {
 }
 
 /* Keep regular action buttons consistent across pages; preserve circular icon controls and pills. */
-:is(a, button, input[type="submit"], input[type="button"])[class*="button" i]:not([class*="trigger" i]):not([class*="close" i]):not([class*="arrow" i]):not([class*="icon" i]):not([class*="pill" i]):not([class*="circle" i]),
+:is(a, button, input[type="submit"], input[type="button"])[class*="button" i]:not([class*="trigger" i]):not([class*="close" i]):not([class*="arrow" i]):not([class*="icon" i]):not([class*="pill" i]):not([class*="circle" i]):not(.header-search-button),
 .home-research-cta,
 .home-facts a,
 .allPartners {
@@ -8345,13 +8345,15 @@ h2 em {
 
 .placement-page-feature {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
   align-items: center;
-  gap: 30px;
-  margin: 0 0 24px;
-  padding: 24px;
-  border-radius: 14px;
-  background: #eef1f8;
+  gap: clamp(24px, 4vw, 54px);
+  margin: 0 0 50px;
+  padding: clamp(24px, 4vw, 46px);
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(125deg, #e9f0fa 0%, #fff 68%, #f4f7fc 100%);
+  box-shadow: none;
 }
 
 .placement-page-feature>div {
@@ -8362,7 +8364,8 @@ h2 em {
   margin: 0 0 12px;
   color: var(--color-primary);
   font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 36px);
+  font-size: clamp(30px, 3.3vw, 42px);
+  line-height: 1.12;
 }
 
 .placement-page-feature p:not(.eyebrow) {
@@ -8371,35 +8374,56 @@ h2 em {
 
 .placement-page-feature>img {
   width: 100%;
-  height: 280px;
-  border-radius: 10px;
+  height: clamp(260px, 28vw, 360px);
+  border: 5px solid #fff;
+  border-radius: 18px;
   object-fit: cover;
+  box-shadow: 0 16px 38px rgb(16 27 85 / 14%);
 }
 
 .placement-page-feature a {
   display: inline-flex;
+  align-items: center;
   gap: 12px;
-  margin-top: 10px;
-  color: var(--color-primary);
+  min-height: 46px;
+  margin-top: 16px;
+  padding: 0 17px;
+  border-radius: 7px;
+  background: #d71920;
+  color: #fff;
   font-weight: var(--weight-bold);
+  transition: transform .2s ease, background .2s ease;
 }
+
+.placement-page-feature a:hover { transform: translateY(-2px); background: #b8111a; }
 
 .placement-pathways {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 24px 0;
+  gap: 16px;
+  margin: 0;
 }
 
 .placement-pathways article {
-  padding: 20px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: white;
+  min-height: 0;
+  padding: 6px 22px 8px;
+  border: 0;
+  border-left: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
+.placement-pathways article:first-child { padding-left: 0; border-left: 0; }
+
 .placement-pathways article>span {
-  color: var(--color-accent);
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff0f1;
+  color: #d71920;
   font-weight: var(--weight-bold);
 }
 
@@ -8409,6 +8433,8 @@ h2 em {
   font-size: 17px;
 }
 
+.placement-pathways h3 { margin: 18px 0 7px; color: var(--color-primary); font-size: 19px; line-height: 1.3; }
+
 .placement-pathways p,
 .placement-note {
   color: var(--color-muted);
@@ -8416,10 +8442,100 @@ h2 em {
 }
 
 .placement-note {
-  margin: 18px 0;
-  padding: 14px 16px;
-  border-left: 3px solid var(--color-accent);
-  background: #f7f8fb;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 24px 0 0;
+  padding: 18px 20px;
+  border: 1px solid #dbe5f0;
+  border-left: 4px solid #d71920;
+  border-radius: 0 12px 12px 0;
+  background: #fff;
+}
+
+.placement-note > svg { width: 22px; height: 22px; flex: 0 0 auto; color: #d71920; }
+.placement-note p { margin: 0; }
+
+.placement-pathways-section { margin-bottom: 54px; padding: clamp(26px, 4vw, 42px); border: 0; border-radius: 0; background: linear-gradient(135deg, #101b55 0%, #182c65 65%, #203a76 100%); box-shadow: none; scroll-margin-top: 110px; }
+.placement-section-heading { max-width: 750px; margin-bottom: 25px; }
+.placement-section-heading .eyebrow { margin-bottom: 10px; }
+.placement-section-heading h2 { margin: 0; color: #101b55; font-family: var(--font-display); font-size: clamp(30px, 3.3vw, 42px); line-height: 1.15; }
+.placement-section-heading > p:last-child { max-width: 680px; margin: 12px 0 0; color: #64748b; }
+.placement-pathways-section .placement-section-heading h2 { color: #fff; }
+.placement-pathways-section .placement-section-heading > p:last-child { color: #d8e2f5; }
+.placement-pathways-section .placement-pathways article { border-color: rgb(255 255 255 / 25%); background: transparent; box-shadow: none; }
+.placement-stories-section { margin-top: 54px; padding: clamp(24px, 3.5vw, 40px) 0; border: 0; border-top: 4px solid #d71920; border-radius: 0; background: #fff; box-shadow: none; }
+.placement-stories-heading { margin-bottom: 22px; }
+.placement-filter { gap: 15px; margin: 0 0 22px; padding: 18px; border: 1px solid #e0e7f0; border-radius: 13px; background: #fff; }
+.placement-filter select { min-height: 46px; border-radius: 7px; }
+.filter-reset { align-self: end; min-height: 46px; padding: 0 16px; border: 1px solid #cbd6e5; border-radius: 7px; background: #fff; color: #101b55; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.filter-reset:hover { border-color: #d71920; color: #d71920; }
+.empty-students { min-height: 0; grid-template-columns: 54px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; align-items: center; justify-items: stretch; align-content: initial; column-gap: 18px; row-gap: 5px; padding: 24px 0; border: 0; border-top: 1px solid #dbe4ef; border-bottom: 1px solid #dbe4ef; border-radius: 0; background: transparent; text-align: left; }
+.empty-icon { display: grid; width: 54px; height: 54px; place-items: center; border-radius: 16px; background: #fff0f1; color: #d71920; }
+.empty-icon svg { width: 25px; height: 25px; }
+.empty-students .empty-icon { grid-column: 1; grid-row: 1 / 4; }
+.empty-students .eyebrow { grid-column: 2; grid-row: 1; margin: 0; }
+.empty-students h3 { grid-column: 2; grid-row: 2; margin: 0; color: #101b55; font-size: 22px; }
+.empty-students > p:not(.eyebrow) { grid-column: 2; grid-row: 3; margin: 0; }
+.empty-students a { grid-column: 3; grid-row: 1 / 4; display: inline-flex; min-height: 44px; align-items: center; gap: 9px; padding: 0 15px; border-radius: 7px; background: #101b55; color: #fff; }
+.privacy-note { margin: 16px 0 0; color: #6b7890; font-size: 12px; line-height: 1.6; }
+
+main:has(.placement-page-feature) > .page-banner {
+  position: relative;
+  display: flex;
+  min-height: 550px;
+  align-items: center;
+  padding-block: 42px 104px;
+  background: linear-gradient(90deg, #111844 0%, #111844e8 37%, #11184499 58%, #11184420 100%), url("/home/campus-life-picked/Clinical-Embryology-Course-Certificate-Distribution-Ceremony.webp") center right / cover no-repeat;
+}
+
+main:has(.placement-page-feature) > .page-banner::before,
+main:has(.placement-page-feature) > .page-banner::after { position: absolute; right: 0; bottom: 0; left: 0; content: ""; pointer-events: none; }
+main:has(.placement-page-feature) > .page-banner::before { z-index: 1; height: 78px; background: #d71920; clip-path: polygon(0 0, 12% 14%, 37% 73%, 62% 100%, 84% 58%, 100% 12%, 100% 100%, 0 100%); }
+main:has(.placement-page-feature) > .page-banner::after { z-index: 2; height: 70px; background: #f6f8fb; clip-path: polygon(0 0, 12% 14%, 37% 73%, 62% 100%, 84% 58%, 100% 12%, 100% 100%, 0 100%); transform: translateY(2px); }
+main:has(.placement-page-feature) .page-banner-inner { width: min(1240px, calc(100% - 64px)); }
+main:has(.placement-page-feature) .page-banner-copy { max-width: 710px; }
+main:has(.placement-page-feature) .page-banner-copy h1 { max-width: 600px; font-size: clamp(48px, 6vw, 76px); letter-spacing: -.045em; }
+main:has(.placement-page-feature) .page-banner-copy > p:last-child { max-width: 630px; margin-top: 18px; color: #e6ebf6; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.7; }
+
+main:has(.placement-page-feature) > .page-body { padding-block: 64px 88px; background: #f6f8fb; }
+main:has(.placement-page-feature) .page-content-layout { width: min(1320px, calc(100% - 64px)); grid-template-columns: minmax(0, 1fr) 270px; gap: 40px; }
+main:has(.placement-page-feature) .page-article { max-width: none; }
+main:has(.placement-page-feature) .page-sidebar { position: sticky; top: 180px; align-self: start; padding: 24px; border: 1px solid #e2e8f0; border-radius: 15px; background: #fff; box-shadow: 0 12px 28px rgb(16 27 85 / 5%); }
+
+@media (max-width: 900px) {
+  .placement-page-feature { gap: 24px; padding: 26px; }
+  .placement-pathways article { min-height: 195px; padding: 20px; }
+  main:has(.placement-page-feature) > .page-banner { min-height: 490px; background-position: center, 62% center; }
+  main:has(.placement-page-feature) .page-banner-inner,
+  main:has(.placement-page-feature) .page-content-layout { width: calc(100% - 48px); }
+  main:has(.placement-page-feature) .page-content-layout { gap: 26px; }
+}
+
+@media (max-width: 760px) {
+  .placement-page-feature { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-bottom: 42px; padding: 24px 0; border-radius: 0; }
+  .placement-page-feature > img { height: 240px; }
+  .placement-pathways-section { margin-bottom: 40px; }
+  .placement-pathways { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .placement-pathways article { padding: 18px 0; border-left: 0; border-top: 1px solid rgb(255 255 255 / 24%); }
+  .placement-pathways article:first-child { padding-top: 0; border-top: 0; }
+  .placement-note { align-items: flex-start; padding: 16px; }
+  .placement-pathways-section { margin-bottom: 40px; padding: 24px 18px; border-radius: 0; }
+  .placement-stories-section { margin-top: 40px; padding: 22px 0; border-radius: 0; }
+  .empty-students { grid-template-columns: 46px minmax(0, 1fr); column-gap: 13px; padding: 20px 0; }
+  .empty-students .empty-icon { grid-row: 1 / 3; width: 44px; height: 44px; }
+  .empty-students .eyebrow { grid-column: 2; grid-row: 1; }
+  .empty-students h3 { grid-column: 2; grid-row: 2; font-size: 19px; }
+  .empty-students > p:not(.eyebrow) { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+  .empty-students a { grid-column: 1 / -1; grid-row: 4; justify-self: start; margin-top: 8px; }
+  main:has(.placement-page-feature) > .page-banner { min-height: 0; padding-block: 30px 82px; background-image: linear-gradient(90deg, #111844ed 0%, #111844d4 54%, #11184455 100%), url("/home/campus-life-picked/Clinical-Embryology-Course-Certificate-Distribution-Ceremony.webp"); background-position: center, 62% center; }
+  main:has(.placement-page-feature) > .page-banner::before { height: 44px; }
+  main:has(.placement-page-feature) > .page-banner::after { height: 37px; }
+  main:has(.placement-page-feature) .page-banner-inner,
+  main:has(.placement-page-feature) .page-content-layout { width: calc(100% - 36px); }
+  main:has(.placement-page-feature) .page-banner-copy h1 { font-size: clamp(42px, 11vw, 58px); }
+  main:has(.placement-page-feature) > .page-body { padding-block: 42px 58px; }
+  main:has(.placement-page-feature) .page-content-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 
 @media(max-width:760px) {

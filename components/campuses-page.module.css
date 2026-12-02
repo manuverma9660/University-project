@@ -115,6 +115,10 @@
   .steps { gap: 18px; }
   .steps li { padding: 24px; }
 }
+@media (max-width: 960px) {
+  .hero > .container { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .container { width: calc(100% - 40px); }
   .hero { padding-block: 42px 60px; }

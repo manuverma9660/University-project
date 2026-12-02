@@ -14,8 +14,8 @@ const partners = [
 export function PartnerUniversitiesSection() {
   const rows = [partners.filter((_, index) => index % 2 === 0), partners.filter((_, index) => index % 2 === 1)];
 
-  const renderPartner = (partner: (typeof partners)[number]) => (
-    <Link className={styles.university} href={partner.href} key={partner.href}>
+  const renderPartner = (partner: (typeof partners)[number], isDuplicate = false) => (
+    <Link className={styles.university} href={partner.href} key={`${partner.href}${isDuplicate ? "-dup" : ""}`} tabIndex={isDuplicate ? -1 : undefined}>
       <div className={styles.cardHeader}>
         <div className={styles.logo}>
           <Image src={partner.image} alt={`${partner.name} logo`} width={240} height={110} />
@@ -97,10 +97,10 @@ export function PartnerUniversitiesSection() {
             <div className={styles.rowViewport} key={index}>
               <div className={`${styles.rowTrack} ${index === 0 ? styles.rightward : styles.leftward}`}>
                 <div className={styles.rowSet} style={{ "--items-per-row": row.length } as CSSProperties}>
-                  {row.map(renderPartner)}
+                  {row.map(partner => renderPartner(partner, false))}
                 </div>
-                <div className={styles.rowSet} style={{ "--items-per-row": row.length } as CSSProperties} aria-hidden="true" inert>
-                  {row.map(renderPartner)}
+                <div className={styles.rowSet} style={{ "--items-per-row": row.length } as CSSProperties} aria-hidden="true">
+                  {row.map(partner => renderPartner(partner, true))}
                 </div>
               </div>
             </div>

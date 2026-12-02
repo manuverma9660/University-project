@@ -22,7 +22,7 @@ export function HomeAboutSection() {
           <figcaption><span className={styles.photoMark} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M10 2v7m4-7v7M8 2h8M10 9a7 7 0 1 0 4 0M7 16h10" /></svg></span><span>From classroom<br /><strong>to laboratory.</strong></span></figcaption>
           <Link className={styles.galleryLink} href="/about/labs/" aria-label="Explore ITHS laboratories"><SiteIcon name="arrowUpRight" /></Link>
         </figure>
-        <aside className={styles.note} aria-label="Our approach and degree awards"><span className={styles.noteIcon} aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m3 12 13-7 13 7-13 7-13-7Z" /><path d="M9 16v8c5 4 9 4 14 0v-8m6-4v11" /></svg></span><div><p className={styles.kicker}>OUR PURPOSE</p><h3>Learn. Discover. Transform.</h3><p className={styles.degreeNote}>Degrees and diplomas are awarded by the partner university associated with each programme.</p></div></aside>
+        <aside className={styles.note} aria-label="Our approach and degree awards"><div><p className={styles.kicker}>OUR PURPOSE</p><h3>Learn. Discover. Transform.</h3><p className={styles.degreeNote}>Degrees and diplomas are awarded by the partner university associated with each programme.</p></div></aside>
       </div>
     </div>
   </section>;

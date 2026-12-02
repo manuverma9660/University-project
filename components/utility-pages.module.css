@@ -10,6 +10,39 @@
 .hero h1 { color: #fff; font-size: clamp(34px, 4vw, 50px); }
 .eyebrow { margin: 0 0 15px; color: #ff8c96; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .hero p:last-child { max-width: 590px; margin: 20px 0 0; color: #dce6f5; font-size: 17px; }
+.faqHero { min-height: 560px; padding-block: 82px 120px; }
+.faqHero::before, .faqHero::after { position:absolute; right:0; bottom:0; left:0; content:""; pointer-events:none; }
+.faqHero::before { z-index:1; height:78px; background:#d71920; clip-path:polygon(0 18%,12% 29%,35% 70%,60% 100%,82% 78%,100% 24%,100% 100%,0 100%); }
+.faqHero::after { z-index:1; height:70px; background:#fff; clip-path:polygon(0 18%,12% 29%,35% 70%,60% 100%,82% 78%,100% 24%,100% 100%,0 100%); transform:translateY(2px); }
+.faqHero > .container { width:min(1200px,calc(100% - 64px)); }
+.faqHero h1 { max-width:1000px; font-size:clamp(44px,5vw,66px); letter-spacing:-.045em; line-height:1.06; }
+.faqHero h1::after { display:block; width:88px; height:5px; margin-top:22px; border-radius:4px; background:#d71920; content:""; }
+.faqHero p:last-child { max-width:760px; font-size:clamp(17px,1.5vw,20px); line-height:1.7; }
+.faqSection { background:#fff; }
+.faqFeature { grid-template-columns:minmax(0,.9fr) minmax(0,1fr); gap:clamp(28px,5vw,64px); margin-bottom:58px; padding:clamp(24px,4vw,42px); border:1px solid #b8c8dc; border-radius:20px; background:linear-gradient(125deg,#cbd8e8 0%,#dce5f0 72%); box-shadow:0 16px 38px #10274816; }
+.faqImage { position:relative; height:320px; min-height:0; overflow:hidden; border:5px solid #fff; border-radius:16px; background:#e4ebf4; box-shadow:0 16px 36px #10274822; }
+.faqImage img { object-position:center 72%; }
+.faqFeature .eyebrow,.faqListHeading .eyebrow { color:#cf1420; }
+.faqFeature h2 { margin-bottom:13px; font-size:clamp(28px,3vw,38px); line-height:1.15; }
+.faqFeature p:not(.eyebrow) { max-width:470px; margin:0 0 18px; }
+.faqListHeading { max-width:740px; margin:0 auto 26px; text-align:center; }
+.faqListHeading .eyebrow { margin-bottom:8px; }
+.faqListHeading h2 { font-size:clamp(30px,3.5vw,42px); }
+.faqListHeading > p:last-child { margin:10px auto 0; }
+.faqList { gap:12px; }
+.faqList details { padding-inline:24px; border-color:#dbe4ef; border-radius:14px; background:#fff; box-shadow:0 6px 18px #10274808; transition:border-color .2s ease,box-shadow .2s ease,background .2s ease; }
+.faqList details[open] { border-color:#c5d5e8; background:#fff; box-shadow:0 12px 28px #10274810; }
+.faqList summary { min-height:70px; padding-block:19px; font-size:16px; }
+.faqList summary span { display:grid; width:34px; height:34px; flex:0 0 34px; place-items:center; border-radius:50%; background:#fff0f1; transition:transform .3s ease,background .2s ease; }
+.faqList details[open] summary span { transform:rotate(45deg); background:#fce1e3; }
+.faqAnswer { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .38s ease,opacity .28s ease; }
+.faqAnswer > p { min-height:0; overflow:hidden; margin:0; padding:0; color:#536079; font-size:15px; line-height:1.8; }
+.faqList details[open] .faqAnswer { grid-template-rows:1fr; opacity:1; }
+.faqList details[open] .faqAnswer > p { padding:0 0 23px; }
+.help { margin-top:44px; padding:30px 34px; border-left:4px solid #d71920; border-radius:0 16px 16px 0; background:linear-gradient(110deg,#101b55,#193263); box-shadow:0 16px 34px #1027481a; }
+.help h2 { color:#fff; font-size:clamp(24px,3vw,32px); }
+.help p { color:#dce6f5; }
+.help .button { min-height:50px; padding-inline:23px; }
 .section { padding-block: 60px; }
 .intro { max-width: 750px; margin: 18px 0 28px; }
 .faqList { display: grid; gap: 10px; }
@@ -20,11 +53,29 @@
 .faqList summary span { color: #cf1420; font-size: 24px; }
 .faqList details[open] summary span { transform: rotate(45deg); }
 .faqList details > p { margin: 0; padding-bottom: 22px; font-size: 15px; }
+.faqList { display:grid; gap:12px; }
+.faqItem { overflow:hidden; padding-inline:24px; border:1px solid #dbe4ef; border-radius:14px; background:#fff; box-shadow:0 6px 18px #10274808; transition:border-color .2s ease,box-shadow .2s ease; }
+.faqItem:hover,.faqItem:has(.faqAnswerOpen) { border-color:#c5d5e8; box-shadow:0 12px 28px #10274810; }
+.faqItem h3 { margin:0; }
+.faqQuestion { display:flex; width:100%; min-height:70px; align-items:center; justify-content:space-between; gap:20px; padding:15px 0; border:0; background:transparent; color:#102748; font:inherit; font-size:16px; font-weight:700; line-height:1.45; text-align:left; cursor:pointer; }
+.faqToggle { display:grid; width:34px; height:34px; flex:0 0 34px; place-items:center; border-radius:50%; background:#fff0f1; color:#cf1420; transition:transform .3s ease,background .2s ease; }
+.faqToggle svg { width:17px; height:17px; }
+.faqQuestion[aria-expanded="true"] .faqToggle { transform:rotate(45deg); background:#fce1e3; }
+.faqAnswer { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .46s cubic-bezier(.2,.75,.25,1),opacity .32s ease; }
+.faqAnswerOpen { grid-template-rows:1fr; opacity:1; }
+.faqAnswerInner { min-height:0; overflow:hidden; }
+.faqAnswerInner p { margin:0; padding:0 0 23px; color:#536079; font-size:15px; line-height:1.8; }
+.faqItem { background:#f1f5fa; }
+.faqItem:has(.faqAnswerOpen) { background:#eaf1f9; }
+.page a:focus-visible, .page summary:focus-visible, .page button:focus-visible { outline:3px solid #cf1420; outline-offset:4px; }
 .help { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-top: 40px; padding: 30px; border-radius: 12px; background: #f2f5f7; }
 .help h2 { font-size: 27px; }
 .help p { margin: 12px 0 0; }
 .button { display: inline-flex; min-height: 48px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 20px; padding: 12px 20px; border-radius: 7px; background: #cf1420; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.5; }
 .button:hover { background: #b0101a; }
+.faqSection .help { border-left:4px solid #d71920; border-radius:0 16px 16px 0; background:linear-gradient(110deg,#101b55,#193263); box-shadow:0 16px 34px #1027481a; }
+.faqSection .help h2 { color:#fff; }
+.faqSection .help p { color:#dce6f5; }
 .posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 30px; }
 .post { min-width: 0; overflow: hidden; border: 1px solid #dfe5ee; border-radius: 12px; }
 .postImage { position: relative; height: 260px; }
@@ -50,6 +101,18 @@
   .help { align-items: stretch; flex-direction: column; padding: 24px; }
   .postImage { height: 220px; }
   .postBody { padding: 22px; }
+  .faqHero { min-height:0; padding-block:56px 96px; }
+  .faqHero > .container { width:calc(100% - 40px); }
+  .faqHero h1 { max-width:600px; font-size:clamp(38px,9vw,50px); }
+  .faqHero::before { height:48px; }
+  .faqHero::after { height:42px; }
+  .faqFeature { grid-template-columns:1fr; gap:22px; margin-bottom:42px; padding:18px; border-radius:16px; }
+  .faqImage { height:250px; }
+  .faqList details { padding-inline:17px; }
+  .faqList summary { min-height:64px; gap:12px; font-size:15px; }
+  .faqItem { padding-inline:17px; }
+  .faqQuestion { min-height:64px; gap:12px; font-size:15px; }
+  .help { margin-top:34px; padding:23px; }
 }
 .campusIntro { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:40px; padding:30px; border-radius:16px; background:#f4f6f9; }
 .campusIntro h2 { margin-bottom:12px; }
@@ -64,6 +127,66 @@
 .gallery figure:hover img { transform:scale(1.035); }
 .gallery figcaption { padding:14px 18px; color:#102748; font-size:14px; font-weight:700; }
 @media(max-width:760px) { .campusIntro { grid-template-columns:1fr; padding:22px; } .campusFeature { min-height:230px; } .gallery { grid-template-columns:1fr; } .gallery figure > div { height:220px; } }
+.campusPage { overflow:hidden; }
+.campusHero { min-height:520px; padding-block:90px 120px; }
+.campusHero .heroShade { background:linear-gradient(90deg,#0d2045f5 0%,#0d2045df 40%,#0d204590 69%,#0d204530 100%); }
+.campusHero > .container { width:min(1200px,calc(100% - 64px)); }
+.campusHero h1 { max-width:740px; font-size:clamp(48px,7vw,78px); letter-spacing:-.055em; line-height:1.02; }
+.campusHero .eyebrow { color:#ffb1a6; }
+.campusHero p:last-child { max-width:640px; font-size:clamp(17px,1.7vw,20px); }
+.campusSection { padding-block:74px 90px; }
+.campusIntro { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(34px,6vw,82px); padding:0; background:transparent; }
+.campusIntroCopy { padding:20px 0; }
+.campusIntroCopy .eyebrow,.campusGalleryHead .eyebrow { color:#c51d2b; }
+.campusIntroCopy h2 { margin-bottom:18px; font-size:clamp(34px,4.3vw,54px); letter-spacing:-.045em; line-height:1.08; }
+.campusIntroCopy h2 span { color:#c51d2b; }
+.campusIntroCopy p:not(.eyebrow) { max-width:500px; margin:0 0 26px; font-size:16px; line-height:1.85; }
+.campusFeature { min-height:410px; border-radius:22px; background:#e5ebf2; box-shadow:0 22px 55px #1027481c; }
+.campusFeature::after { position:absolute; inset:45% 0 0; background:linear-gradient(transparent,#1027489c); content:""; }
+.campusFeature img { object-position:center 52%; transition:transform .5s ease; }
+.campusFeature:hover img { transform:scale(1.025); }
+.campusFeature > span { position:absolute; z-index:1; bottom:22px; left:24px; color:#fff; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.campusPillars { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-top:78px; border-block:1px solid #dce3ec; }
+.campusPillars article { padding:30px 32px 32px; }
+.campusPillars article + article { border-left:1px solid #dce3ec; }
+.campusPillars article > span { color:#c51d2b; font-size:10px; font-weight:800; letter-spacing:.15em; }
+.campusPillars h3 { margin-top:13px; font-size:22px; }
+.campusPillars p { margin:9px 0 0; font-size:14px; line-height:1.75; }
+.campusGalleryHead { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-top:82px; }
+.campusGalleryHead .eyebrow { margin-bottom:9px; }
+.campusGalleryHead h2 { font-size:clamp(31px,4vw,46px); letter-spacing:-.04em; }
+.campusGalleryHead .inlineLink { margin-bottom:5px; white-space:nowrap; }
+.campusSection .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:28px; }
+.campusSection .gallery figure { display:flex; min-width:0; flex-direction:column; border:1px solid #e3e9f0; border-radius:16px; background:#f4f6f9; box-shadow:0 9px 28px #1027480d; }
+.campusSection .gallery figure > div,.campusSection .gallery figure.galleryFeature > div { height:clamp(250px,27vw,340px); flex:0 0 auto; }
+.campusSection .gallery img { transition:transform .45s ease; }
+.campusSection .gallery figure:hover img { transform:scale(1.045); }
+.campusSection .gallery figcaption { display:flex; min-height:64px; align-items:center; padding:14px 20px; font-size:14px; }
+.campusSection .help { margin-top:78px; padding:34px 38px; border-left:0; border-radius:18px; background:linear-gradient(115deg,#102345,#1c3b69); box-shadow:0 20px 44px #1027481c; }
+.campusSection .help .eyebrow { margin-bottom:9px; color:#ffaaa3; }
+.campusSection .help h2 { font-size:clamp(25px,3vw,34px); }
+.campusSection .help p:not(.eyebrow) { color:#dce6f5; }
+@media(max-width:760px) {
+  .campusHero { min-height:440px; padding-block:64px 84px; }
+  .campusHero > .container { width:calc(100% - 40px); }
+  .campusHero h1 { font-size:clamp(46px,12vw,64px); }
+  .campusSection { padding-block:48px 58px; }
+  .campusIntro { gap:22px; }
+  .campusIntroCopy { padding:0; }
+  .campusIntroCopy h2 { font-size:clamp(35px,10vw,46px); }
+  .campusFeature { min-height:260px; border-radius:16px; }
+  .campusPillars { grid-template-columns:1fr; margin-top:48px; }
+  .campusPillars article { padding:22px 4px; }
+  .campusPillars article + article { border-top:1px solid #dce3ec; border-left:0; }
+  .campusPillars h3 { margin-top:7px; }
+  .campusGalleryHead { align-items:flex-start; flex-direction:column; gap:10px; margin-top:54px; }
+  .campusSection .gallery { grid-template-columns:1fr; gap:16px; margin-top:20px; }
+  .campusSection .gallery figure.galleryFeature { grid-column:auto; }
+  .campusSection .gallery figure > div,.campusSection .gallery figure.galleryFeature > div { height:clamp(220px,62vw,320px); }
+  .campusSection .gallery figcaption { padding:12px; font-size:12px; }
+  .campusSection .help { margin-top:50px; padding:24px; }
+}
+@media(max-width:430px) { .campusSection .gallery { grid-template-columns:1fr; } .campusSection .gallery figure.galleryFeature { grid-column:auto; } .campusSection .gallery figure > div,.campusSection .gallery figure.galleryFeature > div { height:230px; } }
 .faqFeature { display:grid; grid-template-columns:.8fr 1fr; gap:28px; align-items:center; margin-bottom:34px; padding:22px; border-radius:14px; background:#f4f6f9; }
 .faqImage { position:relative; min-height:210px; overflow:hidden; border-radius:10px; }
 .faqImage img { object-fit:cover; }
@@ -75,7 +198,7 @@
 .workFeature > div { position:relative; z-index:1; max-width:520px; }
 .workFeature h2 { color:white; }
 .workFeature p:last-child { color:#e2e9f3; }
-@media (max-width:760px) { .faqFeature { grid-template-columns:1fr; padding:18px; } .faqImage { min-height:190px; } .workFeature { min-height:250px; padding:22px; } }
+@media (max-width:760px) { .workFeature { min-height:250px; padding:22px; } }
 .wellnessHero { position:relative; isolation:isolate; display:flex; min-height:510px; align-items:center; overflow:hidden; padding:70px max(24px,calc((100vw - 1100px)/2)); background:#102345; }
 .wellnessHeroShade { position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(90deg,#102345 0%,#102345 40%,#102345c9 51%,#10234535 60%,transparent 69%); }
 .wellnessHeroArt { position:absolute; z-index:0; top:50%; right:max(24px,calc((100vw - 1100px)/2)); width:min(46vw,650px); height:clamp(320px,30vw,430px); overflow:hidden; border:1px solid #ffffff25; border-radius:22px; background:#102345; box-shadow:0 24px 60px #06132c40; transform:translateY(-50%); }
@@ -109,3 +232,39 @@
 .wellnessNote .eyebrow { color:#9fd8d0; }
 .wellnessNote p:not(.eyebrow) { max-width:680px; margin:11px 0 0; color:#dce6f5; line-height:1.7; }
 @media(max-width:760px) { .wellnessHero { min-height:0; align-items:stretch; flex-direction:column; padding:48px 22px 36px; } .wellnessHeroContent { width:100%; } .wellnessHeroShade { background:linear-gradient(180deg,#102345 0%,#102345 58%,#10234566 72%,transparent 84%); } .wellnessHeroArt { position:relative; top:auto; right:auto; width:100%; height:230px; margin-top:30px; border-radius:15px; transform:none; } .wellnessHeroArt img { object-position:right center; } .wellnessSection { padding-block:48px 58px; } .wellnessCards,.wellnessFeature { grid-template-columns:1fr; } .wellnessFeature { gap:22px; padding:18px; } .wellnessFeatureImage { min-height:230px; } .wellnessNote { align-items:stretch; flex-direction:column; padding:23px; } }
+
+/* FAQ page compact layout */
+.faqFeature { grid-template-columns:minmax(0,.9fr) minmax(0,1fr); gap:clamp(28px,4vw,52px); margin-bottom:100px; padding:clamp(22px,3vw,34px); border:1px solid #c3d0e0; border-radius:18px; background:linear-gradient(125deg,#d7e1ed 0%,#e4ebf3 100%); box-shadow:0 14px 32px #10274812; }
+.faqImage { height:300px; min-height:0; border:4px solid #fff; border-radius:14px; box-shadow:0 12px 28px #10274820; }
+.faqImage img { object-position:center 72%; }
+.faqListHeading { display:grid; max-width:none; grid-template-columns:minmax(0,1fr) minmax(280px,.8fr); align-items:end; gap:3px 30px; margin:0 0 32px; text-align:left; }
+.faqListHeading .eyebrow { grid-column:1; grid-row:1; margin:0; }
+.faqListHeading h2 { grid-column:1; grid-row:2; font-size:clamp(28px,3vw,36px); }
+.faqListHeading > p:last-child { grid-column:2; grid-row:2; margin:0 0 3px; }
+.faqList { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:16px; }
+.faqColumn { display:grid; align-content:start; gap:16px; min-width:0; }
+.faqItem { padding-inline:18px; border-radius:11px; background:#e8eef6; box-shadow:0 4px 12px #10274808; }
+.faqItem:has(.faqAnswerOpen) { background:#dfe8f3; }
+.faqQuestion { min-height:56px; gap:12px; padding:9px 0; font-size:15px; }
+.faqToggle { width:30px; height:30px; flex-basis:30px; }
+.faqAnswerInner p { padding-bottom:17px; font-size:14px; }
+.faqSection .help { margin-top:100px; padding:25px 30px; border-left:4px solid #d71920; border-radius:0 14px 14px 0; background:linear-gradient(110deg,#101b55,#193263); box-shadow:0 14px 30px #10274816; }
+.faqSection .help h2 { color:#fff; }
+.faqSection .help p { color:#dce6f5; }
+
+.faqListHeading { grid-template-columns:minmax(0,1fr); justify-items:center; gap:3px; margin-bottom:32px; text-align:center; }
+.faqListHeading .eyebrow,.faqListHeading h2,.faqListHeading > p:last-child { grid-column:1; grid-row:auto; }
+.faqListHeading > p:last-child { max-width:700px; margin:3px 0 0; }
+
+@media(max-width:760px) {
+  .faqFeature { grid-template-columns:minmax(0,1fr); gap:20px; margin-bottom:64px; padding:18px; border-radius:15px; }
+  .faqImage { height:240px; }
+  .faqListHeading { grid-template-columns:minmax(0,1fr); gap:2px; margin-bottom:16px; }
+  .faqListHeading .eyebrow,.faqListHeading h2,.faqListHeading > p:last-child { grid-column:1; grid-row:auto; }
+  .faqListHeading > p:last-child { margin-top:6px; }
+  .faqList { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .faqColumn { gap:12px; }
+  .faqItem { padding-inline:15px; }
+  .faqQuestion { min-height:54px; font-size:14px; }
+  .faqSection .help { margin-top:64px; padding:21px; }
+}
