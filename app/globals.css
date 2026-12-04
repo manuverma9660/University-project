@@ -8564,8 +8564,9 @@ main:has(.placement-page-feature) .page-sidebar { position: sticky; top: 180px; 
   .empty-students > p:not(.eyebrow) { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
   .empty-students a { grid-column: 1 / -1; grid-row: 4; justify-self: start; margin-top: 8px; }
   main:has(.placement-page-feature) > .page-banner { min-height: 0; padding-block: 30px 82px; background-image: linear-gradient(90deg, #111844ed 0%, #111844d4 54%, #11184455 100%), url("/home/campus-life-picked/Clinical-Embryology-Course-Certificate-Distribution-Ceremony.webp"); background-position: center, 62% center; }
-  main:has(.placement-page-feature) > .page-banner::before { height: 44px; }
-  main:has(.placement-page-feature) > .page-banner::after { height: 37px; }
+  main:has(.placement-page-feature) > .page-banner { margin-bottom:0; border:0; outline:0; box-shadow:none; }
+  main:has(.placement-page-feature) > .page-banner::before,
+  main:has(.placement-page-feature) > .page-banner::after { display:none; }
   main:has(.placement-page-feature) .page-banner-inner,
   main:has(.placement-page-feature) .page-content-layout { width: calc(100% - 36px); }
   main:has(.placement-page-feature) .page-banner-copy h1 { font-size: clamp(42px, 11vw, 58px); }

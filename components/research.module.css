@@ -169,14 +169,14 @@
   .subjectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .hero,.recordHero { margin-bottom:0; border:0; outline:0; box-shadow:none; }
   .topicGrid, .steps, .topicLinks { grid-template-columns: minmax(0, 1fr); }
   .topicSection { padding-block: 40px; scroll-margin-top: 95px; }
   .topicContact { align-items: stretch; flex-direction: column; padding: 24px; gap: 20px; }
   .steps { gap: 15px; }
   .steps li { padding-right: 0; }
   .hero,.recordHero { grid-template-columns:minmax(0,1fr); min-height:0; }
-  .hero::before,.recordHero::before { height:46px; }
-  .hero::after,.recordHero::after { height:40px; }
+  .hero::before,.hero::after,.recordHero::before,.recordHero::after { display:none; }
   .heroImage { grid-column:1; grid-row:2; min-height:270px; }
   .heroImage::after { background:linear-gradient(0deg,transparent 55%,#10283f 100%); }
   .heroContent,.recordHeroContent { grid-column:1; grid-row:1; justify-self:stretch; width:100%; max-width:none; padding:44px 22px 36px; }

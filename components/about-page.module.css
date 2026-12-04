@@ -206,9 +206,8 @@
 
 @media (max-width: 760px) {
   .container { width: calc(100% - 40px); }
-  .hero { min-height: 460px; align-items: flex-start; }
-  .hero::before { height: 48px; }
-  .hero::after { height: 44px; }
+  .hero { min-height: 460px; margin-bottom:0; border:0; outline:0; box-shadow:none; align-items: flex-start; }
+  .hero::before,.hero::after { display:none; }
   .heroImage img { object-position: 72% center; }
   .heroImage::after { background: linear-gradient(90deg, #10063fcf 0%, #10063fa3 55%, #10063f66 100%); }
   .heroContent { width: calc(100% - 40px); margin-inline: auto; padding: 112px 0 60px; }

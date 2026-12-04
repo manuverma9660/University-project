@@ -1,34 +1,41 @@
+import nodemailer from "nodemailer";
+
 type NotificationEmail = {
   subject: string;
   text: string;
 };
 
-/** Send an admissions alert through Resend. Missing mail configuration never blocks form submission. */
+/** Send admissions alerts through the institution's Gmail account. */
 export async function sendAdmissionsNotification({ subject, text }: NotificationEmail) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.ADMISSIONS_NOTIFICATION_EMAIL || process.env.ADMIN_EMAIL;
-  const from = process.env.EMAIL_FROM || "ITHS Website <onboarding@resend.dev>";
+  const gmailUser = process.env.GMAIL_USER?.trim();
+  const appPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "");
+  const to = process.env.ADMISSIONS_NOTIFICATION_EMAIL?.trim() || gmailUser;
 
-  if (!apiKey || !to) {
-    console.warn("Admissions email notification skipped: configure RESEND_API_KEY and ADMISSIONS_NOTIFICATION_EMAIL.");
+  if (!gmailUser || !appPassword || !to) {
+    console.warn("Admissions email notification skipped: configure GMAIL_USER, GMAIL_APP_PASSWORD, and ADMISSIONS_NOTIFICATION_EMAIL.");
     return false;
   }
 
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user: gmailUser, pass: appPassword },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
+
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject, text }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+    await transporter.sendMail({
+      from: `ITHS Website <${gmailUser}>`,
+      to,
+      subject,
+      text,
     });
-    if (!response.ok) {
-      console.error("Admissions email notification failed:", response.status, (await response.text()).slice(0, 500));
-      return false;
-    }
     return true;
   } catch (error) {
-    console.error("Admissions email notification failed:", error instanceof Error ? error.message : "Unknown email error.");
+    console.error("Admissions Gmail notification failed:", error instanceof Error ? error.message : "Unknown Gmail SMTP error.");
     return false;
+  } finally {
+    transporter.close();
   }
 }

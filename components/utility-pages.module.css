@@ -101,11 +101,10 @@
   .help { align-items: stretch; flex-direction: column; padding: 24px; }
   .postImage { height: 220px; }
   .postBody { padding: 22px; }
-  .faqHero { min-height:0; padding-block:56px 96px; }
+  .faqHero { min-height:0; margin-bottom:0; border:0; outline:0; box-shadow:none; padding-block:56px 96px; }
   .faqHero > .container { width:calc(100% - 40px); }
   .faqHero h1 { max-width:600px; font-size:clamp(38px,9vw,50px); }
-  .faqHero::before { height:48px; }
-  .faqHero::after { height:42px; }
+  .faqHero::before,.faqHero::after { display:none; }
   .faqFeature { grid-template-columns:1fr; gap:22px; margin-bottom:42px; padding:18px; border-radius:16px; }
   .faqImage { height:250px; }
   .faqList details { padding-inline:17px; }

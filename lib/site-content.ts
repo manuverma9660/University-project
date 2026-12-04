@@ -33,7 +33,7 @@ export const leadership = [
     name: "Prof. Pulakes Purkait",
     title: "Director",
     badge: "Director",
-    image: "https://www.translationalhealthscience.in/wp-content/uploads/2025/07/Prof-Pulakes-Purkait-Founder-of-Embryogenesis.webp",
+    image: "/home/director.webp",
     href: "/about/director-message/",
     credentials: ["Ph.D. in Anthropology (Medical Genetics)", "Post Doc Fetal Programming", "15+ Patents", "30+ Publications"],
     description: "After 20+ years in reproductive medicine, one question stood out: why aren’t students learning what clinics actually need? That question became ITHS. The curriculum is built around real lab skills, students train at actual IVF clinics, not just classrooms.",
