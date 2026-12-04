@@ -28,13 +28,16 @@ export function HomeNotices() {
           {[false, true].map(copy => <ul key={String(copy)} className={copy ? `${styles.list} ${styles.copy}` : styles.list} aria-hidden={copy || undefined} aria-label={copy ? undefined : "Latest ITHS announcements"}>
             {notices.map(notice => <li key={notice.href}>
               <span className={styles.notice}>
-                <span>{notice.title}</span>{notice.href === "/apply/" && <strong className={styles.apply}>Apply now</strong>}
+                <span>{notice.title}</span>
               </span>
             </li>)}
           </ul>)}
         </div>
       </div>
+      <a className={styles.apply} href="/apply/">Apply now</a>
+      <button className={styles.close} type="button" aria-label="Close announcements" onClick={() => setClosed(true)}>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+      </button>
     </div>
-    <button className={styles.close} type="button" aria-label="Close announcements" onClick={() => setClosed(true)}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button>
   </aside>;
 }

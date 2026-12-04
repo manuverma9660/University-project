@@ -1,21 +1,49 @@
 "use client";
 
 import { SiteIcon } from "@/components/site-icon";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { campuses, departments } from "@/lib/site-content";
-import { siteConfig } from "@/lib/site-config";
+import { admissionsGmailHref, siteConfig } from "@/lib/site-config";
 
 export function HomeEnquiryForm() {
-  const [emailLink, setEmailLink] = useState("");
-  function prepareEnquiry(event: FormEvent<HTMLFormElement>) {
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState<"success" | "error">("success");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!message) return;
+    const timeout = window.setTimeout(() => {
+      if (messageType === "success") window.location.reload();
+      else setMessage("");
+    }, 2000);
+    return () => window.clearTimeout(timeout);
+  }, [message, messageType]);
+
+  async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const body = `Admissions enquiry\n\nName: ${data.get("name")}\nEnquiring as: ${data.get("role")}\nMobile: ${data.get("phone")}\nEmail: ${data.get("email")}\nProgramme: ${data.get("programme")}\nPreferred campus: ${data.get("campus")}\n\nI agree that ITHS may use these details to answer my enquiry.`;
-    setEmailLink(`mailto:${siteConfig.admissionsEmail}?subject=${encodeURIComponent("ITHS programme enquiry")}&body=${encodeURIComponent(body)}`);
+    if (!form.reportValidity() || isSubmitting) return;
+    setIsSubmitting(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), formType: "admissions", topic: "homepage-enquiry" }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "We could not save your enquiry. Please try again.");
+      setMessageType("success");
+      setMessage("Thank you. Your enquiry has been saved in ITHS records.");
+      form.reset();
+    } catch (error) {
+      setMessageType("error");
+      setMessage(error instanceof Error ? error.message : "We could not save your enquiry. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
-  return <form className="home-enquiry-card" id="home-enquiry" onSubmit={prepareEnquiry} onChange={() => setEmailLink("")}>
+  return <form className="home-enquiry-card" id="home-enquiry" onSubmit={submitEnquiry}>
     <div className="home-enquiry-head">
       <h2>Enquire now</h2>
       <p>Speak to an admissions counsellor. Let us help you find your next step.</p>
@@ -37,8 +65,8 @@ export function HomeEnquiryForm() {
       <label>Preferred campus <small>(optional)</small><select name="campus" defaultValue="Not sure yet"><option>Not sure yet</option>{campuses.map(item => <option key={item.href}>{item.title}</option>)}</select></label>
     </div>
     <label className="home-consent"><input type="checkbox" name="consent" required /><span>I agree that ITHS may use these details to answer my enquiry and help me with admissions.</span></label>
-    <button className="button button-red home-enquiry-submit" type="submit">Prepare enquiry <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></button>
-    <small className="home-form-note">Send your enquiry through your <a href={`mailto:${siteConfig.admissionsEmail}`}>email</a> app, or <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>call admissions</a>.</small>
-    {emailLink && <div className="home-enquiry-result" role="status"><strong>Your enquiry is ready.</strong><p>Open your email app and send it to admissions. Your details have not been submitted yet.</p><a className="button button-primary" href={emailLink}>Open email to send</a></div>}
+    <button className="button button-red home-enquiry-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : "Submit enquiry"} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></button>
+    <small className="home-form-note">Your enquiry is saved to ITHS records. For urgent questions, <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>call admissions</a> or <a href={admissionsGmailHref} target="_blank" rel="noopener noreferrer">email admissions</a>.</small>
+    {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
   </form>;
 }

@@ -14,6 +14,8 @@ const admissionProgrammes = courseCatalogue.map(course => course.title);
 /** Admissions form matching the fields shown on the official admissions page. */
 export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquiryFormProps) {
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState<"success" | "error">("success");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [topic, setTopic] = useState("admissions");
 
   useEffect(() => {
@@ -21,22 +23,50 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
     if (["fees", "campus", "graduate-story", "research", "publications", "patents", "collaboration"].includes(requestedTopic ?? "")) setTopic(requestedTopic ?? "admissions");
   }, []);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+    if (!message) return;
+    const timeout = window.setTimeout(() => {
+      if (messageType === "success") window.location.reload();
+      else setMessage("");
+    }, 2000);
+    return () => window.clearTimeout(timeout);
+  }, [message, messageType]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (event.currentTarget.reportValidity()) {
-      setMessage("Preview only: your enquiry details have not been sent or stored.");
+    const form = event.currentTarget;
+    if (!form.reportValidity() || isSubmitting) return;
+    setIsSubmitting(true);
+    setMessage("");
+    const values = Object.fromEntries(new FormData(form).entries());
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, formType: variant, topic: values.topic || topic }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "We could not save your enquiry. Please try again.");
+      setMessageType("success");
+      setMessage("Thank you. Your enquiry has been saved in ITHS records.");
+      form.reset();
+    } catch (error) {
+      setMessageType("error");
+      setMessage(error instanceof Error ? error.message : "We could not save your enquiry. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
   if (variant === "contact") return <form className="enquiry-form admission-enquiry-form contact-message-form" onSubmit={handleSubmit}>
     <label><span>Name <b>*</b></span><input name="name" autoComplete="name" minLength={2} maxLength={100} placeholder="Enter Your Name" required /></label>
-    <label><span>Number <b>*</b></span><input name="phone" type="tel" autoComplete="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} placeholder="Enter Your Number" required /></label>
-    <label><span>Email <b>*</b></span><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="Enter Your Email" required /></label>
-    <label><span>Program</span><select name="programme" defaultValue=""><option value="">Select Program</option>{admissionProgrammes.map(programme => <option key={programme}>{programme}</option>)}</select></label>
-    <label><span>Campus</span><select name="campus" defaultValue=""><option value="">Select Campus</option>{["Chandigarh (Mohali)", "Hoshiarpur", "Shimla", "Bhopal"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
-    <label><span>Message</span><textarea name="message" rows={4} maxLength={1500} placeholder="Enter Your Message" /></label>
-    <button className="button button-primary form-button" type="submit">SUBMIT</button>
-    {message && <p className="form-message form-info" role="status">{message}</p>}
+    <label><span>Phone number <b>*</b></span><input name="phone" type="tel" autoComplete="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} placeholder="10-digit mobile number" required /></label>
+    <label><span>Email address <b>*</b></span><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" required /></label>
+    <label><span>Programme of interest</span><select name="programme" defaultValue=""><option value="">Choose a programme</option>{admissionProgrammes.map(programme => <option key={programme}>{programme}</option>)}</select></label>
+    <label><span>Preferred campus</span><select name="campus" defaultValue=""><option value="">Choose a campus</option>{["Chandigarh (Mohali)", "Hoshiarpur", "Shimla", "Bhopal"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
+    <label><span>Message</span><textarea name="message" rows={3} maxLength={1500} placeholder="Enter Your Message" /></label>
+    <button className="button button-primary form-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : <>Send my enquiry <SiteIcon name="arrowRight" /></>}</button>
+    {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
   </form>;
 
   return <form className="enquiry-form admission-enquiry-form" onSubmit={handleSubmit}>
@@ -49,19 +79,48 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
     <label><span>Level <b>*</b></span><select name="level" defaultValue="" required><option value="" disabled>Select a level</option>{["B.Sc.", "B.Tech", "M.Sc.", "PG Diploma", "Ph.D."].map(level => <option key={level}>{level}</option>)}</select></label>
     <label><span>Preferred Campus <b>*</b></span><select name="campus" defaultValue="" required><option value="" disabled>Select a campus</option>{["Chandigarh (Mohali)", "Hoshiarpur", "Shimla", "Bhopal"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
     <label><span>Your Message</span><textarea name="message" rows={4} maxLength={1500} placeholder="Share your question (optional)" /></label>
-    <button className="button button-primary form-button" type="submit">Submit enquiry</button>
-    {message && <p className="form-message form-info" role="status">{message}</p>}
+    <button className="button button-primary form-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : "Submit enquiry"}</button>
+    {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
   </form>;
 }
 
 export function EnquiryForm({ compact = false, campaign = false, courseOptions = departments.flatMap(department => [`B.Sc. ${department.shortTitle}`, `M.Sc. ${department.shortTitle}`]) }: EnquiryFormProps) {
   const [message, setMessage] = useState("");
-  const [verificationLoading, setVerificationLoading] = useState(false);
+  const [messageType, setMessageType] = useState<"success" | "error">("success");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+    if (!message) return;
+    const timeout = window.setTimeout(() => {
+      if (messageType === "success") window.location.reload();
+      else setMessage("");
+    }, 2000);
+    return () => window.clearTimeout(timeout);
+  }, [message, messageType]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!event.currentTarget.reportValidity()) return;
-    setMessage("Your details have not been sent or stored. Please call admissions or contact us on WhatsApp to complete your enquiry.");
+    const form = event.currentTarget;
+    if (!form.reportValidity() || isSubmitting) return;
+    setIsSubmitting(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), formType: "admissions", topic: campaign ? "campaign" : compact ? "course-callback" : undefined }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "We could not save your enquiry. Please try again.");
+      setMessageType("success");
+      setMessage("Thank you. Your enquiry has been saved in ITHS records.");
+      form.reset();
+    } catch (error) {
+      setMessageType("error");
+      setMessage(error instanceof Error ? error.message : "We could not save your enquiry. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   if (campaign) return <form className="enquiry-card enquiry-card-course enquiry-card-campaign" onSubmit={handleSubmit}>
@@ -72,9 +131,8 @@ export function EnquiryForm({ compact = false, campaign = false, courseOptions =
     <label><input name="city" autoComplete="address-level2" maxLength={100} placeholder="City" /></label>
     <label><input name="state" autoComplete="address-level1" maxLength={100} placeholder="State" /></label>
     <label><select name="programme" defaultValue=""><option value="">Select Course Type</option>{courseOptions.map(option => <option key={option} value={option}>{option}</option>)}</select></label>
-    <label className="campaign-human"><input name="human" type="checkbox" required onChange={() => { setVerificationLoading(true); window.setTimeout(() => setVerificationLoading(false), 900); }} /><span className="campaign-human-copy">I’m not a robot</span><span className="campaign-captcha-mark" aria-hidden="true">{verificationLoading ? <i /> : <svg viewBox="0 0 40 36"><path d="M16 4a13 13 0 0 1 16 9" fill="none" stroke="#4285f4" strokeWidth="6"/><path d="m30 4 5 9-10 1" fill="#4285f4"/><path d="M25 32A13 13 0 0 1 8 23" fill="none" stroke="#9aa0a6" strokeWidth="6"/><path d="m10 32-5-9 10-1" fill="#9aa0a6"/><path d="M6 17a13 13 0 0 1 5-10" fill="none" stroke="#4285f4" strokeWidth="6"/></svg>}</span><small>reCAPTCHA</small></label>
-    <button className="button button-primary form-button" type="submit">Submit</button>
-    {message && <p className="form-message form-info" role="status">{message}</p>}
+    <button className="button button-primary form-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : "Submit"}</button>
+    {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
     <div className="enquiry-instant"><span>or instant connect</span></div>
     <a className="enquiry-whatsapp" href="https://wa.me/917696614978" target="_blank" rel="noreferrer">CHAT ON WHATSAPP</a>
     <a className="enquiry-call" href="tel:+917696614978">Or call: +91 76966 14978</a>
@@ -90,7 +148,7 @@ export function EnquiryForm({ compact = false, campaign = false, courseOptions =
     <label>{compact ? "Program Type" : "Programme of interest"}<select name="programme" defaultValue=""><option value="">{compact ? "Program Type..." : "Select a programme (optional)"}</option>{(compact ? courseOptions : departments.map(department => department.shortTitle)).map(option => <option key={option} value={option}>{option}</option>)}</select></label>
     {!compact && <label>Your message<textarea name="message" rows={4} maxLength={1500} placeholder="Share your question or story (optional)" /></label>}
     {!compact && <label className="consent-label"><input name="consent" type="checkbox" required /> I agree that ITHS may contact me about this enquiry.</label>}
-    <button className="button button-primary form-button" type="submit">{compact ? "Submit" : "Preview enquiry"}{!compact && <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>}</button>
-    {message && <p className="form-message form-info" role="status">{message}</p>}
+    <button className="button button-primary form-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : compact ? "Submit" : "Send enquiry"}{!compact && <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>}</button>
+    {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
   </form>;
 }

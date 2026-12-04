@@ -8,7 +8,7 @@ import { IthsSetLandingPage } from "@/components/iths-set-page";
 import { courseCatalogue } from "@/lib/course-catalogue";
 import { campusDetails } from "@/lib/campus-details";
 import { campuses } from "@/lib/site-content";
-import { siteConfig } from "@/lib/site-config";
+import { admissionsGmailHref, siteConfig } from "@/lib/site-config";
 import styles from "./admission-pages.module.css";
 
 const admissionPages: Record<string, { title: string; eyebrow: string; intro: string; points: string[] }> = {
@@ -134,7 +134,7 @@ export function ApplicationPage() {
 }
 
 export function AdmissionEnquiryPage() {
-  return <main id="main-content" className={styles.page}><Hero eyebrow="Admissions help" title="Let’s plan your next step" intro="Ask about course fit, eligibility, fees, scholarships, dates or campus options. Share your qualification and programme of interest so admissions can guide you." image="/admissions/admissions-hero.png" /><section className={styles.formSection}><div className={styles.container}><div><p className={styles.eyebrow}>Get in touch</p><h2>Share your question</h2><p>Tell us what you would like to study and where you hope to study. The admissions team can help you understand the next step.</p><div className={styles.enquiryContactCards}><a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}><span><SiteIcon name="phone" /></span><span><small>Call admissions</small><strong>{siteConfig.admissionsPhone}</strong></span></a><a href={`mailto:${siteConfig.admissionsEmail}`}><span><SiteIcon name="mail" /></span><span><small>Email admissions</small><strong>{siteConfig.admissionsEmail}</strong></span></a></div><p className={styles.formNote}>This enquiry form is a frontend preview; submitting it does not send or save your details.</p></div><AdmissionEnquiryForm /></div></section></main>;
+  return <main id="main-content" className={styles.page}><Hero eyebrow="Admissions help" title="Let’s plan your next step" intro="Ask about course fit, eligibility, fees, scholarships, dates or campus options. Share your qualification and programme of interest so admissions can guide you." image="/admissions/admissions-hero.png" /><section className={styles.formSection}><div className={styles.container}><div><p className={styles.eyebrow}>Get in touch</p><h2>Share your question</h2><p>Tell us what you would like to study and where you hope to study. The admissions team can help you understand the next step.</p><div className={styles.enquiryContactCards}><a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}><span><SiteIcon name="phone" /></span><span><small>Call admissions</small><strong>{siteConfig.admissionsPhone}</strong></span></a><a href={admissionsGmailHref} target="_blank" rel="noopener noreferrer"><span><SiteIcon name="mail" /></span><span><small>Email admissions</small><strong>{siteConfig.admissionsEmail}</strong></span></a></div><p className={styles.formNote}>Your enquiry is saved in ITHS records for the admissions team to review.</p></div><AdmissionEnquiryForm /></div></section></main>;
 }
 
 export function IthsSetPage() {

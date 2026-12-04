@@ -2,7 +2,7 @@ import { SiteIcon } from "@/components/site-icon";
 import Image from "next/image";
 import Link from "next/link";
 import { AdmissionEnquiryForm } from "@/components/enquiry-form";
-import { siteConfig } from "@/lib/site-config";
+import { admissionsGmailHref, siteConfig } from "@/lib/site-config";
 import styles from "./contact-page.module.css";
 
 const campuses = [
@@ -39,7 +39,7 @@ export function ContactPage() {
         <div className={styles.contactCards}>
           <a href={`tel:${admissionsPhone}`}><span className={styles.contactIcon} aria-hidden="true"><SiteIcon name="phone" /></span><span><small>Phone</small><strong>+91 7696614978</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
           <a href="https://wa.me/917696614978" target="_blank" rel="noreferrer"><span className={`${styles.contactIcon} ${styles.whatsapp}`} aria-hidden="true"><SiteIcon name="chat" /></span><span><small>WhatsApp</small><strong>Chat with us instantly</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
-          <a href={`mailto:${siteConfig.admissionsEmail}`}><span className={`${styles.contactIcon} ${styles.email}`} aria-hidden="true"><SiteIcon name="mail" /></span><span><small>Email</small><strong>Admission.iths@gmail.com</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
+          <a href={admissionsGmailHref} target="_blank" rel="noopener noreferrer"><span className={`${styles.contactIcon} ${styles.email}`} aria-hidden="true"><SiteIcon name="mail" /></span><span><small>Email</small><strong>Admission.iths@gmail.com</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
           <article><span className={`${styles.contactIcon} ${styles.hours}`} aria-hidden="true"><SiteIcon name="clock" /></span><span><small>Office Hours</small><strong>Mon-Sat: 9AM-6PM</strong></span></article>
         </div>
       </div>
@@ -47,7 +47,7 @@ export function ContactPage() {
 
     <section className={styles.messageSection} id="send-message">
       <div className={`${styles.container} ${styles.messageLayout}`}>
-        <div className={styles.messageIntro}><p className={styles.eyebrow}>Send a message</p><h2>Tell us what you’re looking for.</h2><p>Share your programme and campus preference, and include the question you’d like admissions to answer.</p><div className={styles.responseNote}><span aria-hidden="true"><SiteIcon name="arrowRight" /></span><p><strong>Helpful details</strong><br />Your qualification, programme and preferred campus help us understand your enquiry.</p></div><p className={styles.disclaimer}>This form is a local preview; it does not send or store your details. For an official response, call or email admissions.</p></div>
+        <div className={styles.messageIntro}><p className={styles.eyebrow}>Send a message</p><h2>Tell us what you’re looking for.</h2><p>Share your programme and campus preference, and include the question you’d like admissions to answer.</p><div className={styles.responseNote}><span aria-hidden="true"><SiteIcon name="arrowRight" /></span><p><strong>Helpful details</strong><br />Your qualification, programme and preferred campus help us understand your enquiry.</p></div><p className={styles.disclaimer}>Your enquiry is saved in ITHS records for the admissions team to review. For urgent help, call admissions.</p></div>
         <div className={styles.formCard}><div className={styles.formHeading}><div><p className={styles.eyebrow}>Admissions enquiry</p><h2>How can we help?</h2></div><span>Programme · campus · question</span></div><AdmissionEnquiryForm variant="contact" /></div>
       </div>
     </section>

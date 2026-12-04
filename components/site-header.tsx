@@ -221,7 +221,7 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
         >
           {columns.map(column => <div className="mega-column" key={column.title}>
             <p>{column.title}</p>
-            {column.items.map(item => <Link href={item.href} key={item.href} title={item.status} onClick={close}>{item.title}{item.description && <small>{item.description}</small>}{item.status && <small>{item.status}</small>}</Link>)}
+            {column.items.map(item => <Link href={item.href} key={item.href} title={item.status} onClick={close}><span className="mega-link-label">{item.title}{item.description && <small>{item.description}</small>}{item.status && <small>{item.status}</small>}</span></Link>)}
             {!column.items.length && <small>Updates coming soon.</small>}
           </div>)}
         </div>
@@ -464,7 +464,8 @@ export function SiteHeader() {
                     : (group.columns ? group.columns.flatMap(column => column.items) : (group.items ?? [])).filter(item => item.href !== group.href).length;
                   const isCompactSplit = !group.columns && cardCount > 0 && cardCount <= 2;
                   const isCampusesSplit = group.label === "Campuses";
-                  const isGroupActive = isPathActive(pathname, group.href) || group.items?.some(item => isPathActive(pathname, item.href)) || group.columns?.some(column => column.items.some(item => isPathActive(pathname, item.href)));
+                  const directRouteActive = navigation.some(item => item.direct && isPathActive(pathname, item.href));
+                  const isGroupActive = isPathActive(pathname, group.href) || (!directRouteActive && (group.items?.some(item => isPathActive(pathname, item.href)) || group.columns?.some(column => column.items.some(item => isPathActive(pathname, item.href)))));
                   return group.direct ? <Link className={`direct-nav-link${isPathActive(pathname, group.href) ? " is-active" : ""}`} href={group.href} key={group.label} aria-current={isPathActive(pathname, group.href) ? "page" : undefined} onClick={() => setMobileOpen(false)}>{group.label}</Link> : <div className={`nav-dropdown${openMenu === group.label ? " menu-open" : ""}${group.label === "News" ? " nav-dropdown-align-right" : ""}`} key={group.label} onMouseEnter={() => hoverMenu(group.label)} onMouseLeave={() => leaveMenu(group.label)} onBlur={event => { if (!mobileOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenMenu(current => current === group.label ? null : current); }}>
                     <button type="button" className={`nav-trigger${isGroupActive ? " is-active" : ""}`} aria-expanded={openMenu === group.label} aria-controls={`nav-menu-${group.label.toLowerCase().replaceAll(" ", "-").replaceAll("@", "at")}`} onClick={() => toggleMenu(group.label)}>{group.label}<span className="nav-chevron" aria-hidden="true" /></button>
                     {openMenu === group.label && <><span className={`nav-menu-bridge${group.label === "News" ? " nav-menu-bridge-right" : ""}`} aria-hidden="true" /><div id={`nav-menu-${group.label.toLowerCase().replaceAll(" ", "-").replaceAll("@", "at")}`} className={`mega-menu ${group.columns ? "mega-menu-columns" : ""}${group.columns?.length === 1 ? " mega-menu-single-column" : ""}${isCompactSplit ? " mega-menu-split" : ""}${isCampusesSplit ? " mega-menu-campuses" : ""}${group.label === "News" ? " mega-menu-align-right" : ""}`}>

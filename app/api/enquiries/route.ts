@@ -1,0 +1,103 @@
+import { createClient } from "@supabase/supabase-js";
+import { NextResponse } from "next/server";
+import { sendAdmissionsNotification } from "@/lib/email-notifications";
+
+export const runtime = "nodejs";
+
+const allowedFormTypes = new Set(["contact", "admissions", "iths_set"]);
+const limits: Record<string, number> = {
+  name: 100,
+  phone: 20,
+  email: 254,
+  programme: 200,
+  campus: 120,
+  city: 100,
+  state: 100,
+  level: 80,
+  topic: 80,
+  message: 1500,
+  role: 40,
+};
+
+function cleanText(value: unknown, maxLength: number) {
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+}
+
+export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > 12_000) {
+    return NextResponse.json({ error: "The submitted form is too large." }, { status: 413 });
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("Invalid request");
+  } catch {
+    return NextResponse.json({ error: "Please check the form and try again." }, { status: 400 });
+  }
+
+  const formType = cleanText(body.formType, 20);
+  const enquiry = Object.fromEntries(
+    Object.entries(limits).map(([field, maxLength]) => [field, cleanText(body[field], maxLength)]),
+  );
+  if (!allowedFormTypes.has(formType)) {
+    return NextResponse.json({ error: "This form is not supported." }, { status: 400 });
+  }
+  if (enquiry.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email) || !/^[0-9+()\s-]{10,20}$/.test(enquiry.phone)) {
+    return NextResponse.json({ error: "Please enter a valid name, phone number and email address." }, { status: 400 });
+  }
+  if (formType === "iths_set" && body.consent !== "on" && body.consent !== true) {
+    return NextResponse.json({ error: "Please accept the contact consent to register." }, { status: 400 });
+  }
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+    || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabasePublishableKey) {
+    return NextResponse.json({ error: "Enquiry storage is not configured yet." }, { status: 503 });
+  }
+
+  const supabase = createClient(supabaseUrl, supabasePublishableKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { error } = await supabase.from("enquiries").insert({
+    form_type: formType,
+    full_name: enquiry.name,
+    phone: enquiry.phone,
+    email: enquiry.email,
+    programme: enquiry.programme || null,
+    campus: enquiry.campus || null,
+    city: enquiry.city || null,
+    state: enquiry.state || null,
+    level: enquiry.level || null,
+    topic: enquiry.topic || null,
+    message: enquiry.message || null,
+    enquiring_as: enquiry.role || null,
+    consent: body.consent === "on" || body.consent === true,
+  });
+
+  if (error) {
+    console.error("Supabase enquiry insert failed:", error.code);
+    return NextResponse.json({ error: "We could not save your enquiry. Please try again." }, { status: 500 });
+  }
+
+  const displayType = formType === "iths_set" ? "ITHS-SET registration" : `${formType} enquiry`;
+  await sendAdmissionsNotification({
+    subject: `New ${displayType}: ${enquiry.name}`,
+    text: [
+      `A new ${displayType} was submitted on the ITHS website.`,
+      "",
+      `Name: ${enquiry.name}`,
+      `Email: ${enquiry.email}`,
+      `Phone: ${enquiry.phone}`,
+      `Programme: ${enquiry.programme || "—"}`,
+      `Campus: ${enquiry.campus || "—"}`,
+      `City: ${enquiry.city || "—"}`,
+      `Course level: ${enquiry.level || "—"}`,
+      `Message: ${enquiry.message || "—"}`,
+    ].join("\n"),
+  });
+
+  return NextResponse.json({ ok: true }, { status: 201 });
+}

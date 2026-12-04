@@ -124,7 +124,8 @@
 .site-header .home-link::after { display: none !important; content: none !important; }
 .site-header .placement-nav-link:hover, .site-header .direct-nav-link:hover, .site-header .nav-trigger:hover { color: var(--header-accent); }
 .site-header .placement-nav-link:hover::after, .site-header .direct-nav-link:hover::after, .site-header .nav-trigger:hover::after, .site-header .nav-dropdown.menu-open > .nav-trigger::after, .site-header .placement-nav-link.is-active::after, .site-header .direct-nav-link.is-active::after, .site-header .nav-trigger.is-active::after { transform:scaleX(1); }
-.site-header .nav-chevron { width: 6px; height: 6px; transition: transform .24s ease; }
+.site-header .nav-chevron { display: inline-block; flex: 0 0 7px; width: 7px; height: 7px; box-sizing: border-box; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .24s ease; }
+.site-header .nav-dropdown.menu-open .nav-chevron { transform: translateY(1px) rotate(225deg); }
 .site-header .header-actions .header-apply { position: relative; isolation: isolate; overflow: hidden; min-width: 150px; min-height: 49px; padding: 0 25px; border: 1px solid var(--header-accent); border-radius: 999px; background: var(--header-accent); color: #fff; font-size: 16px; text-transform: none; transition: transform .22s ease, box-shadow .22s ease; }
 .site-header .header-apply::before { position: absolute; z-index: -1; inset: 0; background: #ffffff40; content: ""; transform: translateX(-105%) skewX(-20deg); transition: transform .4s ease; }
 .site-header .header-actions .header-apply:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #dc262640; }
@@ -530,3 +531,9 @@
   .site-header .header-actions .header-enquire, .site-header .header-actions .header-apply { min-width: 62px; padding-inline: 7px; font-size: 10.5px; }
   .site-header .header-actions .header-apply { min-width: 52px; }
 }
+.site-header .mega-menu .mega-column > a { width:auto; max-width:none; background:transparent; }
+.site-header .mega-menu .mega-column > a:hover,
+.site-header .mega-menu .mega-column > a:focus-visible { background:transparent; }
+.site-header .mega-menu .mega-link-label { display:inline-block; width:fit-content; max-width:100%; padding:3px 8px; margin:-3px -8px; border-radius:7px; vertical-align:top; transition:background-color .16s ease; }
+.site-header .mega-menu .mega-column > a:hover .mega-link-label,
+.site-header .mega-menu .mega-column > a:focus-visible .mega-link-label { background:#fff1f2; }

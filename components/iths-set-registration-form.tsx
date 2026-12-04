@@ -13,11 +13,29 @@ const programmes = [
 ];
 
 export function IthsSetRegistrationForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (event.currentTarget.reportValidity()) setSubmitted(true);
+    const form = event.currentTarget;
+    if (!form.reportValidity() || submitting) return;
+    setSubmitting(true);
+    setMessage("");
+    const data = new FormData(form);
+    data.set("formType", "iths_set");
+    data.set("level", String(data.get("course") || ""));
+    try {
+      const response = await fetch("/api/enquiries", { method: "POST", body: JSON.stringify(Object.fromEntries(data)), headers: { "Content-Type": "application/json" } });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "We could not save your registration. Please try again.");
+      form.reset();
+      setMessage("Registration received. The admissions team can now review your details.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "We could not save your registration. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return <form className={styles.form} onSubmit={handleSubmit}>
@@ -42,7 +60,8 @@ export function IthsSetRegistrationForm() {
     <label className={styles.unlabelled} htmlFor="iths-set-course"><span className={styles.srOnly}>Course interest</span>
       <select id="iths-set-course" name="course" aria-label="Course interest" defaultValue=""><option value="">Course interest</option>{["B.Sc.", "M.Sc.", "Ph.D.", "PG Diploma"].map(course => <option key={course}>{course}</option>)}</select>
     </label>
-    <button className={styles.submit} type="submit">Submit</button>
-    {submitted && <p className={styles.notice} role="status">Your details have not been sent. Online submission is not connected yet. To complete registration, call <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>{siteConfig.admissionsPhone}</a> or use the <a href="https://www.translationalhealthscience.in/iths-set/" target="_blank" rel="noreferrer">official registration form</a>.</p>}
+    <label className={styles.consent}><input name="consent" type="checkbox" required /> <span>I agree that ITHS may contact me about ITHS-SET.</span></label>
+    <button className={styles.submit} type="submit" disabled={submitting}>{submitting ? "Submitting…" : "Submit"}</button>
+    {message && <p className={styles.notice} role="status">{message} {message.includes("received") && <>For questions, call <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>{siteConfig.admissionsPhone}</a>.</>}</p>}
   </form>;
 }

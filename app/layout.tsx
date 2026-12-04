@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SiteMotion } from "@/components/site-motion";
@@ -20,16 +21,18 @@ export const metadata: Metadata = {
     `Explore programmes, research, admissions, and campus life at ${siteConfig.name}.`,
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const pathname = (await headers()).get("x-pathname") || "";
+  const isAdminRoute = pathname.startsWith("/admin");
   return (
     <html lang="en">
-      <body>
-        <a className="skip-link" href="#main-content">Skip to content</a>
-        <SiteHeader />
+      <body className={isAdminRoute ? `admin-shell${pathname === "/admin/login" ? " admin-login-shell" : ""}` : undefined}>
+        {!isAdminRoute && <a className="skip-link" href="#main-content">Skip to content</a>}
+        {!isAdminRoute && <SiteHeader />}
         {children}
-        <SiteFooter />
-        <SiteMotion />
-        <SiteChatbot />
+        {!isAdminRoute && <SiteFooter />}
+        {!isAdminRoute && <SiteMotion />}
+        {!isAdminRoute && <SiteChatbot />}
       </body>
     </html>
   );

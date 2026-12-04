@@ -4,7 +4,7 @@ import { SiteIcon } from "@/components/site-icon";
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/site-config";
 import styles from "./apply-landing-page.module.css";
 
@@ -27,10 +27,21 @@ export function ApplyLandingPage() {
   const [programme, setProgramme] = useState("");
   const [course, setCourse] = useState("");
   const [campus, setCampus] = useState("");
-  const [emailLink, setEmailLink] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [applicationReference, setApplicationReference] = useState("");
+  const [formMessage, setFormMessage] = useState("");
+  const [trackingMessage, setTrackingMessage] = useState("");
+  const [trackingResult, setTrackingResult] = useState<{ status: string; programme: string; course: string; campus: string; updated_at: string } | null>(null);
+  const [isCheckingStatus, setIsCheckingStatus] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const activeProgramme = programmes.find(item => item.id === programme);
   const availableCampuses = campuses.filter(item => !programme || item.programmes.includes(programme));
+
+  useEffect(() => {
+    if (!applicationReference) return;
+    const timeout = window.setTimeout(() => window.location.reload(), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [applicationReference]);
 
   function chooseCampus(id: string) {
     const selected = campuses.find(item => item.id === id)!;
@@ -38,18 +49,42 @@ export function ApplyLandingPage() {
     if (nextProgramme !== programme) setCourse("");
     setProgramme(nextProgramme);
     setCampus(id);
-    setEmailLink("");
     formRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
     formRef.current?.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
   }
 
-  function prepareApplication(event: FormEvent<HTMLFormElement>) {
+  async function prepareApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!event.currentTarget.reportValidity()) return;
+    const form = event.currentTarget;
+    if (!form.reportValidity() || isSubmitting) return;
+    setIsSubmitting(true);
+    setFormMessage("");
+    const data = new FormData(form);
+    try {
+      const response = await fetch("/api/applications", { method: "POST", body: data });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "We could not save your application. Please try again.");
+      setApplicationReference(result.reference);
+      form.reset();
+      setProgramme(""); setCourse(""); setCampus("");
+    } catch (error) {
+      setFormMessage(error instanceof Error ? error.message : "We could not save your application. Please try again.");
+    } finally { setIsSubmitting(false); }
+  }
+
+  async function checkApplicationStatus(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const campusName = campuses.find(item => item.id === campus)?.name;
-    const body = `Hello ITHS Admissions,\n\nI would like to discuss my application.\n\nName: ${data.get("name")}\nMobile: ${data.get("phone")}\nEmail: ${data.get("email")}\nProgramme: ${activeProgramme?.title}\nCourse type: ${course}\nPreferred university: ${campusName}\n\nPlease guide me on eligibility, course availability and the application process.\n\nI consent to being contacted about my application.`;
-    setEmailLink(`mailto:${siteConfig.admissionsEmail}?subject=${encodeURIComponent("ITHS application enquiry — 2026–27")}&body=${encodeURIComponent(body)}`);
+    setIsCheckingStatus(true); setTrackingMessage(""); setTrackingResult(null);
+    try {
+      const params = new URLSearchParams({ reference: String(data.get("reference") || ""), email: String(data.get("trackingEmail") || "") });
+      const response = await fetch(`/api/applications?${params}`);
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "We could not retrieve your application status.");
+      setTrackingResult(result.application);
+    } catch (error) {
+      setTrackingMessage(error instanceof Error ? error.message : "We could not retrieve your application status.");
+    } finally { setIsCheckingStatus(false); }
   }
 
   return <main id="main-content" className={styles.page}>
@@ -73,7 +108,7 @@ export function ApplyLandingPage() {
         </section>
         <aside className={styles.formPanel} aria-labelledby="apply-form-title">
           <div className={styles.formHeading}><span className={styles.formTag}>LET’S GET STARTED</span><h2 id="apply-form-title">Apply to ITHS</h2><p>A few details. A clearer next step.</p></div>
-          <form ref={formRef} className={styles.form} id="application-form" onSubmit={prepareApplication} onChange={() => setEmailLink("")}>
+          <form ref={formRef} className={styles.form} id="application-form" onSubmit={prepareApplication}>
             <label>Full name <span>*</span><input name="name" autoComplete="name" placeholder="Enter your full name" minLength={2} maxLength={100} required /></label>
             <label>Mobile number <span>*</span><div className={styles.phone}><span>+91</span><input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[6-9][0-9]{9}" maxLength={10} placeholder="10-digit mobile number" required /></div></label>
             <label>Email address <span>*</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required /></label>
@@ -82,10 +117,12 @@ export function ApplyLandingPage() {
               <label>Course type <span>*</span><select name="course" value={course} disabled={!activeProgramme} required onChange={event => setCourse(event.target.value)}><option value="" disabled>Select course type</option>{activeProgramme?.courses.map(item => <option key={item}>{item}</option>)}</select></label>
               <label>Preferred campus <span>*</span><select name="campus" value={campus} required onChange={event => setCampus(event.target.value)}><option value="" disabled>Select campus</option>{availableCampuses.map(item => <option key={item.id} value={item.id}>{item.id === "mohali" ? "Chandigarh (Mohali)" : item.id === "shimla" ? "Shimla Hills" : item.id === "bhopal" ? "Bhopal" : "Hoshiarpur"}</option>)}</select></label>
             </div>
+            <label>Supporting documents <span>(optional)</span><input name="documents" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple /></label>
+            <p className={styles.formNote}>Upload up to 3 PDF, JPG or PNG files, max 5 MB each.</p>
             <label className={styles.consent}><input name="consent" type="checkbox" required /><span>I agree that ITHS may contact me about my application and programme choices.</span></label>
-            <button className={styles.submit} type="submit">Prepare application <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></button>
-            <p className={styles.formNote}>We’ll prepare an email for you to send to admissions. This form does not submit or save your details online.</p>
-            {emailLink && <div className={styles.result} role="status"><strong>Your application enquiry is ready.</strong><p>Send the prepared email to continue with admissions.</p><a href={emailLink}>Open email to send <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></a></div>}
+            <button className={styles.submit} type="submit" disabled={isSubmitting}>{isSubmitting ? "Submitting application…" : "Submit application"} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></button>
+            {formMessage && <p className={styles.formError} role="alert">{formMessage}</p>}
+            {applicationReference && <div className={styles.result} role="status"><strong>Application received.</strong><p>Save this reference to check your application status later:</p><b>{applicationReference}</b></div>}
             <div className={styles.divider}><span>Or connect directly</span></div>
             <a className={styles.whatsapp} href="https://wa.me/917696614978" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.3 7.9L3 21l1.6-4.7A9 9 0 1 1 21 11.5Z" /><path d="m8.5 7.5 1.5 3-1 1a7 7 0 0 0 3 3l1-1 3 1.5" /></svg>Chat on WhatsApp</a>
             <a className={styles.call} href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>Call admissions <strong>{siteConfig.admissionsPhone}</strong></a>
@@ -93,5 +130,15 @@ export function ApplyLandingPage() {
         </aside>
       </div>
     </div>
+    <section className={styles.tracking} aria-labelledby="application-tracking-title">
+      <div><p className={styles.eyebrow}>APPLICATION STATUS</p><h2 id="application-tracking-title">Already applied?</h2><p>Use your application reference and the email address you applied with.</p></div>
+      <form onSubmit={checkApplicationStatus}>
+        <label>Application reference<input name="reference" placeholder="ITHS-XXXXXXXXXX" pattern="ITHS-[A-Fa-f0-9]{10}" required /></label>
+        <label>Email address<input name="trackingEmail" type="email" placeholder="you@example.com" maxLength={254} required /></label>
+        <button className={styles.submit} type="submit" disabled={isCheckingStatus}>{isCheckingStatus ? "Checking…" : "Check status"}</button>
+      </form>
+      {trackingMessage && <p className={styles.formError} role="alert">{trackingMessage}</p>}
+      {trackingResult && <div className={styles.result} role="status"><strong>Status: {trackingResult.status.replaceAll("_", " ")}</strong><p>{trackingResult.programme} · {trackingResult.course} · {trackingResult.campus}</p><small>Last updated {new Date(trackingResult.updated_at).toLocaleDateString("en-IN")}</small></div>}
+    </section>
   </main>;
 }

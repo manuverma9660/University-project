@@ -32,10 +32,24 @@ export function ApplicationPreviewForm() {
 }
 
 export function IthsSetPreviewForm() {
-  const [submitted, setSubmitted] = useState(false);
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (event.currentTarget.reportValidity()) setSubmitted(true);
+    const form = event.currentTarget;
+    if (!form.reportValidity() || submitting) return;
+    setSubmitting(true); setMessage("");
+    const data = new FormData(form);
+    data.set("formType", "iths_set");
+    data.set("level", String(data.get("course") || ""));
+    try {
+      const response = await fetch("/api/enquiries", { method: "POST", body: JSON.stringify(Object.fromEntries(data)), headers: { "Content-Type": "application/json" } });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "We could not save your registration. Please try again.");
+      form.reset(); setMessage("Registration received. The admissions team can now review your details.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "We could not save your registration. Please try again.");
+    } finally { setSubmitting(false); }
   }
   return <form className="enquiry-form test-registration-form" onSubmit={handleSubmit}>
     <p className="eyebrow">ITHS-SET 2026�27</p><h2>Registration preview</h2>
@@ -43,7 +57,9 @@ export function IthsSetPreviewForm() {
     <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
     <label>Mobile number<input name="phone" type="tel" inputMode="tel" pattern="[0-9+() -]{10,18}" autoComplete="tel" required /></label>
     <label>Programme of interest<select name="programme" defaultValue="" required><option value="" disabled>Select a programme</option>{courseCatalogue.map(item => <option key={item.href}>{item.title}</option>)}</select></label>
-    <button className="button button-primary form-button" type="submit">Preview registration <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></button>
-    {submitted && <PreviewNotice message="Frontend preview only. Registration is not open through this form yet; your details have not been sent." />}
+    <label>City<input name="city" autoComplete="address-level2" maxLength={100} /></label>
+    <label className="consent-label"><input name="consent" type="checkbox" required /> I agree that ITHS may contact me about ITHS-SET.</label>
+    <button className="button button-primary form-button" type="submit" disabled={submitting}>{submitting ? "Submitting…" : <>Submit registration <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></>}</button>
+    {message && <PreviewNotice message={message} />}
   </form>;
 }

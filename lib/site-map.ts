@@ -48,7 +48,8 @@ export const navigation: NavigationGroup[] = [
   },
   {
     label: "Research", href: "/research/", columns: [
-      { title: "Research at ITHS", items: pages([["Research at ITHS", "/research/"], ["Research and Development", "/research/research-and-development/"], ["Publications", "/research/publications/"], ["Patents", "/research/patents/"], ["PhD Scholars", "/research/phd-scholars/"], ["Research Projects", "/research/projects/"], ["ITHS Research Club (UG and PG research teams)", "/research/research-club/"], ["CIPRI: Centre for Intellectual Property Rights & Innovation", "/research/cipri/"], ["Research Collaborators", "/research/collaborators/"], ["Partnerships", "/partnerships/"], ["University Partners", "/partnerships/university-partners/"]]) },
+      { title: "Research at ITHS", items: pages([["Research at ITHS", "/research/"], ["Research and Development", "/research/research-and-development/"], ["Publications", "/research/publications/"], ["Patents", "/research/patents/"], ["PhD Scholars", "/research/phd-scholars/"], ["Research Projects", "/research/projects/"]]) },
+      { title: "Research & partnerships", items: pages([["ITHS Research Club (UG and PG research teams)", "/research/research-club/"], ["CIPRI: Centre for Intellectual Property Rights & Innovation", "/research/cipri/"], ["Research Collaborators", "/research/collaborators/"], ["Partnerships", "/partnerships/"], ["University Partners", "/partnerships/university-partners/"]]) },
     ]
   },
   { label: "Contact Us", href: "/contact/", direct: true },

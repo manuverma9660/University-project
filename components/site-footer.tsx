@@ -1,4 +1,5 @@
 import { SiteIcon } from "@/components/site-icon";
+import { admissionsGmailHref } from "@/lib/site-config";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
@@ -56,7 +57,7 @@ export function SiteFooter() {
       <div className="footer-group footer-contact-group">
         <h2>Contact Us</h2>
         <a className="footer-contact-item" href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}><span aria-hidden="true"><SiteIcon name="phone" /></span>{siteConfig.admissionsPhone}</a>
-        <a className="footer-contact-item" href={`mailto:${siteConfig.admissionsEmail}`}><span aria-hidden="true"><SiteIcon name="mail" /></span>{siteConfig.admissionsEmail}</a>
+        <a className="footer-contact-item" href={admissionsGmailHref} target="_blank" rel="noopener noreferrer"><span aria-hidden="true"><SiteIcon name="mail" /></span>{siteConfig.admissionsEmail}</a>
         <Link className="footer-contact-item" href="/contact/"><span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span>Contact admissions</Link>
         <Link className="footer-contact-cta" href="/enquire/">Send an enquiry</Link>
       </div>
