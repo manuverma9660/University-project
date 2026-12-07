@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { HomeEnquiryForm } from "@/components/home-enquiry-form";
 import { HomeProgrammes } from "@/components/home-programmes";
-import { campuses, leadership } from "@/lib/site-content";
+import { leadership } from "@/lib/site-content";
+import { HomeCampuses } from "@/components/home-campuses";
 import { siteConfig } from "@/lib/site-config";
 import { HomeAdmissionsProcess } from "@/components/home-admissions-process";
 import { CampusLifeSlideshow, campusLifeSlideGroups } from "@/components/campus-life-slideshow";
@@ -112,7 +113,7 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="home-section" id="campuses"><div className="container"><SectionHead eyebrow="Campuses" title="Where you can study" description="Explore all six ITHS university partner campuses. Confirm course availability and campus facilities with admissions." href="/campuses/" link="All campuses" /><div className="home-campus-grid">{campuses.map(campus => { const title = campus.title.replace(/\s*\([^)]*\)/g, ""); const showPartnerNameBesideLogo = campus.href === "/campuses/vaishali/" || campus.href === "/campuses/hazaribagh/"; return <Link className="home-campus-card" href={campus.href} key={campus.href}><div className="home-campus-visual"><Image className="home-campus-photo" src={campus.image} alt={`${title} campus`} fill sizes="(max-width: 480px) calc(100vw - 36px), (max-width: 1024px) 45vw, 25vw" /><div className={`home-campus-logo${showPartnerNameBesideLogo ? " home-campus-logo-with-name" : ""}`}><Image src={campus.logo} alt={`${campus.partner} logo`} width={190} height={82} />{showPartnerNameBesideLogo && <span>{campus.partner}</span>}</div></div><div className="home-campus-details"><div><p className="eyebrow">{campus.location}</p><h3>{title}</h3></div><div className="home-campus-partner-box"><p>In collaboration with</p><strong>{campus.partner}</strong></div><span className="text-link">View campus <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></span></div></Link>; })}</div></div></section>
+    <section className="home-section" id="campuses"><div className="container"><SectionHead eyebrow="Campuses" title="Where you can study" description="Explore all six ITHS university partner campuses. Confirm course availability and campus facilities with admissions." href="/campuses/" link="All campuses" /><HomeCampuses /></div></section>
 
     <section className="home-section home-labs" id="labs"><div className="container"><SectionHead eyebrow="Courses" title="Explore the subjects" description="Explore laboratory science across six health science departments." href="/programs/" link="All courses" /><div className="home-lab-grid">{courseCatalogue.filter(course => course.href !== btechCourseHref).map(item => {
       return <Link href={item.href} className="home-lab-card" key={item.href}><Image className="home-lab-photo" src={item.image} alt={`Illustration for ${item.title}`} fill sizes="(max-width: 760px) 100vw, 33vw" /><div className="home-lab-overlay"><h3>{item.title}</h3><p>{item.description}</p><span className="home-lab-link-text">Explore course <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></span></div></Link>;
@@ -122,13 +123,13 @@ export default function HomePage() {
     <section className="home-section home-research" id="research" aria-labelledby="home-research-title">
       <div className="container home-research-wrap">
         <div className="home-research-content">
-          <div className="home-research-header"><p className="eyebrow">Research</p><h2 id="home-research-title">Research at ITHS</h2><p>Explore research and development, and publications.</p></div>
-          <div className="home-research-chips">{[
-            { icon: <><path d="m9 3 5 3-4 7-5-3 4-7Z" /><path d="m8 2 7 4M5 10l-1 2 3 2 1-2M14 9a6 6 0 0 1-1 12H4m4-5H3m6 0v5" /></>, title: "Research and development", href: "/research/research-and-development/", desc: "Research and development at ITHS." },
-            { icon: <><path d="M13 3H5a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10l-7-7Z" /><path d="M13 3v7h7M8 14h8m-8 3h5" /></>, title: "Publications", href: "/research/publications/", desc: "Read about research publications at ITHS." }
-          ].map(item => <Link href={item.href} className="home-research-chip" key={item.href}><span className="home-research-chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" focusable="false">{item.icon}</svg></span><div className="home-research-chip-copy"><h3>{item.title}</h3><p>{item.desc}</p></div><span className="home-research-chip-arrow" aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link>)}</div>
+          <div className="home-research-header"><p className="eyebrow">Discover and learn</p><h2 id="home-research-title">Research at <span>ITHS</span></h2><p>Explore the work and publications that contribute to health science knowledge.</p></div>
           <Link className="home-research-cta" href="/research/">Explore all research <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
         </div>
+        <div className="home-research-chips">{[
+          { icon: <><path d="m9 3 5 3-4 7-5-3 4-7Z" /><path d="m8 2 7 4M5 10l-1 2 3 2 1-2M14 9a6 6 0 0 1-1 12H4m4-5H3m6 0v5" /></>, title: "Research and development", href: "/research/research-and-development/", desc: "Explore research and development at ITHS.", label: "Research focus" },
+          { icon: <><path d="M13 3H5a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10l-7-7Z" /><path d="M13 3v7h7M8 14h8m-8 3h5" /></>, title: "Publications", href: "/research/publications/", desc: "Read research publications from ITHS.", label: "Published work" }
+        ].map(item => <Link href={item.href} className="home-research-chip" key={item.href}><span className="home-research-chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" focusable="false">{item.icon}</svg></span><div className="home-research-chip-copy"><span className="home-research-chip-label">{item.label}</span><h3>{item.title}</h3><p>{item.desc}</p></div><span className="home-research-chip-arrow" aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link>)}</div>
       </div>
     </section>
 

@@ -284,8 +284,9 @@
 .campusPhoto { height: 180px; }
 .campusBody { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-content: start; column-gap: 20px; row-gap: 0; padding: 22px; }
 .campusBody > * { min-width: 0; }
-.partnerLogo { position: absolute; z-index: 2; top: 14px; right: 14px; width: min(174px, calc(100% - 28px)); height: 46px; justify-content: center; margin: 0; padding: 4px 10px; border: 1px solid #e3e9f1; border-radius: 9px; background: #fff; box-shadow: 0 5px 14px rgb(16 39 72 / 12%); }
-.partnerLogo img { max-width: 150px; max-height: 36px; object-position: center; }
+.partnerLogo { position: absolute; z-index: 2; top: 14px; right: 14px; display: flex; width: min(240px, calc(100% - 28px)); height: 54px; align-items: center; justify-content: flex-start; gap: 9px; margin: 0; padding: 6px 10px; border: 1px solid #e3e9f1; border-radius: 10px; background: #fff; box-shadow: 0 5px 14px rgb(16 39 72 / 12%); }
+.partnerLogo img { width: 70px; height: 38px; flex: 0 0 70px; max-width: 70px; max-height: 38px; object-fit: contain; object-position: center; }
+.partnerLogo span { display: -webkit-box; flex: 1; max-width: 150px; min-width: 0; overflow: hidden; color: #102748; font-size: 12px; font-weight: 700; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .kicker, .campusBody h3, .partnerName, .description { grid-column: 1 / -1; }
 .campusBody .kicker { margin-bottom: 6px; }
 .campusBody h3 { font-size: clamp(24px, 2vw, 28px); }
@@ -306,7 +307,7 @@
 .cardActions { margin-top: 8px; }
 .cardActions .button, .outlineButton { min-height: 42px; }
 @media (max-width: 1000px) {
-  .campusGrid { max-width: 520px; grid-template-columns: minmax(0, 1fr); }
+  .campusGrid { max-width: 520px; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 @media (max-width: 760px) {
   .campusGrid { max-width: 520px; }
@@ -319,8 +320,9 @@
 @media (max-width: 480px) {
   .campusPhoto { height: 170px; }
   .campusBody { padding: 18px; }
-  .partnerLogo { top: 12px; right: 12px; width: 152px; height: 42px; }
-  .partnerLogo img { max-width: 132px; max-height: 32px; }
+  .partnerLogo { top: 12px; right: 12px; width: min(240px, calc(100% - 24px)); height: 54px; gap: 7px; padding: 6px 10px; }
+  .partnerLogo img { width: 70px; height: 38px; flex-basis: 70px; max-width: 70px; max-height: 38px; }
+  .partnerLogo span { font-size: 11px; }
   .locationBadge { right: 12px; bottom: 12px; left: 12px; max-width: calc(100% - 24px); padding: 6px 10px; white-space: normal; }
   .cardActions { grid-template-columns: minmax(0, 1fr) auto; }
   .cardActions .button { min-width: 0; }

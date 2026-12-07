@@ -71,8 +71,8 @@ const questions: [string, string][] = [
   ["How do I apply or enquire?", "Use the Enquire or Apply links on this website, or contact the admissions team directly for guidance on your course and the required documents."],
 ];
 
-function PageHero({label,title,description,image,imagePosition,className}:{label:string;title:string;description:string;image:string;imagePosition?:string;className?:string}) {
-  return <section className={`${styles.hero} ${className ?? ""}`}><Image className={styles.heroImage} src={image} alt="" fill priority sizes="100vw" style={imagePosition ? { objectPosition:imagePosition } : undefined} /><div className={styles.heroShade} /><div className={styles.container}><p className={styles.eyebrow}>{label}</p><h1>{title}</h1><p>{description}</p></div></section>;
+function PageHero({label,title,description,image,imagePosition,className,primaryAction,secondaryAction}:{label:string;title:string;description:string;image:string;imagePosition?:string;className?:string;primaryAction?:{href:string;label:string};secondaryAction?:{href:string;label:string}}) {
+  return <section className={`${styles.hero} ${className ?? ""}`}><Image className={styles.heroImage} src={image} alt="" fill priority sizes="100vw" style={imagePosition ? { objectPosition:imagePosition } : undefined} /><div className={styles.heroShade} /><div className={styles.container}><p className={styles.eyebrow}>{label}</p><h1>{title}</h1><p>{description}</p>{(primaryAction || secondaryAction) && <div className={styles.heroActions}>{primaryAction && <Link className={styles.button} href={primaryAction.href}>{primaryAction.label}<span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}{secondaryAction && <Link className={styles.heroSecondary} href={secondaryAction.href}>{secondaryAction.label}<span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}</div>}</div></section>;
 }
 
 export function FaqPage() {
@@ -97,12 +97,36 @@ export function FaqPage() {
 
 export function BlogPage() {
   const posts = [
-    {article:articles.teachersDay,href:"/iths-teachers-day-2026-celebration/",image:"/images/notices/Teachers-day-Celebration-3-1024x771.webp",text:"Students and teachers came together for an afternoon of performances, activities and appreciation."},
-    {article:articles.orientation,href:"/orientation-cum-induction-programme-2026-iths/",image:"/images/notices/New-Batch-at-ITHS-2026.webp",text:"A look at the induction programme, campus introductions and laboratory exposure for the new batch."},
-    {article:{date:"2026-09-01",dateLabel:"Campus story",title:"Learning through laboratory exposure"},href:"/events/",image:"/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp",text:"Students get a closer look at practical learning and the laboratory spaces that support health science education."},
-    {article:{date:"2026-09-07",dateLabel:"Campus story",title:"Nutrition Matters: ideas that connect"},href:"/events/",image:"/home/nutrition-event.webp",text:"A campus gathering explored the connections between genes, nutrition and health."},
+    {article:articles.teachersDay,href:"/iths-teachers-day-2026-celebration/",image:"/images/notices/iths-teachers-day-2026-celebration.webp",imageAlt:"ITHS students and faculty celebrating Teachers’ Day 2026",category:"Campus community",text:"Students planned an afternoon of performances, games and appreciation to celebrate the teachers who guide the ITHS community."},
+    {article:articles.orientation,href:"/orientation-cum-induction-programme-2026-iths/",image:"/images/notices/New-Batch-at-ITHS-2026.webp",imageAlt:"New students and faculty at the ITHS induction programme",category:"Student life",text:"Meet the new batch through a day of campus introductions, community activities and a first look at laboratory learning."},
   ];
-  return <main id="main-content" className={styles.page}><PageHero label="Stories from our community" title="ITHS Blog" description="Explore campus stories, student experiences and moments from the ITHS academic community." image="/images/notices/Teachers-day-Celebration-3-1024x771.webp" imagePosition="center 40%" /><section className={`${styles.container} ${styles.section}`} aria-labelledby="blog-stories-title"><h2 id="blog-stories-title">Latest stories</h2><div className={styles.posts}>{posts.map(post=><article className={styles.post} key={post.article.title}><div className={styles.postImage}><Image src={post.image} alt="Students and faculty at an ITHS campus event" fill sizes="(max-width: 760px) 90vw, 45vw" /></div><div className={styles.postBody}><time dateTime={post.article.date}>{post.article.dateLabel}</time><h3><Link href={post.href}>{post.article.title}</Link></h3><p>{post.text}</p><Link className={styles.inlineLink} href={post.href}>Read story <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>)}</div><div className={styles.help}><div><h2>Discover life at ITHS.</h2><p>Explore more academic events and campus activities.</p></div><Link className={styles.button} href="/events/">Explore events <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></section></main>;
+  return <main id="main-content" className={`${styles.page} ${styles.blogPage}`}>
+    <section className={`${styles.hero} ${styles.blogHero}`}>
+      <Image className={styles.heroImage} src="/images/notices/iths-teachers-day-2026-celebration.webp" alt="" fill priority sizes="100vw" style={{ objectPosition: "center 40%" }} />
+      <div className={styles.heroShade} />
+      <div className={`${styles.container} ${styles.blogHeroInner}`}>
+        <nav className={styles.blogBreadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+        <p className={styles.eyebrow}>Stories from the ITHS community</p>
+        <h1>Stories from ITHS</h1>
+        <p className={styles.blogHeroDescription}>Meet the people, events and learning experiences that bring our campus community together.</p>
+        <div className={styles.heroActions}><Link className={styles.button} href="#blog-stories-title">Browse latest stories<span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><Link className={styles.heroSecondary} href="/campus-life/">Explore campus life<span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      </div>
+    </section>
+    <section className={`${styles.container} ${styles.blogSection}`} aria-labelledby="blog-stories-title">
+      <header className={styles.blogHeading}><div><p className={styles.eyebrow}>The ITHS journal</p><h2 id="blog-stories-title">Stories worth sharing.</h2></div><p>Campus moments, student beginnings and a closer look at life in health science education.</p></header>
+      <nav className={styles.blogTopics} aria-label="Explore ITHS stories"><span>Explore:</span><Link href="/campus-life/">Campus life <SiteIcon name="arrowRight" /></Link><Link href="/events/">Events <SiteIcon name="arrowRight" /></Link><Link href="/campuses/">Our campuses <SiteIcon name="arrowRight" /></Link></nav>
+      <div className={styles.posts}>{posts.map((post,index)=><article className={`${styles.post} ${index===0 ? styles.postFeatured : ""}`} key={post.href}>
+        <Link className={styles.postImage} href={post.href} aria-label={`Read ${post.article.title}`}><Image src={post.image} alt={post.imageAlt} fill priority={index===0} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 560px" />{index===0 && <span className={styles.featuredStamp}>Featured story <SiteIcon name="arrowUpRight" /></span>}</Link>
+        <div className={styles.postBody}><div className={styles.postMeta}><span>{post.category}</span><time dateTime={post.article.date}>{post.article.dateLabel}</time></div><h3><Link href={post.href}>{post.article.title}</Link></h3><p>{post.text}</p><Link className={styles.inlineLink} href={post.href}>Read the story <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      </article>)}</div>
+      <div className={styles.blogExploreHeading}><div><p className={styles.eyebrow}>Go beyond the journal</p><h2>There is more to discover.</h2></div><Link className={styles.inlineLink} href="/campuses/">Explore all campuses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      <div className={styles.blogExploreGrid}>
+        <Link className={styles.blogExploreCard} href="/campus-life/"><Image src="/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" alt="Students learning in an ITHS laboratory" fill sizes="(max-width: 760px) 100vw, 50vw" /><span className={styles.blogExploreShade} /><span className={styles.blogExploreCopy}><span>Campus life</span><strong>Step into the ITHS experience</strong><span>Explore learning, community and campus moments <SiteIcon name="arrowRight" /></span></span></Link>
+        <Link className={styles.blogExploreCard} href="/events/"><Image src="/home/nutrition-event.webp" alt="Students and faculty gathered for an ITHS event" fill sizes="(max-width: 760px) 100vw, 50vw" /><span className={styles.blogExploreShade} /><span className={styles.blogExploreCopy}><span>Events</span><strong>See what brings us together</strong><span>Browse gatherings and academic events <SiteIcon name="arrowRight" /></span></span></Link>
+      </div>
+      <div className={styles.blogBottomCta}><div><p className={styles.eyebrow}>Keep exploring</p><h2>Discover more of life at ITHS.</h2><p>Explore campus events, student experiences and the places where learning happens.</p></div><Link className={styles.button} href="/events/">Explore events <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+    </section>
+  </main>;
 }
 
 export function WorkAtIthsPage() {
