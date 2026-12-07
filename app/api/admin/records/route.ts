@@ -104,7 +104,7 @@ export async function PATCH(request: Request) {
     }
     if (!/^[6-9][0-9]{9}$/.test(update.phone)) return NextResponse.json({ error: "Enter a valid 10-digit mobile number." }, { status: 400 });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(update.email)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
-    if (!["bhopal", "shimla", "hoshiarpur", "mohali"].includes(update.campus)) return NextResponse.json({ error: "Choose a valid campus." }, { status: 400 });
+    if (!["bhopal", "shimla", "hoshiarpur", "mohali", "cvru", "aisect"].includes(update.campus)) return NextResponse.json({ error: "Choose a valid campus." }, { status: 400 });
     update.status = values.status;
     const { data, error } = await supabase.from("applications").update(update).eq("id", body.id).select("id");
     if (error) return NextResponse.json({ error: "Could not update the application." }, { status: 500 });

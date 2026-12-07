@@ -5,11 +5,12 @@ import { siteConfig } from "@/lib/site-config";
 import styles from "./iths-set-page.module.css";
 
 const programmes = [
-  "Nutrigenetics And Personalized Nutrition",
-  "ART And Clinical Embryology",
-  "Stem Cell And Regenerative Medicine",
+  "Clinical Embryology & ART",
   "Cancer Biology",
-  "B.Tech Stem Cell And Tissue Engineering",
+  "Stem Cell & Regenerative Medicine",
+  "Nutrigenetics & Personalized Nutrition",
+  "Molecular Medicine",
+  "Neuroscience",
 ];
 
 export function IthsSetRegistrationForm() {

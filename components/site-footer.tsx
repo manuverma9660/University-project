@@ -3,15 +3,12 @@ import { admissionsGmailHref } from "@/lib/site-config";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
-import { HomeNotices } from "@/components/home-notices";
 
 const programmeLinks = [
-  { title: "All Programmes", href: "/programmes/" },
   { title: "Undergraduate", href: "/programmes/undergraduate/" },
   { title: "Postgraduate", href: "/programmes/postgraduate/" },
-  { title: "Doctoral programmes", href: "/programmes/doctoral/" },
   { title: "PG Diploma", href: "/programmes/pg-diploma/" },
-  { title: "Training programmes", href: "/programmes/training/" },
+  { title: "Doctoral programmes", href: "/programmes/doctoral/" },
 ];
 
 const quickLinks = [
@@ -21,19 +18,17 @@ const quickLinks = [
   { title: "Research", href: "/research/" },
   { title: "Campus life", href: "/campus-life/" },
   { title: "Our campuses", href: "/campuses/" },
-  { title: "Placed students", href: "/placed-students/" },
 ];
 
 export function SiteFooter() {
   return <footer className="site-footer">
-    <HomeNotices />
     <div className="container footer-main">
       <div className="footer-intro">
         <Link className="footer-brand" href="/" aria-label={`${siteConfig.name} home`}>
           <Image className="footer-logo" src="/iths-logo.webp" alt="ITHS logo" width={515} height={290} />
           <span className="footer-brand-name">Institute of<br />Translational Health<br />Science</span>
         </Link>
-        <p>Degrees and diplomas are awarded by the partner university associated with each programme.</p>
+        <p>ITHS is an institute. Degrees and diplomas are awarded by the partner university of each campus.</p>
         <div className="footer-socials" role="group" aria-label="Social media">
           <a href="https://www.facebook.com/TranslationalHealthScience" target="_blank" rel="noopener noreferrer" aria-label="ITHS on Facebook (opens in a new tab)"><SiteIcon name="facebook" /></a>
           <a href="https://www.instagram.com/translationalhealthscience" target="_blank" rel="noopener noreferrer" aria-label="ITHS on Instagram (opens in a new tab)"><SiteIcon name="instagram" /></a>
@@ -49,19 +44,29 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-group">
-          <h2>Quick Links</h2>
+          <h2>Quick links</h2>
           {quickLinks.map(item => <Link href={item.href} key={item.href}>{item.title}</Link>)}
         </div>
       </div>
 
       <div className="footer-group footer-contact-group">
-        <h2>Contact Us</h2>
-        <a className="footer-contact-item" href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}><span aria-hidden="true"><SiteIcon name="phone" /></span>{siteConfig.admissionsPhone}</a>
+        <h2>Contact us</h2>
+        <div className="footer-contact-item">
+          <span aria-hidden="true"><SiteIcon name="phone" /></span>
+          <span className="footer-contact-copy">
+            <span>Admission helpline (call and WhatsApp)</span>
+            <span className="footer-contact-actions">
+              <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>{siteConfig.admissionsPhone}</a>
+              <a href={`https://wa.me/${siteConfig.admissionsPhone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </span>
+          </span>
+        </div>
         <a className="footer-contact-item" href={admissionsGmailHref} target="_blank" rel="noopener noreferrer"><span aria-hidden="true"><SiteIcon name="mail" /></span>{siteConfig.admissionsEmail}</a>
+        <p className="footer-contact-hours">Monday to Saturday, 9 am to 6 pm</p>
         <Link className="footer-contact-item" href="/contact/"><span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span>Contact admissions</Link>
         <Link className="footer-contact-cta" href="/enquire/">Send an enquiry</Link>
       </div>
     </div>
-    <div className="container footer-bottom"><span>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</span></div>
+    <div className="container footer-bottom"><span>&copy; 2026 {siteConfig.name}. All rights reserved.</span></div>
   </footer>;
 }

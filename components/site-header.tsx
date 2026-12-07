@@ -154,13 +154,15 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
   const items = columns.flatMap(column => column.items);
   // Reuse the published navigation and existing site copy for every panel.
   const isCampuses = group.label === "Campuses";
-  const isLife = group.label === "Life @ ITHS";
+  const isLife = group.label === "Life at ITHS";
   const cards = (isLife ? items : items.filter(item => item.href !== group.href)).slice(0, isCampuses ? 4 : 3);
   const campusCardImages: Record<string, string> = {
     "/campuses/bhopal/": "/images/campuses/bhopal.jpg",
     "/campuses/shimla-hills/": "/images/campuses/shimla-hills.jpg",
     "/campuses/hoshiarpur/": "/images/campuses/hoshiarpur.jpg",
     "/campuses/mohali/": "/images/campuses/chandigarh-mohali.jpg",
+    "/campuses/vaishali/": "/home/campus-cvru.jpg",
+    "/campuses/hazaribagh/": "/home/campus-aisect.webp",
   };
   const menuImages: Record<string, string> = {
     About: "/images/about-iths-dna-research.webp",
@@ -168,7 +170,7 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
     Campuses: "/images/campuses/bhopal.jpg",
     Admission: "/admissions/visuals/overview.svg",
     Research: "/research/visuals/research-menu.svg",
-    "Life @ ITHS": "/admissions/visuals/wellness-studio.svg",
+    "Life at ITHS": "/admissions/visuals/wellness-studio.svg",
   };
   const image = menuImages[group.label] ?? "/iths-learning-01.webp";
 
@@ -225,7 +227,7 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
             {!column.items.length && <small>Updates coming soon.</small>}
           </div>)}
         </div>
-        {!isCampuses && (scrollState.canScrollDown || scrollState.canScrollUp) && (
+        {(scrollState.canScrollDown || scrollState.canScrollUp) && (
           <div className="header-mega-more-row">
             <button
               type="button"
@@ -272,7 +274,7 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
         About: ["/home/founder.png", "/home/director.webp", "/images/about-iths-biomedical.webp"],
         Courses: ["/iths-learning-01.webp", "/clinical-embryology.webp", "/stem-cell.webp"],
         Admission: ["/admissions/visuals/after-class-10.svg", "/admissions/visuals/after-class-12.svg", "/admissions/visuals/eligibility.svg"],
-        "Life @ ITHS": ["/home/nutrition-event.webp", "/home/campus-life-picked/Clinical-Embryology-Certification-Course-Students-Chandigarh.webp", "/iths-learning-02.webp"],
+        "Life at ITHS": ["/home/nutrition-event.webp", "/home/campus-life-picked/Clinical-Embryology-Certification-Course-Students-Chandigarh.webp", "/iths-learning-02.webp"],
         Research: ["/images/about-iths-dna-research.webp", "/iths-learning-01.webp", "/images/about-iths-biomedical.webp"],
       };
       const cardImage = megaCardImagesByMenu[group.label]?.[index];
@@ -442,7 +444,7 @@ export function SiteHeader() {
               </div>
             </div>
           </div>
-          <div className="brand-row"><div className="container brand-inner"><Brand /><div className="header-actions"><Link className="header-enquire" href="/enquire/">Enquire</Link><Link className="header-apply" href="/apply/">Apply</Link></div><button className="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded={mobileOpen} aria-controls="primary-navigation" onClick={() => setMobileOpen(true)}><span /><span /><span /></button></div>
+          <div className="brand-row"><div className="container brand-inner"><Brand /><div className="header-actions"><Link className="header-enquire" href="/enquire/">Enquire now</Link><Link className="header-apply" href="/apply/">Apply</Link></div><button className="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded={mobileOpen} aria-controls="primary-navigation" onClick={() => setMobileOpen(true)}><span /><span /><span /></button></div>
             {mobileOpen && <button className="mobile-nav-backdrop" type="button" aria-label="Close navigation menu" onClick={() => { setMobileOpen(false); setOpenMenu(null); }} />}
             <nav ref={navRef} id="primary-navigation" className={`main-nav${mobileOpen ? " mobile-open" : ""}`} aria-label="Main navigation">
               <div className="mobile-drawer-top"><Brand compact /><button type="button" aria-label="Close navigation menu" onClick={() => { setMobileOpen(false); setOpenMenu(null); }}><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
@@ -459,7 +461,7 @@ export function SiteHeader() {
                   Home
                 </Link>
                 {navigation.map(group => {
-                  const cardCount = group.label === "Life @ ITHS"
+                  const cardCount = group.label === "Life at ITHS"
                     ? (group.items?.length ?? 0)
                     : (group.columns ? group.columns.flatMap(column => column.items) : (group.items ?? [])).filter(item => item.href !== group.href).length;
                   const isCompactSplit = !group.columns && cardCount > 0 && cardCount <= 2;

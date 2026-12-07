@@ -27,15 +27,16 @@ export function ProgrammeDirectory({ href }: { href: string }) {
   return <>
     {offerings.length ? <div className="directory-grid">
       {offerings.map(department => <Link className="directory-card" href={getProgrammeHref(department.href, department.matched.length === 1 ? department.matched[0] : "")} key={department.href}><span className="directory-number">{category.title}</span><h2>{department.shortTitle}</h2><p>{department.description}</p><div className="directory-tags">{department.matched.map(programme => <span key={programme}>{programme}</span>)}</div><b>View department <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></b></Link>)}
-    </div> : <div className="content-notice"><strong>Programme details pending from ITHS</strong><p>Specific {category.title.toLowerCase()} offerings will be listed here when confirmed for the 2026–27 admission cycle.</p></div>}
+    </div> : <div className="content-notice"><strong>Programme details pending from ITHS</strong><p>Specific {category.title.toLowerCase()} offerings will be listed here when confirmed for the 2027-28 admission cycle.</p></div>}
   </>;
 }
 
 export function CampusDirectory() {
   return <div className="campus-grid">
     {campuses.map((campus, index) => <Link href={campus.href} className="campus-card" key={campus.href}>
+      <div className="campus-directory-photo"><Image src={campus.image} alt={`${campus.partner} campus`} fill sizes="(max-width: 760px) 90vw, 33vw" /></div>
       <span className="directory-number">CAMPUS 0{index + 1}</span>{campus.status && <span className="content-pending">{campus.status}</span>}
-      <h2>{campus.title}</h2><p>{campus.location}</p><strong>In collaboration with</strong><p>{campus.partner}</p><b>Explore campus <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></b>
+      <h2>{campus.title}</h2><p>{campus.location}</p><strong>In collaboration with</strong><div className="campus-directory-logo"><Image src={campus.logo} alt={`${campus.partner} logo`} width={170} height={65} /></div><p>{campus.partner}</p><b>Explore campus <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></b>
     </Link>)}
   </div>;
 }
@@ -62,7 +63,7 @@ export function UniversityPartnersSection() {
     <header className="university-partners-heading"><span>Our Partners</span><h2 id="university-partners-title"><em>University</em> Partners</h2></header>
     <div className="university-partners-grid">
       {universityPartners.map(partner => <div className="university-partner-logo" key={partner.name}>
-        <img src={partner.logo} alt={partner.name} />
+        {partner.logo ? <Image src={partner.logo} alt={`${partner.name} logo`} width={220} height={100} /> : <span>{partner.name}</span>}
       </div>)}
     </div>
   </section>;

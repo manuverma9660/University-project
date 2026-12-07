@@ -3106,6 +3106,11 @@ h2 em {
   min-height: 250px;
 }
 
+.campus-directory-photo { position: relative; display: block; width: 100%; height: 170px; overflow: hidden; margin-bottom: 16px; border-radius: 9px; background: var(--color-background); }
+.campus-directory-photo img { object-fit: cover; }
+.campus-directory-logo { display: flex; height: 56px; align-items: center; margin-block: 4px 10px; }
+.campus-directory-logo img { width: auto; max-width: 175px; height: auto; max-height: 56px; object-fit: contain; object-position: left center; }
+
 .campus-card .content-pending {
   margin-top: 12px;
 }
@@ -3766,12 +3771,84 @@ h2 em {
 .campus-landing-bhopal .campus-landing-actions .text-link { color: #173b68; }
 .campus-landing-bhopal .campus-landing-actions .text-link:hover { color: #2474c5; }
 
+.campus-landing-cvru,
+.campus-landing-aisect { gap: clamp(30px, 4vw, 48px); }
+.campus-landing-cvru .campus-landing-hero,
+.campus-landing-aisect .campus-landing-hero {
+  border: 1px solid #e4eaf2;
+  background: #fff;
+  box-shadow: 0 16px 44px rgb(20 44 79 / 7%);
+}
+.campus-landing-cvru .campus-landing-hero-copy,
+.campus-landing-aisect .campus-landing-hero-copy { transform: translateX(36px); }
+.campus-landing-cvru .campus-landing-hero-visual,
+.campus-landing-aisect .campus-landing-hero-visual { transform: translateX(-36px); }
+.campus-landing-cvru .campus-landing-hero::before,
+.campus-landing-cvru .campus-landing-hero::after,
+.campus-landing-aisect .campus-landing-hero::before,
+.campus-landing-aisect .campus-landing-hero::after { border-color: rgb(31 87 151 / 8%); }
+.campus-landing-cvru .campus-landing-kicker,
+.campus-landing-aisect .campus-landing-kicker {
+  border-color: #d7e5f7;
+  background: #edf4fd;
+  color: #1b4c83;
+}
+.campus-landing-cvru .campus-landing-hero h1,
+.campus-landing-aisect .campus-landing-hero h1 { color: #142b50; }
+.campus-landing-cvru .campus-landing-hero h1 em,
+.campus-landing-aisect .campus-landing-hero h1 em { color: #246fc0; }
+.campus-landing-cvru .campus-landing-hero-copy > p,
+.campus-landing-aisect .campus-landing-hero-copy > p { color: #536982; }
+.campus-landing-cvru .campus-landing-hero-copy > ul,
+.campus-landing-aisect .campus-landing-hero-copy > ul { color: #1b3153; }
+.campus-landing-cvru .campus-landing-breadcrumb,
+.campus-landing-aisect .campus-landing-breadcrumb { color: #7889a0; }
+.campus-landing-cvru .campus-landing-breadcrumb a,
+.campus-landing-aisect .campus-landing-breadcrumb a { color: #315f92; }
+.campus-landing-cvru .campus-landing-actions .text-link,
+.campus-landing-aisect .campus-landing-actions .text-link { color: #173b68; }
+.campus-landing-cvru .campus-landing-actions .text-link:hover,
+.campus-landing-aisect .campus-landing-actions .text-link:hover { color: #2474c5; }
+
 .campus-landing-bhopal .campus-bhopal-photo-hero > div {
   top: auto;
   right: auto;
   bottom: clamp(6px, .8vw, 12px);
   left: 50%;
   transform: translateX(-50%);
+}
+
+.campus-cvru-photo-hero,
+.campus-aisect-photo-hero {
+  isolation: isolate;
+  height: clamp(500px, 42vw, 680px);
+  min-height: 0;
+  background: #17395f;
+}
+
+.campus-cvru-photo-hero > img,
+.campus-aisect-photo-hero > img {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campus-cvru-photo-hero > img { object-position: center 42%; }
+.campus-aisect-photo-hero > img { object-position: center 48%; }
+
+.campus-cvru-photo-hero > div,
+.campus-aisect-photo-hero > div {
+  top: auto;
+  right: auto;
+  bottom: clamp(6px, .8vw, 12px);
+  left: 50%;
+  width: min(86%, 520px);
+  z-index: 1;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgb(7 28 61 / 94%), rgb(15 58 105 / 92%));
 }
 
 .campus-landing-shimla {
@@ -4013,7 +4090,6 @@ h2 em {
 }
 
 .campus-programmes,
-.campus-highlights,
 .campus-location {
   width: min(1280px, calc(100% - 48px));
   margin-inline: auto;
@@ -6628,11 +6704,25 @@ h2 em {
 }
 
 .campus-highlights {
-  padding: clamp(28px, 4vw, 48px);
-  border: 1px solid #e1e9f5;
-  border-radius: 22px;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(48px, 6vw, 76px) 24px;
+  border: 0;
+  border-radius: 0;
   background: linear-gradient(135deg, #f5f8fd, #eaf1fb);
 }
+
+.campus-highlights-inner {
+  width: min(1280px, 100%);
+  margin-inline: auto;
+}
+
+.campus-landing-bhopal .campus-highlights { background: linear-gradient(135deg, #edf5ff, #e3efff); }
+.campus-landing-shimla .campus-highlights { background: linear-gradient(135deg, #f2efff, #e8edff); }
+.campus-landing-hoshiarpur .campus-highlights { background: linear-gradient(135deg, #f4f8ed, #eaf2df); }
+.campus-landing-mohali .campus-highlights { background: linear-gradient(135deg, #edf8f6, #e1f1ed); }
+.campus-landing-cvru .campus-highlights { background: linear-gradient(135deg, #fff8ea, #f8edd4); }
+.campus-landing-aisect .campus-highlights { background: linear-gradient(135deg, #eef5fb, #dfeaf5); }
 
 .campus-highlight-grid {
   display: grid;
@@ -6734,6 +6824,8 @@ h2 em {
 .campus-location-partner-shimla { --campus-partner-image: url("/images/campuses/bahra-shimla-hero-bg.png"); }
 .campus-location-partner-hoshiarpur { --campus-partner-image: url("/images/campuses/rayat-bahra-hoshiarpur-hero.png"); }
 .campus-location-partner-mohali { --campus-partner-image: url("/images/campuses/rayat-bahra-mohali-hero.png"); }
+.campus-location-partner-cvru { --campus-partner-image: url("/home/campus-cvru.jpg"); }
+.campus-location-partner-aisect { --campus-partner-image: url("/home/campus-aisect.webp"); }
 
 .campus-location-scope-logo {
   position: relative;
@@ -7079,7 +7171,7 @@ h2 em {
 }
 
 .footer-contact-group {
-  gap: 15px;
+  gap: 12px;
 }
 
 .footer-contact-group h2 {
@@ -7100,6 +7192,25 @@ h2 em {
   color: var(--color-primary);
   font-size: 17px;
   line-height: 1.2;
+}
+
+.footer-contact-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.footer-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.footer-contact-hours {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .footer-group .footer-contact-cta {
@@ -7455,7 +7566,11 @@ h2 em {
   .campus-landing-hoshiarpur .campus-landing-hero-copy,
   .campus-landing-hoshiarpur .campus-landing-hero-visual,
   .campus-landing-mohali .campus-landing-hero-copy,
-  .campus-landing-mohali .campus-landing-hero-visual {
+  .campus-landing-mohali .campus-landing-hero-visual,
+  .campus-landing-cvru .campus-landing-hero-copy,
+  .campus-landing-cvru .campus-landing-hero-visual,
+  .campus-landing-aisect .campus-landing-hero-copy,
+  .campus-landing-aisect .campus-landing-hero-visual {
     transform: none;
   }
 
@@ -7535,6 +7650,25 @@ h2 em {
     gap: 13px;
     padding: 18px 20px;
   }
+
+  .campus-cvru-photo-hero,
+  .campus-aisect-photo-hero {
+    height: clamp(360px, 92vw, 500px);
+  }
+
+  .campus-cvru-photo-hero > div,
+  .campus-aisect-photo-hero > div {
+    top: auto;
+    right: auto;
+    bottom: 8px;
+    left: 50%;
+    width: min(88%, 460px);
+    max-width: calc(100% - 44px);
+    transform: translateX(-50%);
+  }
+
+  .campus-cvru-photo-hero > img { object-position: center 42%; }
+  .campus-aisect-photo-hero > img { object-position: center 48%; }
 
   .campus-landing-bhopal .campus-bhopal-photo-hero > div {
     top: auto;

@@ -17,6 +17,8 @@ const limits: Record<string, number> = {
   topic: 80,
   message: 1500,
   role: 40,
+  guardianName: 100,
+  guardianPhone: 20,
 };
 
 function cleanText(value: unknown, maxLength: number) {
@@ -44,8 +46,16 @@ export async function POST(request: Request) {
   if (!allowedFormTypes.has(formType)) {
     return NextResponse.json({ error: "This form is not supported." }, { status: 400 });
   }
-  if (enquiry.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email) || !/^[0-9+()\s-]{10,20}$/.test(enquiry.phone)) {
-    return NextResponse.json({ error: "Please enter a valid name, phone number and email address." }, { status: 400 });
+  if (enquiry.name.length < 2 || (enquiry.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) || !/^[0-9+()\s-]{10,20}$/.test(enquiry.phone)) {
+    return NextResponse.json({ error: "Please enter a valid name and mobile number, and check your email address." }, { status: 400 });
+  }
+  const age = Number(body.age);
+  if (formType === "admissions" && body.topic === "homepage-enquiry") {
+    if (!Number.isInteger(age) || age < 1 || age > 100) return NextResponse.json({ error: "Please enter a valid age." }, { status: 400 });
+    if (body.consent !== "on" && body.consent !== true) return NextResponse.json({ error: "Please agree that ITHS may call you about this enquiry." }, { status: 400 });
+    if (age < 18 && (!enquiry.guardianName || !/^[6-9][0-9]{9}$/.test(enquiry.guardianPhone) || (body.guardianConsent !== "on" && body.guardianConsent !== true))) {
+      return NextResponse.json({ error: "For a student under 18, please enter a parent or guardian's details and agreement." }, { status: 400 });
+    }
   }
   if (formType === "iths_set" && body.consent !== "on" && body.consent !== true) {
     return NextResponse.json({ error: "Please accept the contact consent to register." }, { status: 400 });
@@ -65,7 +75,7 @@ export async function POST(request: Request) {
     form_type: formType,
     full_name: enquiry.name,
     phone: enquiry.phone,
-    email: enquiry.email,
+    email: enquiry.email || null,
     programme: enquiry.programme || null,
     campus: enquiry.campus || null,
     city: enquiry.city || null,
@@ -75,6 +85,11 @@ export async function POST(request: Request) {
     message: enquiry.message || null,
     enquiring_as: enquiry.role || null,
     consent: body.consent === "on" || body.consent === true,
+    consent_whatsapp: body.whatsappConsent === "on" || body.whatsappConsent === true,
+    age: Number.isInteger(age) && age > 0 ? age : null,
+    guardian_name: enquiry.guardianName || null,
+    guardian_phone: enquiry.guardianPhone || null,
+    guardian_consent: body.guardianConsent === "on" || body.guardianConsent === true,
   });
 
   if (error) {
@@ -89,8 +104,12 @@ export async function POST(request: Request) {
       `A new ${displayType} was submitted on the ITHS website.`,
       "",
       `Name: ${enquiry.name}`,
-      `Email: ${enquiry.email}`,
+      `Email: ${enquiry.email || "Not provided"}`,
       `Phone: ${enquiry.phone}`,
+      ...(Number.isInteger(age) ? [`Age: ${age}`] : []),
+      ...(enquiry.guardianName ? [`Parent or guardian: ${enquiry.guardianName}`, `Parent or guardian phone: ${enquiry.guardianPhone}`] : []),
+      `Call consent: ${body.consent === "on" || body.consent === true ? "Yes" : "No"}`,
+      `WhatsApp consent: ${body.whatsappConsent === "on" || body.whatsappConsent === true ? "Yes" : "No"}`,
       `Programme: ${enquiry.programme || "—"}`,
       `Campus: ${enquiry.campus || "—"}`,
       `City: ${enquiry.city || "—"}`,

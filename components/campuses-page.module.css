@@ -4,8 +4,8 @@
 .page h2 { font-size: clamp(29px, 3vw, 39px); }
 .page h2 > span { color: var(--campus-red); }
 .eyebrow { margin: 0 0 15px; color: var(--campus-red); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-.hero { padding-block: 65px; background: linear-gradient(125deg, #102748, #172f59); color: #dce6f5; }
-.hero > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 60px; }
+.hero { padding-block: 52px; background: linear-gradient(125deg, #102748, #172f59); color: #dce6f5; }
+.hero > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 4vw, 54px); }
 .hero .eyebrow { color: #ff8c96; }
 .hero h1 { color: #fff; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -.04em; }
 .hero h1 > span { color: #ff818a; }
@@ -18,13 +18,19 @@
 .heroFacts > div { display: flex; flex-direction: column; gap: 6px; }
 .heroFacts strong { color: #fff; font-size: 25px; line-height: 1.2; }
 .heroFacts span { color: #c4d3e8; font-size: 11px; }
-.collage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.collagePhoto { position: relative; display: block; height: 195px; overflow: hidden; border: 1px solid #ffffff30; border-radius: 15px; }
-.collagePhoto:nth-child(even) { transform: translateY(20px); }
+.collage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(158px, 1fr)); grid-template-areas: "feature feature shimla" "feature feature hoshiarpur" "mohali vaishali hazaribagh"; gap: 13px; align-self: stretch; min-height: 510px; max-height: 570px; }
+.collagePhoto { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid #ffffff35; border-radius: 16px; background: #243d60; box-shadow: 0 12px 28px rgb(4 17 37 / 20%); }
+.collagePhoto:nth-child(1) { grid-area: feature; }
+.collagePhoto:nth-child(2) { grid-area: shimla; }
+.collagePhoto:nth-child(3) { grid-area: hoshiarpur; }
+.collagePhoto:nth-child(4) { grid-area: mohali; }
+.collagePhoto:nth-child(5) { grid-area: vaishali; }
+.collagePhoto:nth-child(6) { grid-area: hazaribagh; }
 .collagePhoto img { object-fit: cover; transition: transform .35s ease; }
 .collagePhoto:hover img { transform: scale(1.04); }
-.collagePhoto::after { position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #06162bd9); content: ""; }
-.collagePhoto > span { position: absolute; z-index: 1; right: 13px; bottom: 14px; left: 13px; display: flex; align-items: center; gap: 6px; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.4; }
+.collagePhoto:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.collagePhoto::after { position: absolute; inset: 35% 0 0; background: linear-gradient(180deg, transparent 0%, rgb(6 22 43 / 15%) 38%, rgb(6 22 43 / 76%) 100%); content: ""; }
+.collagePhoto > span { position: absolute; z-index: 1; bottom: 13px; left: 13px; display: inline-flex; min-height: 34px; max-width: calc(100% - 26px); align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid rgb(255 255 255 / 23%); border-radius: 999px; background: rgb(8 24 47 / 65%); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.35; backdrop-filter: blur(8px); }
 .page svg { width: 18px; height: 18px; flex: 0 0 18px; }
 .section { padding-block: 72px; scroll-margin-top: 120px; }
 .sectionHead { max-width: 780px; margin: 0 auto 34px; text-align: center; }
@@ -107,8 +113,10 @@
 .page a:focus-visible, .page summary:focus-visible, .tableWrap:focus-visible { outline: 3px solid #e5262a; outline-offset: 4px; }
 .hero a:focus-visible, .cta a:focus-visible { outline-color: #fff; }
 @media (max-width: 1080px) {
-  .hero > .container { gap: 30px; }
-  .collagePhoto { height: 170px; }
+  .hero { padding-block: 44px; }
+  .hero > .container { gap: 26px; }
+  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(138px, 1fr)); grid-template-areas: none; gap: 11px; min-height: 440px; max-height: 480px; }
+  .collagePhoto:nth-child(n) { grid-area: auto; }
   .campusGrid { gap: 22px; }
   .campusBody { padding: 24px; }
   .campusPhoto { height: 225px; }
@@ -116,15 +124,23 @@
   .steps li { padding: 24px; }
 }
 @media (max-width: 960px) {
-  .hero > .container { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero > .container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .heroCopy { max-width: 720px; }
+  .collage { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, 170px); min-height: 0; max-height: none; gap: 11px; }
+  .collagePhoto > span { bottom: 9px; left: 9px; gap: 5px; padding: 6px 9px; font-size: 11px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .container { width: calc(100% - 40px); }
-  .hero { padding-block: 42px 60px; }
+  .hero { padding-block: 32px 40px; }
   .hero > .container, .campusGrid, .steps { grid-template-columns: minmax(0, 1fr); }
-  .hero > .container { gap: 35px; }
-  .heroCopy > p:not(.eyebrow) { font-size: 16px; }
+  .hero > .container { gap: 24px; }
+  .hero h1 { font-size: clamp(34px, 8.5vw, 48px); }
+  .heroCopy > p:not(.eyebrow) { margin-block: 17px 20px; font-size: 15px; line-height: 1.7; }
+  .heroActions { gap: 12px 16px; }
+  .button, .heroSecondary { min-height: 44px; }
+  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(122px, 32vw)); gap: 9px; min-height: 0; max-height: none; }
+  .collagePhoto { border-radius: 11px; }
   .heroFacts { gap: 14px; margin-top: 27px; }
   .heroFacts strong { font-size: 22px; }
   .heroFacts span { font-size: 10px; }
@@ -139,9 +155,13 @@
   .ctaActions { align-items: flex-start; }
 }
 @media (max-width: 480px) {
-  .collage { gap: 10px; }
-  .collagePhoto { height: 150px; border-radius: 10px; }
-  .collagePhoto > span { right: 9px; bottom: 10px; left: 9px; gap: 4px; font-size: 10px; }
+  .container { width: calc(100% - 32px); }
+  .hero { padding-block: 28px 34px; }
+  .hero .eyebrow { margin-bottom: 11px; }
+  .heroFacts { margin-top: 23px; padding-top: 17px; }
+  .collage { grid-template-rows: repeat(3, minmax(108px, 34vw)); gap: 8px; }
+  .collagePhoto { border-radius: 10px; }
+  .collagePhoto > span { bottom: 7px; left: 7px; min-height: 29px; gap: 4px; padding: 5px 7px; font-size: 10px; }
   .collagePhoto > span > svg { width: 14px; height: 14px; flex-basis: 14px; }
   .campusBody { padding: 22px; }
   .cardActions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }

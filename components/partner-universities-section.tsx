@@ -4,23 +4,25 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import styles from "./partner-universities-section.module.css";
 
-const partners = [
-  { name: "Scope Global Skills University", location: "Bhopal, Madhya Pradesh", image: "/home/partner-scope.png", campusImage: "/images/campuses/bhopal.jpg", href: "/campuses/bhopal/" },
-  { name: "Bahra University", location: "Waknaghat, Himachal Pradesh", image: "/home/partner-bahra.png", campusImage: "/images/campuses/shimla-hills.jpg", href: "/campuses/shimla-hills/" },
-  { name: "Rayat Bahra Professional University", location: "Hoshiarpur, Punjab", image: "/home/partner-rbpu.png", campusImage: "/images/campuses/hoshiarpur.jpg", href: "/campuses/hoshiarpur/" },
+const partners: { name: string; location: string; href: string; image?: string; campusImage?: string }[] = [
   { name: "Rayat Bahra University", location: "Mohali, Punjab", image: "/home/partner-rbu.png", campusImage: "/images/campuses/chandigarh-mohali.jpg", href: "/campuses/mohali/" },
+  { name: "Rayat Bahra Professional University", location: "Hoshiarpur, Punjab", image: "/home/partner-rbpu.png", campusImage: "/images/campuses/hoshiarpur.jpg", href: "/campuses/hoshiarpur/" },
+  { name: "Bahra University", location: "Waknaghat, Solan district, Himachal Pradesh", image: "/home/partner-bahra.png", campusImage: "/images/campuses/shimla-hills.jpg", href: "/campuses/shimla-hills/" },
+  { name: "Scope Global Skills University", location: "Bhopal, Madhya Pradesh", image: "/home/partner-scope.png", campusImage: "/images/campuses/bhopal.jpg", href: "/campuses/bhopal/" },
+  { name: "Dr. C.V. Raman University", location: "Vaishali, Bihar", image: "/home/partner-cvru.jpg", campusImage: "/home/campus-cvru.jpg", href: "/campuses/vaishali/" },
+  { name: "AISECT University", location: "Hazaribagh, Jharkhand", image: "/home/partner-aisect.jpg", campusImage: "/home/campus-aisect.webp", href: "/campuses/hazaribagh/" },
 ];
 
 export function PartnerUniversitiesSection() {
   const rows = [partners.filter((_, index) => index % 2 === 0), partners.filter((_, index) => index % 2 === 1)];
 
   const renderPartner = (partner: (typeof partners)[number], isDuplicate = false) => (
-    <Link className={styles.university} href={partner.href} key={`${partner.href}${isDuplicate ? "-dup" : ""}`} tabIndex={isDuplicate ? -1 : undefined}>
+    <Link className={styles.university} href={partner.href} key={`${partner.name}${isDuplicate ? "-dup" : ""}`} tabIndex={isDuplicate ? -1 : undefined}>
       <div className={styles.cardHeader}>
         <div className={styles.logo}>
-          <Image src={partner.image} alt={`${partner.name} logo`} width={240} height={110} />
+          {partner.image ? <Image src={partner.image} alt={`${partner.name} logo`} width={240} height={110} /> : <span className={styles.textLogo}>{partner.name}</span>}
         </div>
-        <Image className={styles.campusPhoto} src={partner.campusImage} alt={`${partner.name} campus`} width={192} height={136} />
+        {partner.campusImage && <Image className={styles.campusPhoto} src={partner.campusImage} alt={`${partner.name} campus`} width={192} height={136} />}
       </div>
       <h3>{partner.name}</h3>
       <p className={styles.location}>
@@ -31,7 +33,7 @@ export function PartnerUniversitiesSection() {
         {partner.location}
       </p>
       <span className={styles.explore}>
-        Know More <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
+        Know more <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
       </span>
     </Link>
   );
@@ -44,7 +46,7 @@ export function PartnerUniversitiesSection() {
             <p className={styles.eyebrow}>How degrees are awarded</p>
             <h2 id="partner-universities-title">Our partner universities</h2>
             <p className={styles.description}>
-              Specialist teaching at ITHS, in collaboration with a partner university that awards your qualification.
+              ITHS works with six universities. The university linked to your course and campus awards your degree or diploma, under its own rules.
             </p>
           </header>
 
@@ -56,8 +58,8 @@ export function PartnerUniversitiesSection() {
                 </svg>
               </span>
               <div>
-                <strong>UGC-Recognised Qualifications</strong>
-                <p>Degrees awarded directly by chartered state private universities</p>
+                <strong>Your degree, from the university</strong>
+                <p>The partner university awards the degree or diploma, not ITHS.</p>
               </div>
             </li>
             <li className={styles.benefitItem}>
@@ -67,8 +69,8 @@ export function PartnerUniversitiesSection() {
                 </svg>
               </span>
               <div>
-                <strong>Specialist Practical Training</strong>
-                <p>Advanced clinical & research laboratory exposure at ITHS</p>
+                <strong>Laboratory practice</strong>
+                <p>Teaching joins classroom study with practical laboratory work.</p>
               </div>
             </li>
             <li className={styles.benefitItem}>
@@ -79,15 +81,15 @@ export function PartnerUniversitiesSection() {
                 </svg>
               </span>
               <div>
-                <strong>Multi-Campus Network</strong>
-                <p>Modern campus locations across MP, Himachal Pradesh & Punjab</p>
+                <strong>Where you study</strong>
+                <p>Each campus page names the university that awards your degree or diploma.</p>
               </div>
             </li>
           </ul>
 
           <div className={styles.actionWrap}>
             <Link className={styles.allPartners} href="/partnerships/university-partners/">
-              All partnerships <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
+              All partner universities <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
             </Link>
           </div>
         </div>

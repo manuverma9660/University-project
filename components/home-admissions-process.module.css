@@ -36,7 +36,7 @@
 .journey {
   position: relative;
   max-width: 1080px;
-  margin: 42px auto 0;
+  margin: 26px auto 0;
 }
 
 .path {
@@ -50,7 +50,7 @@
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
   margin: 0;
   padding: 0;
@@ -60,7 +60,7 @@
 .step {
   position: relative;
   min-width: 0;
-  padding: 24px 18px 0;
+  padding: 12px 18px 0;
   text-align: center;
 }
 
@@ -75,8 +75,14 @@
   border-radius: 50%;
   background: #1a1a41;
   color: #ffffff;
-  transition: background .2s ease, transform .2s ease;
+  transition: background .2s ease;
 }
+
+.step:nth-child(1),
+.step:nth-child(5) { transform: translateY(0); }
+.step:nth-child(2),
+.step:nth-child(4) { transform: translateY(48px); }
+.step:nth-child(3) { transform: translateY(-32px); }
 
 .icon svg {
   width: 30px;
@@ -86,7 +92,7 @@
 @media (hover: hover) {
   .step:hover .icon {
     background: #cf1420;
-    transform: translateY(-3px);
+    filter: brightness(1.05);
   }
 }
 
@@ -113,10 +119,15 @@
   line-height: 1.7;
 }
 
+.journey + .intro {
+  margin-top: 88px;
+  text-align: center;
+}
+
 .action {
   display: flex;
   justify-content: center;
-  margin-top: 36px;
+  margin-top: 24px;
 }
 
 .action a {
@@ -129,7 +140,9 @@
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
   .path { display: none; }
   .step { padding: 0 12px; }
+  .step:nth-child(n) { transform: none; }
   .journey { margin-top: 36px; }
+  .journey + .intro { margin-top: 18px; }
   .icon { margin-bottom: 18px; }
 }
 

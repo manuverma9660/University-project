@@ -47,7 +47,7 @@ export function AcademicsPage() {
 
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
-              <p className={styles.eyebrow}>ITHS Academics · 2026–27</p>
+              <p className={styles.eyebrow}>ITHS Academics · 2027-28</p>
               <h1>
                 Specialist Health Science <span>Departments</span>
               </h1>
@@ -215,7 +215,7 @@ export function AcademicsPage() {
               </span>
             </Link>
             <Link className={styles.textLink} href="/campuses/">
-              Compare our 4 campuses
+              Compare our 6 campuses
               <span aria-hidden="true">
                 <SiteIcon name="arrowRight" />
               </span>
@@ -234,7 +234,7 @@ export function AcademicsPage() {
         <div className={styles.container}>
           <div className={styles.ctaGrid}>
             <div>
-              <p className={styles.eyebrow}>Admissions · 2026–27</p>
+              <p className={styles.eyebrow}>Admissions · 2027-28</p>
               <h2>Need help choosing the right department?</h2>
               <p>
                 Speak with the ITHS admissions team to confirm eligibility, campus availability,

@@ -18,6 +18,8 @@ const partners = [
   { name: "Bahra University", city: "Waknaghat, Himachal Pradesh", href: "/campuses/shimla-hills/", logo: "/home/partner-bahra.png", image: "/images/campuses/shimla-hills.jpg" },
   { name: "Rayat Bahra Professional University", city: "Hoshiarpur, Punjab", href: "/campuses/hoshiarpur/", logo: "/home/partner-rbpu.png", image: "/images/campuses/hoshiarpur.jpg" },
   { name: "Rayat Bahra University", city: "Mohali, Punjab", href: "/campuses/mohali/", logo: "/home/partner-rbu.png", image: "/images/campuses/chandigarh-mohali.jpg" },
+  { name: "Dr. C.V. Raman University", city: "Vaishali, Bihar", href: "/campuses/vaishali/", logo: "/home/partner-cvru.jpg", image: "/home/campus-cvru.jpg" },
+  { name: "AISECT University", city: "Hazaribagh, Jharkhand", href: "/campuses/hazaribagh/", logo: "/home/partner-aisect.jpg", image: "/home/campus-aisect.webp" },
 ];
 
 export function GovernancePage({ kind = "overview" }: { kind?: GovernanceKind }) {

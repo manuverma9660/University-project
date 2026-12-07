@@ -21,7 +21,7 @@ const programmeNames: Record<string, string> = {
   cancer: "Cancer Biology",
   btech: "Stem Cell & Tissue Engineering",
 };
-const campuses = new Set(["bhopal", "shimla", "hoshiarpur", "mohali"]);
+const campuses = new Set(["bhopal", "shimla", "hoshiarpur", "mohali", "cvru", "aisect"]);
 
 function getAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

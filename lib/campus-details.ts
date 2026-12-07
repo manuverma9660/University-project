@@ -1,4 +1,4 @@
-export type CampusKey = "bhopal" | "hoshiarpur" | "shimla" | "mohali";
+export type CampusKey = "bhopal" | "hoshiarpur" | "shimla" | "mohali" | "cvru" | "aisect";
 
 export const campusDetails: Record<CampusKey, {
   shortName: string;
@@ -106,6 +106,48 @@ export const campusDetails: Record<CampusKey, {
     ],
     partnerDescription: "ITHS Chandigarh (Mohali) programmes are offered in collaboration with Rayat Bahra University.",
     address: "ITHS, Rayat Bahra University, VPO Sahauran, Tehsil Kharar, Punjab 140104",
+  },
+  cvru: {
+    shortName: "CVRU",
+    campusName: "Vaishali",
+    partner: "Dr. C.V. Raman University",
+    introduction: "ITHS and Dr. C.V. Raman University signed an MoU on 2 December 2026 for the Department of Clinical Embryology. Course delivery and intake details for Vaishali are awaiting confirmation.",
+    benefits: ["MoU signed 2 December 2026", "Department of Clinical Embryology", "Ask admissions about campus availability"],
+    image: "/home/cvru-hero.png",
+    imageAlt: "Dr. C.V. Raman University campus in Vaishali, Bihar",
+    programmeHeading: "Clinical Embryology partnership",
+    programmeIntro: "The MoU announces the department collaboration. Course levels, admission requirements, intake and campus delivery have not yet been published.",
+    programmes: [
+      { level: "MoU signed · 2 December 2026", name: "Department of Clinical Embryology", duration: "Not yet published", eligibility: "Confirm with admissions", description: "Contact admissions to confirm whether a course is open at Vaishali, along with its duration and entry requirements." },
+    ],
+    highlights: [
+      { title: "Vaishali, Bihar", description: "The partner location named for this ITHS collaboration." },
+      { title: "Clinical Embryology", description: "The MoU names this department; course delivery details are pending confirmation." },
+      { title: "Admissions guidance", description: "Confirm course availability, intake and campus arrangements before applying." },
+    ],
+    partnerDescription: "ITHS and Dr. C.V. Raman University signed an MoU on 2 December 2026 for the Department of Clinical Embryology. Confirm programme availability and the exact campus address with admissions before travelling.",
+    address: "Dr. C.V. Raman University, Vaishali, Bihar · confirm the exact campus address with admissions.",
+  },
+  aisect: {
+    shortName: "AISECT",
+    campusName: "Hazaribagh",
+    partner: "AISECT University",
+    introduction: "ITHS and AISECT University signed an MoU on 3 December 2026 for the Department of Clinical Embryology. Course delivery and intake details for Hazaribagh are awaiting confirmation.",
+    benefits: ["MoU signed 3 December 2026", "Department of Clinical Embryology", "Ask admissions about campus availability"],
+    image: "/home/campus-aisect.webp",
+    imageAlt: "AISECT University campus in Hazaribagh, Jharkhand",
+    programmeHeading: "Clinical Embryology partnership",
+    programmeIntro: "The MoU announces the department collaboration. Course levels, admission requirements, intake and campus delivery have not yet been published.",
+    programmes: [
+      { level: "MoU signed · 3 December 2026", name: "Department of Clinical Embryology", duration: "Not yet published", eligibility: "Confirm with admissions", description: "Contact admissions to confirm whether a course is open at Hazaribagh, along with its duration and entry requirements." },
+    ],
+    highlights: [
+      { title: "Hazaribagh, Jharkhand", description: "The partner location named for this ITHS collaboration." },
+      { title: "Clinical Embryology", description: "The MoU names this department; course delivery details are pending confirmation." },
+      { title: "Admissions guidance", description: "Confirm course availability, intake and campus arrangements before applying." },
+    ],
+    partnerDescription: "ITHS and AISECT University signed an MoU on 3 December 2026 for the Department of Clinical Embryology. Confirm programme availability and the exact campus address with admissions before travelling.",
+    address: "AISECT University, Hazaribagh, Jharkhand · confirm the exact campus address with admissions.",
   },
 };
 

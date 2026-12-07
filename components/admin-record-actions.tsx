@@ -43,7 +43,7 @@ export function AdminApplicationEditor({ id, initial }: { id: string; initial: A
             <label>Email<input name="email" type="email" defaultValue={initial.email} required maxLength={254} /></label>
             <label>Programme<input name="programme" defaultValue={initial.programme} required /></label>
             <label>Course<input name="course" defaultValue={initial.course} required /></label>
-            <label>Campus<select name="campus" defaultValue={initial.campus} required><option value="bhopal">Bhopal</option><option value="shimla">Shimla</option><option value="hoshiarpur">Hoshiarpur</option><option value="mohali">Mohali</option></select></label>
+            <label>Campus<select name="campus" defaultValue={initial.campus} required><option value="bhopal">Bhopal</option><option value="shimla">Shimla</option><option value="hoshiarpur">Hoshiarpur</option><option value="mohali">Mohali</option><option value="cvru">Vaishali · Dr. C.V. Raman University</option><option value="aisect">Hazaribagh · AISECT University</option></select></label>
             <label className={styles.fullField}>Application status<select name="status" defaultValue={initial.status}>{applicationStatuses.map(status => <option key={status} value={status}>{status.replaceAll("_", " ")}</option>)}</select></label>
           </div>
           {error && <p className={styles.error} role="alert">{error}</p>}

@@ -7,24 +7,24 @@ import { departments } from "@/lib/site-content";
 import { getProgrammeHref } from "@/lib/course-catalogue";
 import { SiteIcon } from "@/components/site-icon";
 
-export const departmentImages = ["/clinical-embryology.webp", "/cancer-biology.webp", "/nutrigenetics.webp", "/stem-cell.webp", "/images/about-iths-dna-research.webp", "/images/about-iths-biomedical.webp"];
+export const departmentImages = ["/clinical-embryology.webp", "/cancer-biology.webp", "/stem-cell.webp", "/nutrigenetics.webp", "/images/about-iths-dna-research.webp", "/images/about-iths-biomedical.webp"];
 
 const descriptions = [
-  "Explore the laboratory science behind assisted reproduction. Study eggs, sperm and embryos, and learn how embryology connects with fertility care.",
-  "Understand how cancer develops at the cellular and molecular level, through specialised study and practical laboratory learning.",
-  "Discover how genes influence the body's response to food, and explore the science behind personalised nutrition.",
-  "Study how cells develop and repair tissue, with pathways in stem cell science, regenerative medicine and tissue engineering.",
-  "Explore how molecular processes shape health and disease, from genetic variation to approaches in diagnostics and medicine.",
-  "Study the brain and nervous system, and explore the biological questions connecting neuroscience and human health.",
+  "The laboratory side of fertility treatment: the work an IVF lab does with eggs, sperm and embryos, from culture to freezing. Levels at Mohali: B.Sc, M.Sc, PG Diploma and PhD.",
+  "How cancer starts, grows and spreads, studied in cells and genes at the laboratory bench. Cancer biology is a laboratory science; treating patients is the separate medical field of oncology. Levels at Mohali: B.Sc, M.Sc and PhD.",
+  "The cells the body uses to build and repair itself, taught as a research science. Stem cell research is separate from approved stem cell treatments. Levels at Mohali: B.Sc, M.Sc and PhD.",
+  "How small differences in our genes change the way our bodies use food. In association with INNR (Institute of Nutrigenetics & Nutrigenomics Research). Levels at Mohali: B.Sc, M.Sc, PG Diploma and PhD.",
+  "Disease at the level of genes, proteins and cells, and how laboratories study it. Levels at Mohali: B.Sc, M.Sc and PhD.",
+  "The brain and nerves, from single nerve cells to memory and behaviour. Levels at Mohali: M.Sc and PhD.",
 ];
 
 const departmentFocus = [
   ["Reproductive science", "Embryology", "Fertility care"],
-  ["Cell biology", "Cancer research", "Molecular science"],
-  ["Genetics", "Nutrition science", "Personalised health"],
-  ["Stem cell science", "Tissue engineering", "Regeneration"],
-  ["Human genetics", "Diagnostics", "Molecular health"],
-  ["Brain science", "Nervous system", "Human health"],
+  ["Cell biology", "Genetics", "Cancer research"],
+  ["Stem cell biology", "Cell culture", "Tissue repair"],
+  ["Genetics", "Nutrition", "Personalized nutrition"],
+  ["Genes and proteins", "Disease research", "Laboratory methods"],
+  ["Nerve cells", "Memory", "Behaviour"],
 ];
 
 function programmeLevel(programme: string) {
@@ -35,13 +35,13 @@ function programmeLevel(programme: string) {
 }
 
 function DepartmentMark({ index }: { index: number }) {
-  if (index === 2) return <SiteIcon name="leaf" />;
+  if (index === 3) return <SiteIcon name="leaf" />;
 
   const drawings = [
     <><path d="m12 3 5 4-4 5-5-4 4-5ZM7 10l-2 3 3 3 3-3M16 11a5 5 0 0 1-2 9H4M10 17v3M3 22h16" /></>,
     <><circle cx="9" cy="9" r="5.5" /><circle cx="9" cy="9" r="1.8" /><circle cx="16.5" cy="15.5" r="3.5" /><circle cx="16.5" cy="15.5" r="1" /><circle cx="17" cy="6" r="1" /></>,
-    <><path d="M6 4c0 5 12 11 12 16M18 4c0 5-12 11-12 16M7.5 7h9M10 10h4M10 14h4M7.5 17h9" /><path d="M15.2 5.2c.8-2 3-2.8 5.1-2.6-.1 2.4-1.4 4.1-4 4.8M15.4 5.3l3.1-1.6" /></>,
     <><path d="M7 3c0 7 10 11 10 18M17 3c0 7-10 11-10 18M8 6h8M8 18h8M10 10h4m-4 4h4" /></>,
+    <><path d="M6 4c0 5 12 11 12 16M18 4c0 5-12 11-12 16M7.5 7h9M10 10h4M10 14h4M7.5 17h9" /><path d="M15.2 5.2c.8-2 3-2.8 5.1-2.6-.1 2.4-1.4 4.1-4 4.8M15.4 5.3l3.1-1.6" /></>,
     <><circle cx="12" cy="12" r="3" /><circle cx="5" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /><path d="m7 7 3 3m4 0 3-3M7 17l3-3m4 0 3 3" /></>,
     <><path d="M12 5C7 1 4 5 5 8c-5 2-3 8 0 8-2 4 3 7 7 4V5Zm0 0c5-4 8 0 7 3 5 2 3 8 0 8 2 4-3 7-7 4M8 8l4 3m0 4-5 2m9-9-4 3m0 4 5 2" /></>,
   ];
@@ -146,7 +146,12 @@ export function HomeProgrammes() {
         </div>
         <div className="department-study-options"><div className="department-options-heading"><div><p className="eyebrow">Choose your pathway</p><h4>Make your next move.</h4></div><span>{active.matched.length} study option{active.matched.length === 1 ? "" : "s"}</span></div><ul>{active.matched.map(programme => <li key={programme}><Link href={getProgrammeHref(active.href, programme)}><span>{programmeLevel(programme)}</span><h5>{programme}</h5><span className="department-option-action">View programme <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg></span></Link></li>)}</ul></div>
       </article>
-      <div className="home-course-paths"><strong>Where are you<br />starting from?</strong><Link href="/admissions/courses-after-12th/">After 10+2</Link><Link href="/admissions/courses-after-graduation/">After graduation</Link><Link href="/admissions/courses-after-post-graduation/">After post graduation</Link><Link href="/admissions/lateral-entry-programmes/">Lateral entry</Link></div>
+      <p className="home-department-level-note">Not every level runs at every campus. Each department page shows which levels run where.</p>
+      <div className="home-course-paths"><strong>Where are you<br />starting from?</strong><Link href="/admissions/courses-after-12th/">After Class 12</Link><Link href="/admissions/courses-after-graduation/">After graduation</Link><Link href="/admissions/courses-after-post-graduation/">After post-graduation</Link></div>
+      <div className="home-level-pathways" aria-label="Browse courses by study level">
+        <p>Study pathways</p>
+        {[["Undergraduate (B.Sc)", "/programmes/undergraduate/"], ["Postgraduate (M.Sc)", "/programmes/postgraduate/"], ["Postgraduate diploma (PG Diploma)", "/programmes/pg-diploma/"], ["Doctoral research (PhD)", "/programmes/doctoral/"]].map(([level, href]) => <Link href={href} key={level}><strong>{level}</strong><span>View courses <SiteIcon name="arrowRight" /></span></Link>)}
+      </div>
     </div>
   </>;
 }

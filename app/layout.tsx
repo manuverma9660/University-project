@@ -14,11 +14,13 @@ import "./responsive.css";
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | Health Science Education`,
+    default: `${siteConfig.name} (ITHS)`,
     template: `%s | ${siteConfig.name}`,
   },
   description:
-    `Explore programmes, research, admissions, and campus life at ${siteConfig.name}.`,
+    "Biomedical science courses from B.Sc to PhD, clinical embryology to neuroscience. The partner university at your campus awards the degree or diploma.",
+  metadataBase: new URL("https://ithsedu.in"),
+  alternates: { canonical: "https://ithsedu.in/" },
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -26,6 +28,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const isAdminRoute = pathname.startsWith("/admin");
   return (
     <html lang="en">
+      <head><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "EducationalOrganization", "@id": "https://ithsedu.in/#organization", name: siteConfig.name, alternateName: "ITHS", url: "https://ithsedu.in/", logo: "https://ithsedu.in/iths-logo.webp", foundingDate: "2023", telephone: "+91-7696614978" }, { "@type": "WebSite", "@id": "https://ithsedu.in/#website", url: "https://ithsedu.in/", name: siteConfig.name, publisher: { "@id": "https://ithsedu.in/#organization" } }] }).replace(/</g, "\\u003c") }} /></head>
       <body className={isAdminRoute ? `admin-shell${pathname === "/admin/login" ? " admin-login-shell" : ""}` : undefined}>
         {!isAdminRoute && <a className="skip-link" href="#main-content">Skip to content</a>}
         {!isAdminRoute && <SiteHeader />}

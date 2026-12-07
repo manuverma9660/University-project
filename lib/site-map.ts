@@ -27,18 +27,20 @@ export const navigation: NavigationGroup[] = [
       { title: "Bahra University", href: "/campuses/shimla-hills/", description: "Shimla Hills (Waknaghat)" },
       { title: "Rayat Bahra Professional University", href: "/campuses/hoshiarpur/", description: "Hoshiarpur, Punjab" },
       { title: "Rayat Bahra University", href: "/campuses/mohali/", description: "Mohali, Punjab" },
-      { title: "All Campuses Overview", href: "/campuses/", description: "Explore all 4 partner campuses" },
+      { title: "Dr. C.V. Raman University", href: "/campuses/vaishali/", description: "Vaishali, Bihar" },
+      { title: "AISECT University", href: "/campuses/hazaribagh/", description: "Hazaribagh, Jharkhand" },
+      { title: "All Campuses Overview", href: "/campuses/", description: "Explore all 6 partner campuses" },
     ],
   },
   {
     label: "Admission", href: "/admissions/", columns: [
       { title: "Find your course", items: pages([["Courses After 10th", "/admissions/courses-after-10th/"], ["Courses After 10+2", "/admissions/courses-after-12th/"], ["Courses After Graduation", "/admissions/courses-after-graduation/"], ["Courses After Post Graduation", "/admissions/courses-after-post-graduation/"], ["Industry Embedded Courses", "/admissions/industry-embedded-courses/"], ["Lateral Entry Programmes", "/admissions/lateral-entry-programmes/"], ["Specialised Courses", "/admissions/specialised-courses/"]]) },
       { title: "Apply and pay", items: pages([["Admissions Overview", "/admissions/"], ["How to Apply", "/admissions/how-to-apply/"], ["Eligibility", "/admissions/eligibility/"], ["Important Dates", "/admissions/important-dates/"], ["Apply Online", "/apply/"], ["Enquire", "/enquire/"]]) },
-      { title: "Scholarships and help", items: pages([["ITHS-SET", "/iths-set/"], ["Register for ITHS-SET", "/iths-set/#register"], ["Scholarships and ITHS-SET (up to 100%)", "/admissions/scholarships-iths-set/"], ["National Scholarship Portal (NSP)", "/admissions/national-scholarship-portal/"], ["FAQs", "/faqs/"], ["For Parents", "/admissions/for-parents/"], ["Fee Details", "/enquire/?topic=fees"], ["Contact Admissions", "/contact/#admissions"]]) },
+      { title: "Scholarships and help", items: pages([["ITHS-SET", "/iths-set/"], ["Register for ITHS-SET", "/iths-set/#register"], ["Scholarships and ITHS-SET", "/admissions/scholarships-iths-set/"], ["National Scholarship Portal (NSP)", "/admissions/national-scholarship-portal/"], ["FAQs", "/faqs/"], ["For Parents", "/admissions/for-parents/"], ["Fee Details", "/enquire/?topic=fees"], ["Contact Admissions", "/contact/#admissions"]]) },
     ]
   },
   {
-    label: "Life @ ITHS",
+    label: "Life at ITHS",
     href: "/campus-life/",
     items: [
       { title: "ITHS Events", href: "/events/", description: "Workshops, celebrations & campus moments" },
@@ -52,7 +54,7 @@ export const navigation: NavigationGroup[] = [
       { title: "Research & partnerships", items: pages([["ITHS Research Club (UG and PG research teams)", "/research/research-club/"], ["CIPRI: Centre for Intellectual Property Rights & Innovation", "/research/cipri/"], ["Research Collaborators", "/research/collaborators/"], ["Partnerships", "/partnerships/"], ["University Partners", "/partnerships/university-partners/"]]) },
     ]
   },
-  { label: "Contact Us", href: "/contact/", direct: true },
+  { label: "Contact us", href: "/contact/", direct: true },
 ];
 
 export const quickLinks: SitePage[] = [
@@ -62,8 +64,7 @@ export const quickLinks: SitePage[] = [
 ];
 
 export const headerUtilityLinks: SitePage[] = [
-  { title: "Placements", href: "/placed-students/" },
-  { title: "Our Campuses", href: "/campuses/" },
+  { title: "Our campuses", href: "/campuses/" },
   { title: "FAQs", href: "/faqs/" },
   { title: "Blog", href: "/blog/" },
   { title: "Work at ITHS", href: "/work-at-iths/" },
@@ -92,7 +93,7 @@ const uniquePages = [...new Map(routePages.map(page => {
 export const allRoutePages = uniquePages;
 
 export const pageDescriptions: Record<string, string> = {
-  "/about/": "Learn about the University of Translational Health Science, its purpose, and its academic community.",
+  "/about/": "Learn about the Institute of Translational Health Science, its purpose, and its academic community.",
   "/academics/": "Explore ITHS departments and study areas across the health sciences.",
   "/programmes/": "Browse undergraduate, postgraduate, diploma, doctoral, certificate, fellowship, and training programmes.",
   "/programs/cancer-biology/": "Explore undergraduate and postgraduate Cancer Biology study pathways at ITHS.",

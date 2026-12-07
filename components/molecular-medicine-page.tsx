@@ -30,7 +30,7 @@ export function MolecularMedicinePage() {
     <section className="molecular-hero">
       <div className="molecular-inner molecular-hero-grid">
         <div className="molecular-hero-copy">
-          <p className="molecular-kicker">ADMISSIONS OPEN · 2026–27</p>
+          <p className="molecular-kicker">ADMISSIONS OPEN · 2027-28</p>
           <h1>Molecular Medicine</h1>
           <h2>Decode life. <em>Design cures.</em></h2>
           <p>Study disease at the level of genes, proteins, and cells—the science behind modern diagnosis and precision treatment.</p>

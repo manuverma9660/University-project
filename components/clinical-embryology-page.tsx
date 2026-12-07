@@ -24,7 +24,7 @@ export function ClinicalEmbryologyPage() {
     <section className="molecular-hero">
       <div className="molecular-inner molecular-hero-grid">
         <div className="molecular-hero-copy">
-          <p className="molecular-kicker">ADMISSIONS OPEN · 2026–27</p>
+          <p className="molecular-kicker">ADMISSIONS OPEN · 2027-28</p>
           <h1>ART &amp; Clinical Embryology</h1>
           <h2>Become a <em>Professional Embryologist</em></h2>
           <p>Build skills for reproductive science with study pathways in clinical embryology and hands-on IVF laboratory learning.</p>
@@ -73,7 +73,7 @@ export function ClinicalEmbryologyPage() {
       <div className="molecular-benefit-grid">{embryologyBenefits.map(([title, text]) => <article key={title}><span aria-hidden="true"><SiteIcon name="sparkles" /></span><h3>{title}</h3><p>{text}</p></article>)}</div>
     </section>
 
-    <section className="clinical-campuses"><div className="molecular-inner"><header className="molecular-heading"><span className="molecular-eyebrow">CAMPUS OPTIONS</span><h2>Explore ITHS campuses</h2><p>The source page lists these locations; ask which programme is available at each campus.</p></header><div className="clinical-campus-links"><Link href="/campuses/mohali/">Chandigarh (Mohali) <span><SiteIcon name="arrowUpRight" /></span></Link><Link href="/campuses/hoshiarpur/">Hoshiarpur <span><SiteIcon name="arrowUpRight" /></span></Link><Link href="/campuses/shimla-hills/">Shimla Hills <span><SiteIcon name="arrowUpRight" /></span></Link><Link href="/campuses/bhopal/">Bhopal <span><SiteIcon name="arrowUpRight" /></span></Link></div></div></section>
+    <section className="clinical-campuses"><div className="molecular-inner"><header className="molecular-heading"><span className="molecular-eyebrow">CAMPUS OPTIONS</span><h2>Explore ITHS campuses</h2><p>See all six partner locations. Availability for the newly announced Clinical Embryology collaborations in Vaishali and Hazaribagh is still to be confirmed.</p></header><div className="clinical-campus-links"><Link href="/campuses/mohali/">Chandigarh (Mohali) <span><SiteIcon name="arrowUpRight" /></span></Link><Link href="/campuses/hoshiarpur/">Hoshiarpur <span><SiteIcon name="arrowUpRight" /></span></Link><Link href="/campuses/shimla-hills/">Shimla Hills <span><SiteIcon name="arrowUpRight" /></span></Link><Link href="/campuses/bhopal/">Bhopal <span><SiteIcon name="arrowUpRight" /></span></Link><Link href="/campuses/vaishali/">Vaishali · Dr. C.V. Raman University <span><SiteIcon name="arrowUpRight" /></span></Link><Link href="/campuses/hazaribagh/">Hazaribagh · AISECT University <span><SiteIcon name="arrowUpRight" /></span></Link></div></div></section>
 
     <section className="molecular-faq"><div className="molecular-inner"><header className="molecular-heading"><span className="molecular-eyebrow">QUESTIONS</span><h2>Clinical Embryology FAQs</h2></header><div className="molecular-faq-list">{embryologyFaqs.map(([question, answer], i) => <details key={question} open={i === 0}><summary>{question}<span aria-hidden="true"><SiteIcon name="plus" /></span></summary><p>{answer}</p></details>)}</div></div></section>
 

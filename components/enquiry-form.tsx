@@ -63,7 +63,7 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
     <label><span>Phone number <b>*</b></span><input name="phone" type="tel" autoComplete="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} placeholder="10-digit mobile number" required /></label>
     <label><span>Email address <b>*</b></span><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" required /></label>
     <label><span>Programme of interest</span><select name="programme" defaultValue=""><option value="">Choose a programme</option>{admissionProgrammes.map(programme => <option key={programme}>{programme}</option>)}</select></label>
-    <label><span>Preferred campus</span><select name="campus" defaultValue=""><option value="">Choose a campus</option>{["Chandigarh (Mohali)", "Hoshiarpur", "Shimla", "Bhopal"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
+    <label><span>Preferred campus</span><select name="campus" defaultValue=""><option value="">Choose a campus</option>{["Chandigarh (Mohali)", "Hoshiarpur", "Shimla Hills", "Bhopal", "Vaishali", "Hazaribagh"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
     <label><span>Message</span><textarea name="message" rows={3} maxLength={1500} placeholder="Enter Your Message" /></label>
     <button className="button button-primary form-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : <>Send my enquiry <SiteIcon name="arrowRight" /></>}</button>
     {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
@@ -77,7 +77,7 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
     <label><span>State</span><input name="state" autoComplete="address-level1" maxLength={100} placeholder="Your state" /></label>
     <label><span>Program of Interest <b>*</b></span><select name="programme" defaultValue="" required><option value="" disabled>Select a program</option>{admissionProgrammes.map(programme => <option key={programme}>{programme}</option>)}</select></label>
     <label><span>Level <b>*</b></span><select name="level" defaultValue="" required><option value="" disabled>Select a level</option>{["B.Sc.", "B.Tech", "M.Sc.", "PG Diploma", "Ph.D."].map(level => <option key={level}>{level}</option>)}</select></label>
-    <label><span>Preferred Campus <b>*</b></span><select name="campus" defaultValue="" required><option value="" disabled>Select a campus</option>{["Chandigarh (Mohali)", "Hoshiarpur", "Shimla", "Bhopal"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
+    <label><span>Preferred Campus <b>*</b></span><select name="campus" defaultValue="" required><option value="" disabled>Select a campus</option>{["Chandigarh (Mohali)", "Hoshiarpur", "Shimla Hills", "Bhopal", "Vaishali", "Hazaribagh"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
     <label><span>Your Message</span><textarea name="message" rows={4} maxLength={1500} placeholder="Share your question (optional)" /></label>
     <button className="button button-primary form-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : "Submit enquiry"}</button>
     {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}

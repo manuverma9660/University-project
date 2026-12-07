@@ -47,6 +47,13 @@
 #departments .home-course-paths a { min-height: 45px; border-color: #e4eaf2; border-radius: 9px; background: #fff; color: #102748; }
 #departments .home-course-paths a:hover { background: #102748; border-color: #102748; color: #fff; }
 #departments .home-course-paths a:hover > span { color: #fff; }
+#departments .home-department-level-note { margin: 18px 0 0; color: #58677b; font-size: 14px; line-height: 1.6; }
+#departments .home-level-pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+#departments .home-level-pathways > p { grid-column: 1 / -1; margin: 0; color: #172b4d; font-weight: 700; }
+#departments .home-level-pathways > a { display: flex; min-height: 112px; flex-direction: column; justify-content: space-between; gap: 15px; padding: 17px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; color: #172b4d; text-decoration: none; }
+#departments .home-level-pathways > a:hover { border-color: #c81020; box-shadow: 0 6px 18px #1a1a410a; }
+#departments .home-level-pathways span { display: flex; align-items: center; justify-content: space-between; color: #b51023; font-size: 13px; font-weight: 700; }
+#departments .home-level-pathways svg { width: 17px; height: 17px; }
 @media (max-width: 1080px) {
   #departments .home-department-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   #departments .home-department-tabs button { min-height: 62px; max-width: none; }
@@ -68,6 +75,7 @@
   #departments .home-department-image { min-height: 260px; }
   #departments .home-department-content { padding: 27px; }
   #departments .home-course-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 17px; }
+  #departments .home-level-pathways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #departments .home-course-paths strong { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
@@ -148,7 +156,7 @@
   #departments .department-finder-intro { grid-column: 1 / -1; }
   #departments .home-department-content { padding: 30px; }
   #departments .home-programme-filters select { font-size: 16px; }
-  #departments .home-course-paths { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #departments .home-course-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #departments .home-course-paths strong { grid-column: 1 / -1; }
   #departments .home-course-paths strong br { display: none; }
 }

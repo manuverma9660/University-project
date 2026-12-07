@@ -204,6 +204,8 @@
   object-position: left center;
 }
 
+.textLogo { max-width: 180px; color: #1a1a41; font-size: 15px; font-weight: 800; line-height: 1.25; }
+
 .campusPhoto {
   display: block;
   width: 92px;

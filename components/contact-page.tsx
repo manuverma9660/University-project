@@ -10,6 +10,8 @@ const campuses = [
   { title: "Shimla Campus", partner: "Bahra University, Shimla, HP", phone: "+91 84277-76481", image: "/images/campuses/shimla-hills.jpg", map: "https://maps.google.com/?q=Bahra+University+Waknaghat" },
   { title: "Hoshiarpur Campus", partner: "Rayat Bahra Professional University, Hoshiarpur", phone: "+91 76966-08683", image: "/images/campuses/hoshiarpur.jpg", map: "https://maps.google.com/?q=Rayat+Bahra+Professional+University+Hoshiarpur" },
   { title: "Chandigarh Campus", partner: "Rayat Bahra University, Chandigarh", phone: "+91 76966-14978", image: "/images/campuses/chandigarh-mohali.jpg", map: "https://maps.google.com/?q=Rayat+Bahra+University+Chandigarh" },
+  { title: "Vaishali Campus", partner: "Dr. C.V. Raman University, Vaishali, Bihar", phone: "+91 76966-14978", image: "/home/campus-cvru.jpg", map: "https://maps.google.com/?q=Dr+C+V+Raman+University+Vaishali+Bihar" },
+  { title: "Hazaribagh Campus", partner: "AISECT University, Hazaribagh, Jharkhand", phone: "+91 76966-14978", image: "/home/campus-aisect.webp", map: "https://maps.google.com/?q=AISECT+University+Hazaribagh+Jharkhand" },
 ];
 
 const admissionsPhone = "+91 7696614978";
@@ -54,7 +56,7 @@ export function ContactPage() {
 
     <section className={styles.campusSection}>
       <div className={styles.container}>
-        <div className={styles.campusHeading}><div><p className={styles.eyebrow}>Four campus locations</p><h2>Contact a campus directly.</h2></div><p>Ask about local programmes, campus facilities or arranging a visit. Programme availability varies by location.</p></div>
+        <div className={styles.campusHeading}><div><p className={styles.eyebrow}>Six campus locations</p><h2>Contact a campus directly.</h2></div><p>Ask about local programmes, campus facilities or arranging a visit. Programme availability varies by location.</p></div>
         <div className={styles.campusGrid}>{campuses.map(campus => <article className={styles.campusCard} key={campus.title}>
           <Link className={styles.campusImage} href={campus.map} target="_blank" rel="noreferrer" aria-label={`Find ${campus.title} campus on Google Maps`}><Image src={campus.image} alt={`${campus.partner} campus at ${campus.title}`} fill sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,25vw" /></Link>
           <div className={styles.campusBody}><p className={styles.eyebrow}>ITHS campus</p><h3>{campus.title}</h3><p>{campus.partner}</p><a href={`tel:${campus.phone.replaceAll(" ", "")}`}>{campus.phone}</a><Link className={styles.mapLink} href={campus.map} target="_blank" rel="noreferrer">View map <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link></div>

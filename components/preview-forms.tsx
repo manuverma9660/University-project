@@ -15,14 +15,14 @@ export function ApplicationPreviewForm() {
     if (event.currentTarget.reportValidity()) setSubmitted(true);
   }
   return <form className="enquiry-form application-form" onSubmit={handleSubmit}>
-    <p className="eyebrow">Application preview · 2026–27</p>
+    <p className="eyebrow">Application preview · 2027-28</p>
     <h2>Start your ITHS application.</h2>
     <div className="application-fields">
       <label>Full name<input name="fullName" autoComplete="name" minLength={2} required /></label>
       <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
       <label>Mobile number<input name="phone" type="tel" inputMode="tel" pattern="[0-9+() -]{10,18}" autoComplete="tel" required /></label>
       <label>Programme<select name="programme" defaultValue="" required><option value="" disabled>Select a programme</option>{courseCatalogue.map(item => <option key={item.href}>{item.title}</option>)}</select></label>
-      <label>Preferred campus<select name="campus" defaultValue="" required><option value="" disabled>Select a campus</option><option>Hoshiarpur</option><option>Mohali</option><option>Shimla Hills (Waknaghat)</option><option>Bhopal</option></select></label>
+      <label>Preferred campus<select name="campus" defaultValue="" required><option value="" disabled>Select a campus</option><option value="hoshiarpur">Hoshiarpur</option><option value="mohali">Mohali</option><option value="shimla">Shimla Hills (Waknaghat)</option><option value="bhopal">Bhopal</option><option value="cvru">Vaishali · Dr. C.V. Raman University</option><option value="aisect">Hazaribagh · AISECT University</option></select></label>
       <label>Highest qualification<select name="qualification" defaultValue="" required><option value="" disabled>Select qualification</option><option>Class 10</option><option>Class 12</option><option>Undergraduate degree</option><option>Postgraduate degree</option></select></label>
     </div>
     <label className="consent-label"><input type="checkbox" required /> I agree that ITHS may contact me about admissions.</label>

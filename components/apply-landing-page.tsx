@@ -21,6 +21,8 @@ const campuses = [
   { id: "shimla", name: "Bahra University", location: "Shimla Hills, Himachal Pradesh", image: "/images/campuses/shimla-hills.jpg", programmes: ["embryology", "stem-cell"] },
   { id: "hoshiarpur", name: "Rayat Bahra Professional University", location: "Hoshiarpur, Punjab", image: "/images/campuses/hoshiarpur.jpg", programmes: ["embryology"] },
   { id: "mohali", name: "Rayat Bahra University", location: "Chandigarh (Mohali), Punjab", image: "/images/campuses/chandigarh-mohali.jpg", programmes: ["embryology", "nutrition", "stem-cell", "cancer", "btech"] },
+  { id: "cvru", name: "Dr. C.V. Raman University", location: "Vaishali, Bihar", image: "/home/campus-cvru.jpg", programmes: ["embryology"] },
+  { id: "aisect", name: "AISECT University", location: "Hazaribagh, Jharkhand", image: "/home/campus-aisect.webp", programmes: ["embryology"] },
 ];
 
 export function ApplyLandingPage() {
@@ -91,7 +93,7 @@ export function ApplyLandingPage() {
     <div className={styles.container}>
       <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Apply to ITHS</span></nav>
       <header className={styles.intro}>
-        <p className={styles.eyebrow}>ADMISSIONS 2026–27</p>
+        <p className={styles.eyebrow}>ADMISSIONS 2027-28</p>
         <h1>Your next chapter <span>starts here.</span></h1>
         <p>Find your campus, explore specialist health science programmes and take the first step with ITHS.</p>
       </header>

@@ -27,7 +27,7 @@ const INITIAL_MESSAGE: ChatMessage = {
 };
 
 const QUICK_TOPICS: { id: string; label: string; icon: SiteIconName }[] = [
-  { id: "admissions", label: "Admissions 2026–27", icon: "graduation" },
+  { id: "admissions", label: "Admissions 2027-28", icon: "graduation" },
   { id: "courses", label: "Health Science Programmes", icon: "book" },
   { id: "scholarships", label: "Scholarships & ITHS-SET", icon: "trophy" },
   { id: "campuses", label: "Campuses & Hostels", icon: "university" },
@@ -63,9 +63,9 @@ function getBotReply(userInput: string): Omit<ChatMessage, "id" | "sender"> {
 
   if (query.includes("scholarship") || query.includes("set") || query.includes("fee") || query.includes("discount") || query.includes("exam")) {
     return {
-      text: `ITHS awards merit and aptitude scholarships of up to **100% tuition waiver** through the **ITHS-SET (Scholarship & Entrance Test)**.\n\n• Scholarships are available for Undergraduate & Postgraduate applicants.\n• Government scholarship benefits (NSP) are also facilitated for eligible students.`,
+      text: `ITHS-SET is an optional scholarship test run by ITHS, and anyone can take it. It is free and online, with 50 questions in 30 minutes. Scholarships go up to \u20B91 Lakh, based on your score. Admission does not depend on ITHS-SET. The last date to apply is May 2027.`,
       actions: [
-        { label: "Register for ITHS-SET", href: "/iths-set/#register" },
+        { label: "About ITHS-SET", href: "/iths-set/#register" },
         { label: "Scholarship Details", href: "/admissions/scholarships-iths-set/" },
         { label: "Fee Enquiry", href: "/enquire/?topic=fees" },
       ],
