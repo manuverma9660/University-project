@@ -51,7 +51,7 @@ export function NutrigeneticsPage() {
         <p>ITHS describes its Nutrigenetics and Personalised Nutrition course as a specialist academic pathway. Students can ask admissions about the current B.Sc. and M.Sc. options, campus, and university partner.</p>
         <ul className="nutrigenetics-feature-list">{features.map(([title]) => <li key={title}>{title}</li>)}</ul>
       </div>
-      <img src="/nutrigenetics.webp" alt="Nutrigenetics and personalised nutrition study" />
+      <img src="/images/departments/nutrigenetics-lab.jpg" alt="Nutrigenetics and personalised nutrition study" style={{ objectPosition: "50% 20%" }} />
     </section>
 
     <section className="molecular-pathways"><div className="molecular-inner">

@@ -14,6 +14,11 @@ import { HomeFaqAccordion } from "@/components/home-faq-accordion";
 import { labPhotos } from "@/lib/lab-photos";
 import { HomeAboutSection } from "@/components/home-about-section";
 import { HomeNotices } from "@/components/home-notices";
+import whyClassroomImage from "@/public/images/why/department-classroom.jpg";
+import whyCounsellingImage from "@/public/images/why/counselling-discussion.jpg";
+import guideCoursesImage from "@/public/images/guidance/courses-after-12th.jpg";
+import guideEmbryologyImage from "@/public/images/guidance/clinical-embryology-pathway.jpg";
+import guideDegreeImage from "@/public/images/guidance/partner-university-degree.jpg";
 
 const faqs = [
   ["What is ITHS?", "The Institute of Translational Health Science (ITHS) is an institute that teaches biomedical science from B.Sc to PhD in collaboration with partner universities. It has six departments, from clinical embryology to neuroscience. The partner university at each campus awards the degree or diploma."],
@@ -31,9 +36,9 @@ const whyPoints = [
     title: "Focused departments",
     description: "Six departments, from clinical embryology to neuroscience.",
     highlight: "6 departments",
-    image: labPhotos.equipment.src,
-    imageAlt: labPhotos.equipment.alt,
-    imagePosition: labPhotos.equipment.position,
+    image: whyClassroomImage,
+    imageAlt: "ITHS department laboratory and classroom workspace with microscopes and equipment",
+    imagePosition: "50% 52%",
   },
   {
     number: "02",
@@ -49,9 +54,9 @@ const whyPoints = [
     title: "Guidance",
     description: "An admissions counsellor helps with courses, eligibility and campus choice.",
     highlight: "Admissions counsellor",
-    image: "/iths-learning-02.webp",
-    imageAlt: "ITHS student using a microscope in a laboratory",
-    imagePosition: "50% 50%",
+    image: whyCounsellingImage,
+    imageAlt: "Students and faculty counsellor discussing courses and admissions at the ITHS desk",
+    imagePosition: "50% 35%",
   },
 ];
 
@@ -135,19 +140,19 @@ export default function HomePage() {
 
     <section className="home-section home-admissions-process" id="admissions" aria-labelledby="home-admissions-title"><div className="container"><HomeAdmissionsProcess /></div></section>
     <section className="home-section home-careers" id="careers" aria-labelledby="careers-heading"><div className="container home-careers-grid"><div className="home-careers-intro"><p className="eyebrow">After your course</p><h2 id="careers-heading">Where a laboratory science course can lead</h2><p>A laboratory science course can lead on to laboratory work, research or further study. In clinical embryology the route has steps: a B.Sc alone does not qualify you as an embryologist. The usual route is the degree, then an M.Sc or supervised experience in a registered clinic lab, then senior roles.</p></div><div className="home-career-marquee" aria-label="Explore health science career pathways"><div className="home-career-track">{[
-      { title: "Clinical Embryology & ART", href: "/academics/clinical-embryology-art/", role: "Laboratory and research pathways", image: "/clinical-embryology.webp" },
-      { title: "Cancer Biology Research", href: "/academics/cancer-biology/", role: "Laboratory and research pathways", image: "/cancer-biology.webp" },
-      { title: "Personalised Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", role: "Laboratory and research pathways", image: "/nutrigenetics.webp" },
-      { title: "Stem Cell Science", href: "/academics/stem-cell-regenerative-medicine/", role: "Laboratory and research pathways", image: "/stem-cell.webp" },
-      { title: "Molecular Diagnostics", href: "/academics/molecular-medicine/", role: "Laboratory and research pathways", image: "/images/about-iths-dna-research.webp" },
-      { title: "Neuroscience Research", href: "/academics/neuroscience/", role: "Laboratory and research pathways", image: "/images/about-iths-biomedical.webp" }
+      { title: "Clinical Embryology & ART", href: "/academics/clinical-embryology-art/", role: "Laboratory and research pathways", image: "/images/departments/clinical-embryology-lab.jpg" },
+      { title: "Cancer Biology Research", href: "/academics/cancer-biology/", role: "Laboratory and research pathways", image: "/images/departments/cancer-biology-pipette.jpg" },
+      { title: "Personalised Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", role: "Laboratory and research pathways", image: "/images/departments/nutrigenetics-lab.jpg" },
+      { title: "Stem Cell Science", href: "/academics/stem-cell-regenerative-medicine/", role: "Laboratory and research pathways", image: "/images/departments/stem-cell-microscope.jpg" },
+      { title: "Molecular Diagnostics", href: "/academics/molecular-medicine/", role: "Laboratory and research pathways", image: "/images/departments/molecular-microscope.jpg" },
+      { title: "Neuroscience Research", href: "/academics/neuroscience/", role: "Laboratory and research pathways", image: "/images/departments/neuroscience-students-lab.jpg" }
     ].map((item, index) => <Link href={item.href} className="home-career-card" key={`${item.title}-${index}`}><Image src={item.image} alt="" fill sizes="(max-width: 760px) 82vw, 390px" className="home-career-image" /><span className="home-career-shade" aria-hidden="true" /><div className="home-career-content"><h3>{item.title}</h3><p>{item.role}</p></div></Link>)}{[
-      { title: "Clinical Embryology & ART", href: "/academics/clinical-embryology-art/", role: "Laboratory and research pathways", image: "/clinical-embryology.webp" },
-      { title: "Cancer Biology Research", href: "/academics/cancer-biology/", role: "Laboratory and research pathways", image: "/cancer-biology.webp" },
-      { title: "Personalised Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", role: "Laboratory and research pathways", image: "/nutrigenetics.webp" },
-      { title: "Stem Cell Science", href: "/academics/stem-cell-regenerative-medicine/", role: "Laboratory and research pathways", image: "/stem-cell.webp" },
-      { title: "Molecular Diagnostics", href: "/academics/molecular-medicine/", role: "Laboratory and research pathways", image: "/images/about-iths-dna-research.webp" },
-      { title: "Neuroscience Research", href: "/academics/neuroscience/", role: "Laboratory and research pathways", image: "/images/about-iths-biomedical.webp" }
+      { title: "Clinical Embryology & ART", href: "/academics/clinical-embryology-art/", role: "Laboratory and research pathways", image: "/images/departments/clinical-embryology-lab.jpg" },
+      { title: "Cancer Biology Research", href: "/academics/cancer-biology/", role: "Laboratory and research pathways", image: "/images/departments/cancer-biology-pipette.jpg" },
+      { title: "Personalised Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", role: "Laboratory and research pathways", image: "/images/departments/nutrigenetics-lab.jpg" },
+      { title: "Stem Cell Science", href: "/academics/stem-cell-regenerative-medicine/", role: "Laboratory and research pathways", image: "/images/departments/stem-cell-microscope.jpg" },
+      { title: "Molecular Diagnostics", href: "/academics/molecular-medicine/", role: "Laboratory and research pathways", image: "/images/departments/molecular-microscope.jpg" },
+      { title: "Neuroscience Research", href: "/academics/neuroscience/", role: "Laboratory and research pathways", image: "/images/departments/neuroscience-students-lab.jpg" }
     ].map((item, index) => <Link href={item.href} className="home-career-card" key={`loop-${item.title}-${index}`} tabIndex={-1} aria-hidden="true"><Image src={item.image} alt="" fill sizes="(max-width: 760px) 82vw, 390px" className="home-career-image" /><span className="home-career-shade" aria-hidden="true" /><div className="home-career-content"><h3>{item.title}</h3><p>{item.role}</p></div></Link>)}</div></div><div className="home-careers-actions"><Link className="button button-primary" href="/academics/">All departments <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div></section>
 
     <section className="home-section home-life" aria-labelledby="home-life-title"><div className="container home-life-mosaic"><article className="home-life-tile home-life-intro-tile"><p className="eyebrow">Campus life</p><h2 id="home-life-title">Life at <span>ITHS</span></h2><p>Classes, laboratory practice, events and time together.</p><Link className="home-life-tile-link" href="/events/">ITHS events <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></article><Link href="/events/" className="home-life-tile home-life-feature"><CampusLifeSlideshow slides={campusLifeSlideGroups.featured} direction="left" startDelayMs={0} /><span className="home-life-caption"><small>Campus event</small><strong>Life and learning at ITHS</strong><span>Explore moments from our campus community.</span></span></Link><Link href="/iths-teachers-day-2026-celebration/" className="home-life-tile home-life-photo home-life-teachers"><CampusLifeSlideshow slides={campusLifeSlideGroups.community} direction="down" startDelayMs={1200} /><span className="home-life-photo-label">Campus community</span></Link><Link href="/campuses/" className="home-life-tile home-life-photo home-life-students"><CampusLifeSlideshow slides={campusLifeSlideGroups.studentLearning} direction="up" startDelayMs={2400} /><span className="home-life-photo-label">Student learning</span></Link><Link href="/events/" className="home-life-tile home-life-photo home-life-learning"><CampusLifeSlideshow slides={campusLifeSlideGroups.learning} direction="right" startDelayMs={3600} /><span className="home-life-photo-label">Science in action</span></Link></div></section>
@@ -156,15 +161,15 @@ export default function HomePage() {
         <div className="home-section-head"><div><p className="eyebrow">Explore your options</p><h2 id="home-guidance-title">Questions before you choose?</h2><p>Courses, degrees and where to start.</p></div><Link className="text-link" href="/blog/">Read the blog <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
         <div className="home-guide-grid">
           <Link href="/admissions/courses-after-12th/" className="home-guide-card home-guide-featured">
-            <div className="home-guide-visual"><Image className="home-guide-photo" src="/home/campus-life-picked/Clinical-Embryology-Certification-Course-Students-Chandigarh.webp" alt="ITHS students holding their course certificates on campus" fill sizes="(max-width: 900px) 100vw, 50vw" /><span className="home-guide-image-tag">Your next chapter</span></div>
+            <div className="home-guide-visual"><Image unoptimized className="home-guide-photo" src={guideCoursesImage} alt="Students discussing course options and admission forms with ITHS counsellors" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectPosition: "50% 24%" }} /><span className="home-guide-image-tag">Your next chapter</span></div>
             <div className="home-guide-copy"><p className="eyebrow">Choosing a course</p><h3>Finished Class 12?</h3><p className="home-guide-description">See which ITHS courses you can apply for after Class 12 with Physics, Chemistry and Biology.</p><span className="home-guide-action">Courses after Class 12 <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></span></div>
           </Link>
           <Link href="/academics/clinical-embryology-art/" className="home-guide-card home-guide-compact">
-            <div className="home-guide-visual"><Image className="home-guide-photo home-guide-embryology" src="/clinical-embryology.webp" alt="Clinical embryology laboratory equipment and practical training" fill sizes="(max-width: 480px) 40vw, (max-width: 900px) 35vw, 22vw" /></div>
+            <div className="home-guide-visual"><Image unoptimized className="home-guide-photo home-guide-embryology" src={guideEmbryologyImage} alt="Faculty demonstrating ART and clinical embryology laboratory equipment to ITHS students" fill sizes="(max-width: 480px) 40vw, (max-width: 900px) 35vw, 22vw" style={{ objectPosition: "46% 36%" }} /></div>
             <div className="home-guide-copy"><p className="eyebrow">Your study pathway</p><h3>Curious about clinical embryology &amp; ART?</h3><p className="home-guide-description">Get to know the subject, study options and laboratory learning.</p><span className="home-guide-action">About clinical embryology <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></span></div>
           </Link>
           <Link href="/partnerships/university-partners/" className="home-guide-card home-guide-compact">
-            <div className="home-guide-visual"><Image className="home-guide-photo" src="/home/university-academic-building.png" alt="University academic building with landscaped grounds" fill sizes="(max-width: 480px) 40vw, (max-width: 900px) 35vw, 22vw" /></div>
+            <div className="home-guide-visual"><Image unoptimized className="home-guide-photo" src={guideDegreeImage} alt="ITHS faculty and students outside the Institute of Translational Health Science at Rayat Bahra University" fill sizes="(max-width: 480px) 40vw, (max-width: 900px) 35vw, 22vw" style={{ objectPosition: "22% 42%" }} /></div>
             <div className="home-guide-copy"><p className="eyebrow">Understanding your degree</p><h3>Who awards your degree?</h3><p className="home-guide-description">Meet the universities ITHS works with.</p><span className="home-guide-action">Meet the universities <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></span></div>
           </Link>
         </div>
@@ -178,8 +183,7 @@ export default function HomePage() {
           {whyPoints.map((item, index) => (
             <article className={`home-why-card home-why-card-${index + 1}`} key={item.title}>
               <div className="home-why-media">
-                <Image src={item.image} alt={item.imageAlt} style={{ objectPosition: item.imagePosition }} fill sizes="(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw" className="home-why-image" />
-                <div className="home-why-media-fade" />
+                <Image unoptimized src={item.image} alt={item.imageAlt} style={{ objectPosition: item.imagePosition }} fill sizes="(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw" className="home-why-image" />
               </div>
               <div className="home-why-content">
                 <h3>{item.title}</h3>

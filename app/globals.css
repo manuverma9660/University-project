@@ -4648,7 +4648,7 @@ h2 em {
 }
 
 .cancer-course-page .cancer-course-hero {
-  background: linear-gradient(90deg, rgb(4 16 54 / 78%) 0%, rgb(5 22 68 / 56%) 55%, rgb(5 22 68 / 28%) 100%), url("/cancer-biology.webp") center / cover no-repeat;
+  background: linear-gradient(90deg, rgb(4 16 54 / 78%) 0%, rgb(5 22 68 / 56%) 55%, rgb(5 22 68 / 28%) 100%), url("/images/departments/cancer-biology-pipette.jpg") center 20% / cover no-repeat;
 }
 .cancer-course-page .cancer-course-hero::after { display: none; }
 
@@ -4840,8 +4840,8 @@ h2 em {
 }
 
 .neuroscience-hero {
-  background-image: linear-gradient(90deg, rgb(13 12 57 / 78%) 0%, rgb(13 12 57 / 58%) 48%, rgb(13 12 57 / 28%) 100%), url("/images/about-iths-biomedical.webp");
-  background-position: center;
+  background-image: linear-gradient(90deg, rgb(13 12 57 / 78%) 0%, rgb(13 12 57 / 58%) 48%, rgb(13 12 57 / 28%) 100%), url("/images/departments/neuroscience-students-lab.jpg");
+  background-position: center 54%;
   background-size: cover;
 }
 
@@ -5324,7 +5324,7 @@ h2 em {
 }
 
 .clinical-embryology-page .molecular-hero {
-  background: linear-gradient(90deg, rgb(5 12 43 / 82%) 0%, rgb(7 16 53 / 50%) 48%, rgb(7 16 53 / 25%) 100%), url("/clinical-embryology.webp") center / cover no-repeat;
+  background: linear-gradient(90deg, rgb(5 12 43 / 82%) 0%, rgb(7 16 53 / 50%) 48%, rgb(7 16 53 / 25%) 100%), url("/images/departments/clinical-embryology-lab.jpg") 42% 35% / cover no-repeat;
 }
 
 .clinical-embryology-page .molecular-hero::after {
@@ -5603,7 +5603,7 @@ h2 em {
 }
 
 .stem-cell-programme-page .molecular-hero {
-  background: linear-gradient(90deg, rgb(5 12 43 / 78%) 0%, rgb(7 16 53 / 48%) 48%, rgb(7 16 53 / 22%) 100%), url("/stem-cell.webp") 58% center / cover no-repeat;
+  background: linear-gradient(90deg, rgb(5 12 43 / 78%) 0%, rgb(7 16 53 / 48%) 48%, rgb(7 16 53 / 22%) 100%), url("/images/departments/stem-cell-microscope.jpg") 45% 25% / cover no-repeat;
 }
 
 .stem-cell-programme-page .molecular-hero::after {
@@ -6003,7 +6003,7 @@ h2 em {
 }
 
 .nutrigenetics-page .molecular-hero {
-  background: linear-gradient(90deg, rgb(4 18 58 / 76%) 0%, rgb(5 28 78 / 42%) 52%, rgb(5 28 78 / 20%) 100%), url("/nutrigenetics.webp") center / cover no-repeat;
+  background: linear-gradient(90deg, rgb(4 18 58 / 76%) 0%, rgb(5 28 78 / 42%) 52%, rgb(5 28 78 / 20%) 100%), url("/images/departments/nutrigenetics-lab.jpg") center 20% / cover no-repeat;
 }
 
 .nutrigenetics-page .molecular-hero::after {
@@ -6184,7 +6184,7 @@ h2 em {
 }
 
 .molecular-medicine-programme-page .molecular-hero {
-  background: linear-gradient(90deg, rgb(4 18 58 / 76%) 0%, rgb(5 28 78 / 42%) 52%, rgb(5 28 78 / 20%) 100%), url("/images/about-iths-dna-research.webp") center / cover no-repeat;
+  background: linear-gradient(90deg, rgb(4 18 58 / 76%) 0%, rgb(5 28 78 / 42%) 52%, rgb(5 28 78 / 20%) 100%), url("/images/departments/molecular-microscope.jpg") center 35% / cover no-repeat;
 }
 
 .molecular-medicine-programme-page .molecular-hero::after {

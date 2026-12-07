@@ -39,21 +39,20 @@ export function HomeCampuses() {
 
   return (
     <div className={styles.atlas}>
-      <div className={styles.cardsGrid}>
+      <div className={styles.cardsGrid} role="group" aria-label="Choose a campus to preview">
         {campuses.map((campus, index) => {
           const title = campus.title.replace(/\s*\([^)]*\)/g, "");
           const stateName = getStateName(campus.location);
           const indexLabel = String(index + 1).padStart(2, "0");
           const isActive = index === activeIndex;
-          const detail = campusDetails[campusDetailKeyByHref[campus.href] ?? "bhopal"];
 
           return (
-            <Link
+            <button
               key={campus.href}
-              href={campus.href}
+              type="button"
+              aria-pressed={isActive}
               className={`${styles.card} ${isActive ? styles.cardActive : ""}`}
-              onMouseEnter={() => setActiveIndex(index)}
-              onFocus={() => setActiveIndex(index)}
+              onClick={() => setActiveIndex(index)}
             >
               <div className={styles.cardThumb}>
                 <Image
@@ -72,12 +71,11 @@ export function HomeCampuses() {
                 <div className={styles.cardMetaRow}>
                   <span className={styles.cardState}>{stateName}</span>
                   <span className={styles.cardArrow} aria-hidden="true">
-                    <SiteIcon name="arrowUpRight" />
+                    <SiteIcon name="chevronRight" />
                   </span>
                 </div>
 
                 <h3>{title}</h3>
-                <p className={styles.cardMobileSummary}>{detail.introduction}</p>
 
                 <div className={styles.cardPartner}>
                   <span className={styles.cardLogoWrap}>
@@ -86,13 +84,13 @@ export function HomeCampuses() {
                   <strong>{campus.partner}</strong>
                 </div>
               </div>
-            </Link>
+            </button>
           );
         })}
       </div>
 
-      <aside className={styles.spotlight} aria-label={`${activeTitle} campus preview`}>
-        <div className={styles.spotlightMedia}>
+      <aside className={styles.spotlight} aria-label={`${activeTitle} campus preview`} aria-live="polite">
+        <Link className={styles.spotlightMedia} href={activeCampus.href} aria-label={`Open ${activeTitle} campus page`}>
           <Image
             key={activeDetail.image}
             className={styles.spotlightPhoto}
@@ -120,7 +118,7 @@ export function HomeCampuses() {
             </svg>
             <span>{activeCampus.location}</span>
           </div>
-        </div>
+        </Link>
 
         <div className={styles.spotlightBody} key={activeCampus.href}>
           <p className={styles.spotlightPartnerName}>{activeCampus.partner}</p>

@@ -3388,7 +3388,7 @@ body:has([data-notice-dock]) {
   display: flex;
   flex-direction: column;
   padding: 0;
-  border: 0;
+  border: 1px solid #e2e8f0;
   border-radius: 20px;
   background: #ffffff;
   overflow: hidden;
@@ -3398,9 +3398,9 @@ body:has([data-notice-dock]) {
 .home-why-media {
   position: relative;
   width: 100%;
-  height: 180px;
+  height: 240px;
   overflow: hidden;
-  background: #ffffff;
+  background: #f1f5f9;
 }
 
 .home-why-image {
@@ -3408,22 +3408,11 @@ body:has([data-notice-dock]) {
 }
 
 .home-why-media-fade {
-  display: block;
-  position: absolute;
-  inset: 0;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  mask-image: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.2) 65%, rgba(0, 0, 0, 0.65) 82%, #000 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.2) 65%, rgba(0, 0, 0, 0.65) 82%, #000 100%);
-  pointer-events: none;
+  display: none;
 }
 
 .home-why-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 55%, rgba(255, 255, 255, 0.1) 65%, rgba(255, 255, 255, 0.4) 78%, rgba(255, 255, 255, 0.85) 92%, #ffffff 99%, #ffffff 100%);
-  pointer-events: none;
+  content: none;
 }
 
 .home-why-media .home-why-top {
@@ -3455,7 +3444,7 @@ body:has([data-notice-dock]) {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 22px 22px 24px;
+  padding: 24px 24px 26px;
   background: #ffffff;
 }
 
@@ -3573,7 +3562,7 @@ body:has([data-notice-dock]) {
   }
 
   .home-why-media {
-    height: clamp(180px, 52vw, 240px);
+    height: clamp(210px, 56vw, 260px);
   }
 
   .home-why-content {

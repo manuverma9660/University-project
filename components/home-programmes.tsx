@@ -6,8 +6,30 @@ import { useEffect, useRef, useState } from "react";
 import { departments } from "@/lib/site-content";
 import { getProgrammeHref } from "@/lib/course-catalogue";
 import { SiteIcon } from "@/components/site-icon";
+import clinicalEmbryologyImg from "@/public/images/departments/clinical-embryology-lab.jpg";
+import cancerBiologyImg from "@/public/images/departments/cancer-biology-pipette.jpg";
+import stemCellImg from "@/public/images/departments/stem-cell-microscope.jpg";
+import nutrigeneticsImg from "@/public/images/departments/nutrigenetics-lab.jpg";
+import molecularMedicineImg from "@/public/images/departments/molecular-microscope.jpg";
+import neuroscienceImg from "@/public/images/departments/neuroscience-students-lab.jpg";
 
-export const departmentImages = ["/clinical-embryology.webp", "/cancer-biology.webp", "/stem-cell.webp", "/nutrigenetics.webp", "/images/about-iths-dna-research.webp", "/images/about-iths-biomedical.webp"];
+export const departmentImages = [
+  clinicalEmbryologyImg,
+  cancerBiologyImg,
+  stemCellImg,
+  nutrigeneticsImg,
+  molecularMedicineImg,
+  neuroscienceImg,
+];
+
+const departmentImagePositions = [
+  "42% 35%",
+  "50% 20%",
+  "45% 25%",
+  "50% 20%",
+  "50% 35%",
+  "50% 54%",
+];
 
 const descriptions = [
   "The laboratory side of fertility treatment: the work an IVF lab does with eggs, sperm and embryos, from culture to freezing. Levels at Mohali: B.Sc, M.Sc, PG Diploma and PhD.",
@@ -139,7 +161,7 @@ export function HomeProgrammes() {
         <button className="home-department-tabs-arrow home-department-tabs-arrow-next" type="button" aria-label="Scroll departments right" aria-controls="department-tabs" onClick={() => scrollDepartmentTabs(1)}><SiteIcon name="arrowRight" /></button>
       </div>
       <article ref={panelRef} className="home-department-panel" id="home-department-panel" role="tabpanel" aria-labelledby={`department-tab-${active.index}`} tabIndex={0}>
-        <div className="home-department-image" key={`image-${active.index}`}><Image src={departmentImages[active.index]} alt={`${active.shortTitle} study and laboratory learning`} style={{ objectPosition: active.index < 4 ? "right center" : "center" }} fill sizes="(max-width: 760px) 90vw, 40vw" /><div className="department-image-caption"><span>Discover your discipline</span><p>Curiosity today.<br />Possibility tomorrow.</p></div></div>
+        <div className="home-department-image" key={`image-${active.index}`}><Image unoptimized src={departmentImages[active.index]} alt={`${active.shortTitle} study and laboratory learning`} style={{ objectPosition: departmentImagePositions[active.index] ?? "center" }} fill sizes="(max-width: 760px) 90vw, 40vw" /><div className="department-image-caption"><span>Discover your discipline</span><p>Curiosity today.<br />Possibility tomorrow.</p></div></div>
         <div className="home-department-content" key={`copy-${active.index}`}><p className="eyebrow">Department spotlight</p><span className="department-spotlight-icon" aria-hidden="true"><DepartmentMark index={active.index} /></span><h3>{active.shortTitle}</h3><p>{descriptions[active.index]}</p>
           <div className="department-focus" aria-label="Areas of study">{departmentFocus[active.index].map(focus => <span key={focus}>{focus}</span>)}</div>
           <div className="home-button-row"><Link className="button button-red" href={active.href}>Explore department</Link><Link className="department-enquiry-link" href={`/enquire/?department=${encodeURIComponent(active.shortTitle)}`}>Talk to admissions</Link></div>

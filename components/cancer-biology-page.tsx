@@ -68,7 +68,7 @@ export function CancerBiologyPage() {
           <span aria-hidden="true">{feature.icon}</span><div><h3>{feature.title}</h3><p>{feature.text}</p></div>
         </article>)}</div>
       </div>
-      <img src="/cancer-biology.webp" alt="Cancer biology and molecular oncology research" />
+      <img src="/images/departments/cancer-biology-pipette.jpg" alt="Cancer biology and molecular oncology research" style={{ objectPosition: "50% 20%" }} />
     </section>
 
     <section className="cancer-course-programmes">

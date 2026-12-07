@@ -41,7 +41,7 @@ export function ClinicalEmbryologyPage() {
         <p>ITHS lists undergraduate, postgraduate, diploma, and doctoral pathways. Practical training and campus availability depend on the programme; confirm current details with admissions.</p>
         <ul className="clinical-overview-points"><li>B.Sc. after 12th</li><li>M.Sc. after a relevant bachelor’s degree</li><li>Ph.D. research pathway</li><li>PG Diploma option</li></ul>
       </div>
-      <img src="/clinical-embryology.webp" alt="Clinical embryology and assisted reproduction laboratory" />
+      <img src="/images/departments/clinical-embryology-lab.jpg" alt="Clinical embryology and assisted reproduction laboratory" style={{ objectPosition: "42% 35%" }} />
     </section>
 
     <section className="molecular-pathways">

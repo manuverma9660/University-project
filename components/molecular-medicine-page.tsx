@@ -46,7 +46,7 @@ export function MolecularMedicinePage() {
         <p>Molecular Medicine looks at why disease begins inside the body’s genes, proteins, and cells, rather than only at outward symptoms. This understanding supports earlier detection and more precise treatment.</p>
         <p>It brings genetics, cell biology, and translational research together. At ITHS, students can enter after 12th through B.Sc. or specialise after graduation through M.Sc.</p>
       </div>
-      <img src="/images/about-iths-dna-research.webp" alt="Molecular genetics and DNA research" />
+      <img src="/images/departments/molecular-microscope.jpg" alt="Molecular genetics and DNA research" style={{ objectPosition: "50% 35%" }} />
     </section>
 
     <section className="molecular-pathways">
