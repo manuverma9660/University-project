@@ -29,6 +29,7 @@ export function DepartmentPage({ department }: { department: DepartmentKey }) {
     clinical: "Where can I study clinical embryology?",
     "stem-cell": "Taught at two campuses",
     nutrigenetics: "Where is it taught?",
+    cancer: "Where is Cancer Biology taught?",
     molecular: "Where is it taught?",
     neuroscience: "Where is neuroscience taught?",
   }[department] ?? "Campuses and awarding universities";
@@ -36,6 +37,7 @@ export function DepartmentPage({ department }: { department: DepartmentKey }) {
     clinical: "Study Clinical Embryology & ART at ITHS",
     "stem-cell": "Study Stem Cell & Regenerative Medicine at ITHS",
     nutrigenetics: "Study Nutrigenetics at ITHS",
+    cancer: "Study Cancer Biology at ITHS",
     molecular: "Study Molecular Medicine at ITHS",
     neuroscience: "Study Neuroscience at ITHS",
   }[department] ?? "Support for your study journey";

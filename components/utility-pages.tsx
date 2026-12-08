@@ -85,7 +85,7 @@ export function FaqPage() {
         <div><p className={styles.eyebrow}>A good place to start</p><h2>Planning your next step?</h2><p>Explore the answers below, then contact admissions for details about your course and campus.</p><Link className={styles.inlineLink} href="/programmes/">Browse programmes <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
       </div>
       <header className={styles.faqListHeading}><p className={styles.eyebrow}>Quick answers</p><h2>Common questions</h2><p>Choose a question to see the details. For the latest course and campus information, contact admissions.</p></header>
-      <FaqAccordion items={questions} />
+      <FaqAccordion items={questions} itemClassName={styles.faqItem} questionClassName={styles.faqQuestion} iconClassName={styles.faqToggle} answerClassName={styles.faqAnswer} answerInnerClassName={styles.faqAnswerInner} openClassName={styles.faqToggleOpen} answerOpenClassName={styles.faqAnswerOpen} />
       <div className={styles.help}>
         <div><h2>Still have a question?</h2><p>Talk to the admissions team about your course and campus.</p></div>
         <Link className={styles.button} href="/contact/">Contact ITHS <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>

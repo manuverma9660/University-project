@@ -4,7 +4,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { departments } from "@/lib/department-data";
 import styles from "./department-directory.module.css";
 
-const faqs = [
+const faqs: [string, string][] = [
   ["Which departments does ITHS have?", "ITHS has six departments: Clinical Embryology & ART, Cancer Biology, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition, Molecular Medicine and Neuroscience. Each department page shows its course levels, campuses and who can apply."],
     ["Does every campus teach every department?", "No. For 2027–28, Mohali teaches all six departments. Clinical Embryology & ART is also taught at Hoshiarpur and Shimla Hills. Shimla Hills also teaches Stem Cell & Regenerative Medicine and Nutrigenetics & Personalized Nutrition at B.Sc level. Each department page shows the campus and level details."],
   ["Who awards the degree?", "ITHS is an institute. The partner university at your campus awards your degree or diploma: Rayat Bahra University at Mohali, Rayat Bahra Professional University at Hoshiarpur and Bahra University at Shimla Hills."],
