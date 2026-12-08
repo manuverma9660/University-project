@@ -25,6 +25,9 @@ import aboutPageStyles from "@/components/about-info-pages.module.css";
 import { GovernancePage, PartnershipsPage } from "@/components/institutional-pages";
 import { BtechTissueEngineeringPage } from "@/components/btech-tissue-engineering-page";
 import { CourseDirectoryPage } from "@/components/course-directory-page";
+import { DepartmentDirectoryPage } from "@/components/department-directory-page";
+import { DepartmentPage } from "@/components/department-pages";
+import { departmentByPath } from "@/lib/department-data";
 import { ProgrammeDirectoryPage } from "@/components/programme-directory-page";
 import { AdmissionEnquiryPage, AdmissionGuidePage, AdmissionsOverviewPage, ApplicationPage, IthsSetPage } from "@/components/admission-pages";
 import { ContactPage } from "@/components/contact-page";
@@ -77,6 +80,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const href = getCourseDestination(normalizedPath(slug));
   if (href.startsWith("/research/") && !isResearchPageAvailable(href, navigationPublication)) notFound();
+  if (href === "/programs/") return { title: { absolute: "Departments and Courses: B.Sc to PhD | ITHS" }, description: pageDescriptions["/departments/"], alternates: { canonical: "https://ithsedu.in/departments/" } };
+  const canonicalTitles: Record<string, string> = {
+    "/departments/": "Departments and Courses: B.Sc to PhD | ITHS",
+    "/departments/clinical-embryology/": "Clinical Embryology Courses: B.Sc to PhD | ITHS",
+    "/departments/stem-cell-regenerative-medicine/": "Stem Cell & Regenerative Medicine Courses | ITHS",
+    "/departments/nutrigenetics/": "Nutrigenetics Courses: B.Sc to PhD | ITHS",
+    "/departments/cancer-biology/": "Cancer Biology Courses: B.Sc, M.Sc and PhD | ITHS",
+    "/departments/molecular-medicine/": "Molecular Medicine Courses: B.Sc, M.Sc, PhD | ITHS",
+    "/departments/neuroscience/": "M.Sc and PhD Neuroscience | ITHS",
+  };
+  if (canonicalTitles[href]) return { title: { absolute: canonicalTitles[href] }, description: pageDescriptions[href], alternates: { canonical: `https://ithsedu.in${href}` } };
   const page = lookup(href);
   return page ? { title: page.title, description: pageDescriptions[href] ?? `${page.title} at ${siteConfig.name}.` } : {};
 }
@@ -134,6 +148,8 @@ function EventsOverview() {
 export default async function ContentPage({ params }: Props) {
   const { slug } = await params;
   const href = getCourseDestination(normalizedPath(slug));
+  if (href === "/departments/") return <DepartmentDirectoryPage />;
+  if (departmentByPath[href]) return <DepartmentPage department={departmentByPath[href]} />;
   const page = lookup(href);
   if (!page) notFound();
   if (href === "/academics/") return <AcademicsPage />;
@@ -149,7 +165,7 @@ export default async function ContentPage({ params }: Props) {
   if (href === "/apply/") return <ApplicationPage />;
   if (href === "/enquire/") return <AdmissionEnquiryPage />;
   if (href === "/iths-set/") return <IthsSetPage />;
-  if (href === "/programs/") return <CourseDirectoryPage />;
+  if (href === "/programs/") return <DepartmentDirectoryPage />;
   if (href.startsWith("/programmes/")) return <ProgrammeDirectoryPage href={href} />;
   if (href === "/about/") return <AboutPage />;
   if (href === "/about/labs/") return <AboutLabsPage />;

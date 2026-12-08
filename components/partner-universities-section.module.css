@@ -198,7 +198,7 @@
 }
 
 .logo img {
-  width: min(100%, 170px);
+  width: min(100%, 230px);
   height: 76px;
   object-fit: contain;
   object-position: left center;

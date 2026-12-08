@@ -1,4 +1,5 @@
 import { courseCatalogue } from "@/lib/course-catalogue";
+import { departments } from "@/lib/department-data";
 
 export type SitePage = { title: string; href: string; description?: string; status?: string };
 export type NavigationGroup = { label: string; href: string; columns?: { title: string; items: SitePage[] }[]; items?: SitePage[]; direct?: boolean };
@@ -15,7 +16,7 @@ export const navigation: NavigationGroup[] = [
   },
   {
     label: "Courses", href: "/academics/", columns: [
-      { title: "Departments", items: [{ title: "All Courses", href: "/programs/" }, ...courseCatalogue.map(course => ({ title: course.title, href: course.href }))] },
+      { title: "Departments", items: [{ title: "All Departments", href: "/departments/" }, ...departments.map(department => ({ title: department.name, href: department.href }))] },
       { title: "Programmes", items: pages([["All Programmes", "/programmes/"], ["Undergraduate", "/programmes/undergraduate/"], ["Postgraduate", "/programmes/postgraduate/"], ["Diploma", "/programmes/diploma/"], ["Doctoral (PhD)", "/programmes/doctoral/"], ["Certificate Programmes", "/programmes/certificate/"], ["PG Diploma", "/programmes/pg-diploma/"], ["Fellowship Programmes", "/programmes/fellowship/"], ["Training Programmes", "/programmes/training/"]]) },
     ]
   },
@@ -80,6 +81,8 @@ export const routePages: SitePage[] = [
   ...headerUtilityLinks,
   ...courseCatalogue.map(course => ({ title: course.title, href: course.href })),
   ...courseCatalogue.map(course => ({ title: course.title, href: course.departmentHref })),
+  ...departments.map(department => ({ title: department.name, href: department.href })),
+  { title: "Departments and courses at ITHS", href: "/departments/" },
   { title: "Health Science Courses", href: "/programs/" },
   { title: "Enquire", href: "/enquire/" },
   { title: "Cancer Biology Course", href: "/programs/cancer-biology/" },
@@ -93,6 +96,13 @@ const uniquePages = [...new Map(routePages.map(page => {
 export const allRoutePages = uniquePages;
 
 export const pageDescriptions: Record<string, string> = {
+  "/departments/": "Six departments at ITHS, from clinical embryology to neuroscience: the levels each one teaches, the campuses and the university that awards the degree.",
+  "/departments/clinical-embryology/": "Clinical embryology and ART courses from B.Sc to PhD with ITHS. Levels at each campus, who can apply, duration and the university that awards each degree.",
+  "/departments/stem-cell-regenerative-medicine/": "Stem cell and regenerative medicine courses at Mohali and Shimla Hills: B.Sc, M.Sc and PhD. Who can apply, duration and who awards the degree.",
+  "/departments/nutrigenetics/": "Nutrigenetics and personalized nutrition courses at Mohali and Shimla Hills, with INNR: levels, who can apply, duration and who awards the degree.",
+  "/departments/cancer-biology/": "Cancer biology courses at Mohali with Rayat Bahra University: B.Sc, M.Sc and PhD. What the subject is, how it differs from oncology, and who can apply.",
+  "/departments/molecular-medicine/": "Molecular medicine courses at Mohali with Rayat Bahra University: B.Sc, M.Sc and PhD. What the subject is, who can apply and how long each course takes.",
+  "/departments/neuroscience/": "M.Sc and PhD in Neuroscience at Mohali with Rayat Bahra University. Who can apply, how long the M.Sc takes, and how PhD admission works.",
   "/about/": "Learn about the Institute of Translational Health Science, its purpose, and its academic community.",
   "/academics/": "Explore ITHS departments and study areas across the health sciences.",
   "/programmes/": "Browse undergraduate, postgraduate, diploma, doctoral, certificate, fellowship, and training programmes.",

@@ -1,108 +1,91 @@
-.atlas {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: stretch;
-}
-
-.cardsGrid {
+.grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 20px;
 }
 
-.atlas .card {
+.grid .card {
   position: relative;
   display: grid;
-  width: 100%;
-  grid-template-columns: 122px minmax(0, 1fr);
-  gap: 14px;
-  padding: 10px;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 18px;
+  padding: 12px;
   border: 1.5px solid #dce3ef;
-  border-radius: 16px;
+  border-radius: 18px;
   background: #ffffff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  appearance: none;
-  box-shadow: 0 6px 18px rgba(16, 39, 72, 0.04);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(16, 39, 72, 0.045);
   transition:
-    border-color 200ms ease,
-    background-color 200ms ease,
+    border-color 220ms ease,
     box-shadow 220ms ease;
 }
 
-.atlas .card:focus-visible {
+.grid .card:focus-visible {
   outline: 2px solid #d71925;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.atlas .card:hover {
+.grid .card:hover {
   transform: none;
   translate: 0 0;
-  border-color: #aebfd4;
+  border-color: #9eb1ca;
+  box-shadow: 0 14px 32px rgba(16, 39, 72, 0.09);
 }
 
-.atlas .cardActive,
-.atlas .cardActive:hover {
-  border-color: #102748;
-  background: #f8fafd;
-  box-shadow: 0 8px 20px rgba(16, 39, 72, 0.08);
-}
-
-.cardThumb {
+.cardMedia {
   position: relative;
-  min-height: 142px;
+  min-height: 196px;
   overflow: hidden;
-  border-radius: 11px;
+  border-radius: 12px;
   background: #e6ecf5;
 }
 
 .cardPhoto {
   object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.grid .card:hover .cardPhoto {
+  transform: scale(1.035);
 }
 
 .cardIndex {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: 10px;
+  left: 10px;
   z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 26px;
-  height: 22px;
-  padding: 0 6px;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
   border-radius: 999px;
-  background: rgba(11, 25, 48, 0.72);
+  background: rgba(11, 25, 48, 0.78);
   backdrop-filter: blur(6px);
   color: #ffffff;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-.cardActive .cardIndex {
-  background: #d71925;
+  letter-spacing: 0.06em;
 }
 
 .cardBody {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 4px 4px 2px 0;
+  padding: 4px 6px 4px 0;
 }
 
 .cardMetaRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
 .cardState {
   color: #d71925;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -112,53 +95,67 @@
   text-overflow: ellipsis;
 }
 
-.cardArrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
+.pathwayBadge {
   flex-shrink: 0;
-  border-radius: 50%;
-  background: #f1f5f9;
-  color: #64748b;
-  font-size: 12px;
-  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+  padding: 4px 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-.cardActive .cardArrow {
-  background: #102748;
-  color: #ffffff;
-}
-
-.atlas .cardBody h3 {
-  margin: 5px 0 0;
+.grid .cardBody h3 {
+  margin: 8px 0 0;
   color: #102748;
-  font-size: 19px;
+  font-size: clamp(20px, 1.55vw, 23px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
 
+.grid .cardIntro {
+  margin: 8px 0 14px;
+  min-height: 40px;
+  color: #5a667b;
+  font-size: 13px;
+  line-height: 1.54;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #edf1f7;
+}
+
 .cardPartner {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid #edf1f7;
+  gap: 9px;
+  min-width: 0;
 }
 
 .cardLogoWrap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 28px;
+  width: 48px;
+  height: 30px;
   flex-shrink: 0;
   padding: 3px 5px;
   border: 1px solid #e3e9f2;
-  border-radius: 6px;
+  border-radius: 7px;
   background: #ffffff;
 }
 
@@ -169,8 +166,8 @@
 }
 
 .cardPartner strong {
-  color: #334155;
-  font-size: 11.5px;
+  color: #1e293b;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.28;
   display: -webkit-box;
@@ -179,361 +176,73 @@
   overflow: hidden;
 }
 
-/* Right Dark-Navy Spotlight Panel */
-.spotlight {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid #1d3962;
-  border-radius: 20px;
-  background: linear-gradient(155deg, #102748 0%, #0a1b34 100%);
-  color: #ffffff;
-  box-shadow: 0 22px 48px rgba(10, 27, 52, 0.22);
-}
-
-.spotlightMedia {
-  position: relative;
-  display: block;
-  flex: 0 0 264px;
-  height: 264px;
-  margin: 12px 12px 0;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #143159;
-  text-decoration: none;
-}
-
-.spotlightPhoto {
-  object-fit: cover;
-  animation: spotlightFade 320ms ease-out;
-}
-
-.spotlightScrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 27, 52, 0.24) 0%,
-    rgba(10, 27, 52, 0.08) 44%,
-    rgba(10, 27, 52, 0.78) 100%
-  );
-  pointer-events: none;
-}
-
-.spotlightTopRow {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.spotlightPartnerBadge {
+.cardAction {
   display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 10px 5px 7px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 6px 16px rgba(7, 20, 40, 0.22);
-}
-
-.spotlightPartnerBadge img {
-  width: 34px;
-  height: 22px;
-  object-fit: contain;
-}
-
-.spotlightPartnerBadge span {
-  color: #102748;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.spotlightCounter {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 999px;
-  background: rgba(10, 25, 47, 0.62);
-  backdrop-filter: blur(8px);
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.spotlightLocation {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  z-index: 2;
-  display: flex;
   align-items: center;
   gap: 6px;
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.spotlightLocation svg {
-  width: 15px;
-  height: 15px;
   flex-shrink: 0;
-  color: #ff6b74;
-}
-
-.spotlightBody {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 18px 22px 20px;
-  animation: spotlightFade 220ms ease-out;
-}
-
-.atlas .spotlightPartnerName {
-  margin: 0 0 4px;
-  color: #ff8a91;
-  font-size: 11px;
+  color: #102748;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.atlas .spotlightBody h3 {
-  margin: 0;
-  color: #ffffff;
-  font-size: clamp(23px, 1.9vw, 27px);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
-}
-
-.atlas .spotlightIntro {
-  margin: 8px 0 14px;
-  min-height: 63px;
-  color: #cbd5e1;
-  font-size: 13.5px;
-  line-height: 1.55;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.spotlightBenefits {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
-}
-
-.spotlightBenefits li {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  color: #e2e8f0;
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-
-.spotlightBenefits li span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.checkIcon {
+.cardAction > span {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: rgba(229, 35, 43, 0.2);
-  color: #ff8a91;
-  font-size: 11px;
-}
-
-.spotlightFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.pathwayBadge {
-  padding: 6px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #cbd5e1;
-  font-size: 11.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.spotlightCta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: #e5232b;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(229, 35, 43, 0.34);
-  transition: background-color 200ms ease, transform 200ms ease;
-}
-
-.spotlightCta > span {
-  display: inline-flex;
+  color: #d71925;
+  font-size: 14px;
   transition: transform 200ms ease;
 }
 
-.spotlightCta:hover {
-  background: #c8151d;
-  transform: translateY(-1px);
-}
-
-.spotlightCta:hover > span {
+.grid .card:hover .cardAction > span {
   transform: translateX(3px);
 }
 
-@keyframes spotlightFade {
-  from {
-    opacity: 0.65;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (max-width: 1160px) {
-  .atlas {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-
-  .atlas .card {
-    grid-template-columns: 104px minmax(0, 1fr);
-    gap: 11px;
-  }
-}
-
 @media (max-width: 1080px) {
-  .atlas {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+  .grid {
+    gap: 16px;
   }
 
-  .cardsGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .grid .card {
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+    padding: 12px;
   }
 
-  .atlas .card {
-    grid-template-columns: 80px minmax(0, 1fr);
-    gap: 10px;
-    padding: 8px;
+  .cardMedia {
+    min-height: 0;
+    height: 190px;
   }
 
-  .cardThumb {
-    min-height: 98px;
-  }
-
-  .atlas .cardBody h3 {
-    font-size: 16px;
-  }
-
-  .spotlightMedia {
-    flex-basis: 230px;
-    height: 230px;
-  }
-}
-
-@media (max-width: 680px) {
-  .cardsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .atlas .card {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding: 8px;
-  }
-
-  .cardThumb {
-    min-height: 78px;
-  }
-
-  .atlas .cardBody {
+  .grid .cardBody {
     padding: 0 2px 2px;
   }
+}
 
-  .atlas .cardBody h3 {
-    font-size: 15.5px;
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 
-  .cardPartner {
-    margin-top: 8px;
-    padding-top: 7px;
+  .cardMedia {
+    height: 200px;
   }
 
-  .cardLogoWrap {
-    width: 34px;
-    height: 22px;
-  }
-
-  .cardPartner strong {
-    font-size: 10.5px;
-  }
-
-  .spotlightMedia {
-    flex-basis: 205px;
-    height: 205px;
-  }
-
-  .atlas .spotlightIntro {
+  .grid .cardIntro {
     min-height: 0;
-  }
-
-  .spotlightBenefits li span:last-child {
-    white-space: normal;
-  }
-
-  .spotlightFooter {
-    flex-wrap: wrap;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atlas .card,
+  .grid .card,
   .cardPhoto,
-  .cardArrow,
-  .spotlightCta,
-  .spotlightCta > span,
-  .spotlightPhoto,
-  .spotlightBody {
+  .cardAction > span {
     transition: none;
-    animation: none;
+  }
+
+  .grid .card:hover .cardPhoto,
+  .grid .card:hover .cardAction > span {
+    transform: none;
   }
 }

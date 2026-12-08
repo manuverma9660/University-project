@@ -1,0 +1,46 @@
+.page{color:#17233c}.hero{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:55px;min-height:540px;padding:65px max(6vw,calc((100vw - 1240px)/2));background:#f5f7fa}.heroCopy>span,.directory header>span,.faq header>span{color:#c91424;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.heroCopy h1{max-width:650px;margin:16px 0;color:#102748;font-size:clamp(42px,5vw,62px);line-height:1.06}.heroCopy>p,.directory header>p,.closing>p{color:#5e6e84;font-size:17px;line-height:1.8}.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}.tags b{padding:9px 13px;border:1px solid #dbe2ec;border-radius:30px;background:white;color:#243954;font-size:13px}.actions,.closing>div{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.actions a,.closing>div a{display:inline-flex;min-height:48px;align-items:center;padding:0 20px;border-radius:8px;background:#c91424;color:white;font-weight:750;text-decoration:none}.actions a+ a,.closing>div a+ a{border:1px solid #cfd8e4;background:white;color:#102748}.heroPhoto{position:relative;min-height:350px;overflow:hidden;border-radius:20px;box-shadow:0 20px 50px #10274820}.heroPhoto img,.photo img{object-fit:cover}.directory,.faq{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:75px 0}.directory>header,.faq>header{max-width:740px;margin:0 auto 34px;text-align:center}.directory h2,.faq h2,.closing h2{margin:12px 0;color:#102748;font-size:clamp(30px,3.5vw,42px)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.grid article{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #e0e6ee;border-radius:15px;background:white;box-shadow:0 12px 35px #10274808}.photo{position:relative;height:205px}.cardCopy{display:flex;flex:1;flex-direction:column;padding:22px}.cardCopy>small{color:#c91424;font-size:12px;font-weight:750}.cardCopy h3{margin:12px 0;font-size:21px}.cardCopy h3 a{color:#102748;text-decoration:none}.cardCopy p{color:#5e6e84;font-size:14px;line-height:1.7}.cardLink{display:flex;justify-content:space-between;margin-top:auto;padding-top:14px;color:#c91424;font-weight:750;text-decoration:none}.note{text-align:center;color:#65748a;font-size:14px}.faq details{margin:12px auto;padding:0 20px;border:1px solid #e0e6ee;border-radius:10px}.faq summary{display:flex;justify-content:space-between;padding:18px 0;color:#102748;font-weight:750;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary span{color:#c91424}.faq details p{padding:0 0 18px;color:#5e6e84;line-height:1.75}.closing{padding:58px 24px;background:#f3f5f8;text-align:center}.closing>p{margin-inline:auto;max-width:700px}.closing>div{justify-content:center}.closing>div a+ a{background:transparent}@media(max-width:950px){.hero{grid-template-columns:1fr;padding:50px 28px}.heroPhoto{min-height:300px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.hero{padding:42px 16px}.heroCopy h1{font-size:40px}.heroPhoto{min-height:230px}.directory,.faq{width:calc(100% - 32px);padding:50px 0}.grid{grid-template-columns:1fr}.photo{height:190px}}
+/* Departments directory hero: clean ITHS cool-blue background */
+.hero { background: #e8eff7; }
+/* Department directory FAQ: pure white background */
+.faq { background: #ffffff; }
+/* Make the whole department-directory FAQ band white edge to edge */
+.page > .faq { width: 100%; max-width: none; margin: 0; padding: 75px max(24px, calc((100vw - 1200px) / 2)); background: #ffffff; }
+@media (max-width: 600px) {
+  .page > .faq { padding: 50px 16px; }
+}
+
+/* Department directory FAQ: narrower cards and smooth answer expansion */
+.page > .faq details { width: 100%; max-width: 860px; }
+.faqAnswer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
+.faqAnswer > div { min-height: 0; overflow: hidden; }
+.faq details[open] .faqAnswer { grid-template-rows: 1fr; }
+.faqAnswer p { margin: 0; padding: 0 0 18px; color: #5e6e84; line-height: 1.75; }
+.faq details > p { display: none; }
+.faq summary span { transition: transform .25s ease; }
+.faq details[open] summary span { transform: rotate(45deg); }
+@media (max-width: 600px) {
+  .page > .faq details { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faqAnswer, .faq summary span { transition: none; }
+}
+/* Enlarge the authentic ITHS lab-learning image in the directory hero */
+.hero { grid-template-columns: 1fr 1fr; gap: 42px; }
+.heroPhoto { min-height: 460px; }
+@media (max-width: 950px) {
+  .hero { grid-template-columns: 1fr; }
+  .heroPhoto { min-height: 380px; }
+}
+@media (max-width: 600px) {
+  .heroPhoto { min-height: 280px; }
+}
+.faqItem { width: 100%; max-width: 860px; margin: 12px auto; padding: 0 20px; border: 1px solid #e0e6ee; border-radius: 10px; background: #fff; }
+.faqQuestion { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; border: 0; background: transparent; color: #102748; font: inherit; font-weight: 750; text-align: left; cursor: pointer; }
+.faqIcon { flex: 0 0 auto; color: #c91424; transition: transform .25s ease; }
+.faqIconOpen { transform: rotate(45deg); }
+.faqAnswer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .32s ease, opacity .22s ease; }
+.faqAnswerOpen { grid-template-rows: 1fr; opacity: 1; }
+.faqAnswerInner { min-height: 0; overflow: hidden; }
+.faqAnswerInner p { margin: 0; padding: 0 0 18px; color: #5e6e84; line-height: 1.75; }
+@media (max-width: 600px) { .faqItem { padding-inline: 16px; } }
+@media (prefers-reduced-motion: reduce) { .faqIcon, .faqAnswer { transition: none; } }

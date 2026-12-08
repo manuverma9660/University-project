@@ -1,10 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { SiteIcon } from "@/components/site-icon";
-import styles from "@/components/utility-pages.module.css";
+import { useId, useState } from "react";
 
-export function FaqAccordion({ items }: { items: [string, string][] }) {
+type Props = {
+  items: [string, string][];
+  itemClassName: string;
+  questionClassName: string;
+  iconClassName: string;
+  answerClassName: string;
+  answerInnerClassName: string;
+  openClassName: string;
+  answerOpenClassName: string;
+};
+
+export function FaqAccordion({ items, itemClassName, questionClassName, iconClassName, answerClassName, answerInnerClassName, openClassName, answerOpenClassName }: Props) {
+  const id = useId();
   const [openItems, setOpenItems] = useState<Set<number>>(() => new Set());
 
   function toggle(index: number) {
@@ -16,29 +26,19 @@ export function FaqAccordion({ items }: { items: [string, string][] }) {
     });
   }
 
-  const columns = [items.slice(0, Math.ceil(items.length / 2)), items.slice(Math.ceil(items.length / 2))];
-  let questionIndex = 0;
-
-  return <div className={styles.faqList}>
-    {columns.map((column, columnIndex) => <div className={styles.faqColumn} key={columnIndex}>
-      {column.map(([question, answer]) => {
-        const index = questionIndex++;
-        const isOpen = openItems.has(index);
-        const answerId = `faq-answer-${index}`;
-        const questionId = `faq-question-${index}`;
-
-        return <article className={styles.faqItem} key={question}>
-          <h3>
-            <button className={styles.faqQuestion} id={questionId} type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={() => toggle(index)}>
-              <span>{question}</span>
-              <span className={styles.faqToggle} aria-hidden="true"><SiteIcon name="plus" /></span>
-            </button>
-          </h3>
-          <div className={`${styles.faqAnswer} ${isOpen ? styles.faqAnswerOpen : ""}`} id={answerId} role="region" aria-labelledby={questionId} aria-hidden={!isOpen}>
-            <div className={styles.faqAnswerInner}><p>{answer}</p></div>
-          </div>
-        </article>;
-      })}
-    </div>)}
+  return <div>
+    {items.map(([question, answer], index) => {
+      const isOpen = openItems.has(index);
+      const answerId = `${id}-answer-${index}`;
+      return <div className={itemClassName} key={question}>
+        <button className={questionClassName} type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={() => toggle(index)}>
+          <span>{question}</span>
+          <span className={`${iconClassName} ${isOpen ? openClassName : ""}`} aria-hidden="true">+</span>
+        </button>
+        <div className={`${answerClassName} ${isOpen ? answerOpenClassName : ""}`} id={answerId} aria-hidden={!isOpen}>
+          <div className={answerInnerClassName}><p>{answer}</p></div>
+        </div>
+      </div>;
+    })}
   </div>;
 }

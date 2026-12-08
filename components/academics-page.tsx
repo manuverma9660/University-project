@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteIcon, type SiteIconName } from "@/components/site-icon";
-import { courseCatalogue } from "@/lib/course-catalogue";
+import { departmentData, type DepartmentKey } from "@/lib/department-data";
 import { departments, programmeCategories } from "@/lib/site-content";
 import styles from "./academics-page.module.css";
 
@@ -14,6 +14,15 @@ const pathwayIcons: Record<string, SiteIconName> = {
   "/programmes/pg-diploma/": "book",
   "/programmes/fellowship/": "users",
   "/programmes/training/": "briefcase",
+};
+
+const departmentKeysByTitle: Record<string, DepartmentKey> = {
+  "Clinical Embryology & ART": "clinical",
+  "Cancer Biology": "cancer",
+  "Stem Cell & Regenerative Medicine": "stem-cell",
+  "Nutrigenetics & Personalized Nutrition": "nutrigenetics",
+  "Molecular Medicine": "molecular",
+  Neuroscience: "neuroscience",
 };
 
 const learningPillars: { icon: SiteIconName; title: string; text: string }[] = [
@@ -84,8 +93,8 @@ export function AcademicsPage() {
             <div className={styles.heroVisual}>
               <div className={styles.heroPhoto}>
                 <Image
-                  src="/iths-learning-01.webp"
-                  alt="ITHS health science students working in a teaching laboratory"
+                  src="/images/departments/clinical-embryology-lab-sharp.webp"
+                  alt="ITHS students learning laboratory techniques with a faculty member"
                   fill
                   priority
                   sizes="(max-width: 900px) 100vw, 45vw"
@@ -111,19 +120,17 @@ export function AcademicsPage() {
 
           <div className={styles.deptGrid}>
             {departments.map((department, index) => {
-              const course = courseCatalogue.find((item) => item.departmentHref === department.href);
+              const departmentRecord = departmentData[departmentKeysByTitle[department.shortTitle]];
               return (
                 <Link className={styles.deptCard} href={department.href} key={department.href}>
                   <div className={styles.deptImage}>
                     <span className={styles.deptNumber}>0{index + 1}</span>
-                    {course && (
-                      <Image
-                        src={course.image}
-                        alt={department.shortTitle}
-                        fill
-                        sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 33vw"
-                      />
-                    )}
+                    <Image
+                      src={departmentRecord.image}
+                      alt={departmentRecord.imageAlt}
+                      fill
+                      sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 33vw"
+                    />
                   </div>
                   <div className={styles.deptBody}>
                     <h3>{department.shortTitle}</h3>

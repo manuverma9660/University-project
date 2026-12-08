@@ -50,9 +50,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please enter a valid name and mobile number, and check your email address." }, { status: 400 });
   }
   const age = Number(body.age);
-  if (formType === "admissions" && body.topic === "homepage-enquiry") {
+  if (formType === "admissions" && ["homepage-enquiry", "department-callback"].includes(cleanText(body.topic, 80))) {
     if (!Number.isInteger(age) || age < 1 || age > 100) return NextResponse.json({ error: "Please enter a valid age." }, { status: 400 });
     if (body.consent !== "on" && body.consent !== true) return NextResponse.json({ error: "Please agree that ITHS may call you about this enquiry." }, { status: 400 });
+    if (body.topic === "department-callback" && (!enquiry.city || !["Student", "Parent or guardian"].includes(enquiry.role))) {
+      return NextResponse.json({ error: "Please enter your city and select who is filling in the form." }, { status: 400 });
+    }
     if (age < 18 && (!enquiry.guardianName || !/^[6-9][0-9]{9}$/.test(enquiry.guardianPhone) || (body.guardianConsent !== "on" && body.guardianConsent !== true))) {
       return NextResponse.json({ error: "For a student under 18, please enter a parent or guardian's details and agreement." }, { status: 400 });
     }
