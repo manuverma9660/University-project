@@ -7,7 +7,7 @@ import { courseCatalogue, getProgrammeHref } from "@/lib/course-catalogue";
 export function DepartmentDirectory() {
   return <div className="directory-grid">
     {departments.map((department, index) => { const course = courseCatalogue.find(item => item.departmentHref === department.href); return <Link className="directory-card" href={department.href} key={department.href}>
-      {course && <div className="directory-card-image"><Image src={course.image} alt="" fill sizes="(max-width: 760px) 90vw, 33vw" /></div>}<span className="directory-number">0{index + 1}</span><h2>{department.shortTitle}</h2><p>{department.description}</p>
+      {course && <div className="directory-card-image" style={{ height: 320, flex: "0 0 320px" }}><Image src={course.image} alt="" fill sizes="(max-width: 760px) 90vw, 33vw" style={{ objectFit: "contain" }} /></div>}<span className="directory-number">0{index + 1}</span><h2>{department.shortTitle}</h2><p>{department.description}</p>
       <div className="directory-tags">{department.programmes.map(programme => <span key={programme}>{programme}</span>)}</div><b>Explore department <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></b>
     </Link>; })}
   </div>;
@@ -72,12 +72,17 @@ export function UniversityPartnersSection() {
 export function LeadershipProfiles({ variant = "cards" }: { variant?: "cards" | "showcase" }) {
   const showcase = variant === "showcase";
   return <div className={showcase ? "leadership-showcase" : "leadership-profile-grid"}>
-    {showcase && <header className="leadership-showcase-heading"><span>Leadership</span><h2>Meet Our <em>Visionaries</em></h2></header>}
+    {showcase && <header className="leadership-showcase-heading">
+      <nav className="leadership-breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/about/">About ITHS</Link><span aria-hidden="true">/</span><span aria-current="page">Leadership</span>
+      </nav>
+      <h1>Leadership</h1>
+      <p>ITHS is led by its Founder & Director, Ms. Jyoti Garhewal, and its Director, Prof. Pulakes Purkait.</p>
+    </header>}
     {leadership.map((person, index) => <article className={showcase ? `leadership-showcase-card leadership-showcase-card-${index + 1}` : "leadership-profile"} key={person.name}>
-      <div className="leadership-photo-wrap"><img className="leadership-profile-photo" src={showcase ? (person.title === "Founder" ? "/home/founder.png" : "/home/director.webp") : person.image} alt={person.name} />{!showcase && <span className="leadership-badge">{person.badge}</span>}</div>
-      <div className={showcase ? "leadership-showcase-content" : "leadership-profile-content"}><h2>{person.name}</h2><span className="leadership-role">{person.title}</span>
-        {showcase ? <p>{person.description}</p> : <><ul className="leadership-credentials">{person.credentials.map(item => <li key={item}>{item}</li>)}</ul><p>{person.description}</p><blockquote>{person.quote}</blockquote></>}
-        {showcase && <ul className="leadership-showcase-credentials">{person.credentials.map((item, credentialIndex) => <li key={item}><span aria-hidden="true"><SiteIcon name={credentialIndex === 0 ? "award" : "certificate"} /></span>{item}</li>)}</ul>}
+      <div className="leadership-photo-wrap"><img className="leadership-profile-photo" src={showcase ? (person.title === "Founder" ? "/home/founder.png" : "/home/director.webp") : person.image} alt={person.name} /><span className="leadership-badge">{person.badge}</span></div>
+      <div className={showcase ? "leadership-showcase-content" : "leadership-profile-content"}><h2>{person.name}</h2><span className="leadership-role">{person.badge}</span>
+        {!showcase && person.description && <p>{person.description}</p>}
       </div>
     </article>)}
   </div>;

@@ -6,12 +6,12 @@ import { labPhotos } from "@/lib/lab-photos";
 import styles from "./about-info-pages.module.css";
 
 const labAreas = [
-  { title: "Laboratory Equipment", text: "A closer look at microscopes, instruments and the practical bench environment at ITHS.", photo: labPhotos.equipment, href: "/academics/" },
-  { title: "Learning through Microscopy", text: "Students work with microscopes, observe samples and record their learning together.", photo: labPhotos.microscopy, href: "/academics/clinical-embryology-art/" },
-  { title: "Laminar Airflow Workstation", text: "A view of practical work with a pipette at the laboratory's laminar airflow workstation.", photo: labPhotos.airflow, href: "/academics/stem-cell-regenerative-medicine/" },
-  { title: "Inside the Teaching Laboratory", text: "Explore the benches, equipment and shared spaces used for hands-on laboratory learning.", photo: labPhotos.teachingLab, href: "/academics/" },
-  { title: "Pipetting Practice", text: "Building familiarity with micropipettes and sample handling through practical laboratory study.", photo: labPhotos.pipetting, href: "/academics/molecular-medicine/" },
-  { title: "Nutrition & Sample Study", text: "Bringing classroom learning to the laboratory through close observation of biological samples.", photo: labPhotos.nutrition, href: "/academics/nutrigenetics-personalised-nutrition/" },
+  { title: "Laboratory equipment", text: "Microscopes, instruments and the bench.", photo: labPhotos.equipment },
+  { title: "Learning through microscopy", text: "Students observe samples and record what they see.", photo: labPhotos.microscopy },
+  { title: "Laminar airflow workstation", text: "Pipette work at a laminar airflow workstation.", photo: labPhotos.airflow },
+  { title: "Inside the teaching laboratory", text: "The benches, equipment and shared spaces.", photo: labPhotos.teachingLab },
+  { title: "Pipetting practice", text: "Handling micropipettes and samples.", photo: labPhotos.pipetting },
+  { title: "Sample study", text: "Observing biological samples in the laboratory.", photo: labPhotos.nutrition },
 ];
 
 function DetailHero({ eyebrow, title, text, image, alt, className }: { eyebrow: string; title: string; text: string; image: string; alt: string; className?: string }) {
@@ -20,9 +20,9 @@ function DetailHero({ eyebrow, title, text, image, alt, className }: { eyebrow: 
 
 export function AboutLabsPage() {
   return <main id="main-content" className={`${styles.page} ${styles.whiteSectionPage}`}>
-    <DetailHero className={styles.consistentHero} eyebrow="Explore ITHS laboratories" title="Learning beyond the classroom" text="Take a closer look at the specialist health science fields and practical learning experiences at ITHS. Laboratory facilities and access vary by campus and programme." image={labPhotos.teachingLab.src} alt={labPhotos.teachingLab.alt} />
-    <section className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>Lab gallery</p><h2>Explore our learning areas</h2><p>Step inside ITHS laboratories through photographs of our learning spaces, practical equipment and students at work.</p></header><div className={styles.labGrid}>{labAreas.map(lab=><article className={styles.labCard} key={lab.title}><Link href={lab.href} className={styles.labImage}><Image src={lab.photo.src} alt={lab.photo.alt} style={{ objectPosition: lab.photo.position }} fill sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" /></Link><div><p className={styles.cardLabel}>ITHS lab learning</p><h3><Link href={lab.href}>{lab.title}</Link></h3><p>{lab.text}</p><Link className={styles.textLink} href={lab.href}>Explore subject <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>)}</div></div></section>
-    <section className={styles.noteSection}><div className={styles.container}><div><p className={styles.eyebrow}>Plan a campus visit</p><h2>See what is available for your course.</h2><p>Facilities, equipment and practical access can differ between campuses and programmes. Contact admissions to confirm current details for your preferred study option.</p></div><Link className={styles.button} href="/contact/">Ask about lab facilities <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></section>
+    <DetailHero className={`${styles.consistentHero} ${styles.labsHero}`} eyebrow="ITHS laboratories" title="Learning in the laboratory" text="ITHS courses are taught in the laboratory as well as the classroom. Mohali, Hoshiarpur and Shimla Hills list labs, a library and a computer lab among their facilities. Facilities differ by campus." image={labPhotos.teachingLab.src} alt={labPhotos.teachingLab.alt} />
+    <section className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>Lab gallery</p><h2>Inside our laboratories</h2><p>Photos of our teaching laboratories and students at work.</p></header><div className={styles.labGrid}>{labAreas.map(lab=><article className={styles.labCard} key={lab.title}><div className={styles.labImage}><Image src={lab.photo.src} alt={lab.photo.alt} style={{ objectPosition: lab.photo.position }} fill sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" /></div><div><p className={styles.cardLabel}>ITHS Mohali campus</p><h3>{lab.title}</h3><p>{lab.text}</p></div></article>)}</div></div></section>
+    <section className={styles.noteSection}><div className={styles.container}><div><p className={styles.eyebrow}>Lab facilities</p><h2>Ask about the labs for your course</h2><p>Facilities differ by campus and course. Call the campus or the admission helpline on +91 76966 14978 to ask.</p></div><Link className={styles.button} href="/contact/">Ask about lab facilities <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></section>
   </main>;
 }
 

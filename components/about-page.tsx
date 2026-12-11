@@ -3,83 +3,156 @@ import Image from "next/image";
 import Link from "next/link";
 import { leadership } from "@/lib/site-content";
 import { labPhotos } from "@/lib/lab-photos";
+import { siteConfig } from "@/lib/site-config";
+import { AboutQuestionsAccordion } from "@/components/about-questions-accordion";
 import styles from "./about-page.module.css";
 
 const highlights = [
-  { icon: <SiteIcon name="university" />, value: "UGC", label: "Recognized University Partner" },
-  { icon: <SiteIcon name="microscope" />, value: "15+", label: "Research Patents Filed" },
-  { icon: <SiteIcon name="award" />, value: "95%", label: "Placement Support" },
-  { icon: <SiteIcon name="dna" />, value: "1st", label: "Nutrigenetics in India" },
-  { icon: <SiteIcon name="university" />, value: "4", label: "Campuses Across India" },
+  { icon: <SiteIcon name="clock" />, value: "2023", label: "teaching since" },
+  { icon: <SiteIcon name="dna" />, value: "6", label: "departments" },
+  { icon: <SiteIcon name="home" />, value: "4", label: "campuses" },
+  { icon: <SiteIcon name="university" />, value: "6", label: "partner universities" },
+  { icon: <SiteIcon name="graduation" />, value: "B.Sc to PhD", label: "course levels" },
 ];
 
-const values = [
-  { icon: <SiteIcon name="trophy" />, title: "Excellence", text: "Set high standards for learning, scientific enquiry and student achievement." },
-  { icon: <SiteIcon name="shield" />, title: "Integrity", text: "Act with honesty, openness and responsibility in everything we do." },
-  { icon: <SiteIcon name="lightbulb" />, title: "Innovation", text: "Welcome new thinking and keep developing how we teach and learn." },
-  { icon: <SiteIcon name="target" />, title: "Industry Focus", text: "Connect academic learning with the needs of professional practice." },
-  { icon: <SiteIcon name="graduation" />, title: "Student Success", text: "Put student development and career aspirations at the centre." },
-  { icon: <SiteIcon name="globe" />, title: "Global Impact", text: "Build knowledge and skills that can contribute to better health." },
+const aboutQuestions = [
+  {
+    question: "What is ITHS?",
+    answer:
+      "The Institute of Translational Health Science (ITHS) is an institute that teaches courses from B.Sc to PhD, in six departments, in collaboration with partner universities. It has six departments and four campuses, and has taught since 2023. The partner university at each campus awards the degree or diploma.",
+  },
+  {
+    question: "When did ITHS start?",
+    answer:
+      "ITHS has taught since 2023. It now works with six partner universities and teaches at four campuses in Punjab, Himachal Pradesh and Madhya Pradesh.",
+  },
+  {
+    question: "Who leads ITHS?",
+    answer:
+      "ITHS is led by Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Director.",
+  },
 ];
+
+const aboutStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://ithsedu.in/about/#webpage",
+  url: "https://ithsedu.in/about/",
+  name: "About ITHS: Institute of Translational Health Science",
+  about: {
+    "@type": "EducationalOrganization",
+    "@id": "https://ithsedu.in/#organization",
+    name: siteConfig.name,
+    alternateName: "ITHS",
+    url: "https://ithsedu.in/",
+    logo: "https://ithsedu.in/iths-logo.webp",
+    foundingDate: "2023",
+    telephone: "+91-7696614978",
+    founder: {
+      "@type": "Person",
+      name: "Jyoti Garhewal",
+    },
+  },
+};
 
 export function AboutPage() {
   return <main id="main-content" className={styles.page}>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutStructuredData).replace(/</g, "\\u003c") }}
+    />
+
     <section className={styles.hero} aria-labelledby="about-title">
       <div className={styles.heroImage} aria-hidden="true">
-        <Image src="/images/about-hero-background.png" alt="" fill priority sizes="100vw" />
+        <Image src="/images/hero/dsc09751.jpg" alt="" fill priority sizes="100vw" />
       </div>
       <div className={styles.heroContent}>
-        <h1 id="about-title">About <span>ITHS</span></h1>
-        <p>Specialist health science education connecting academic understanding with clinical practice since 2023.</p>
+        <h1 id="about-title">About ITHS</h1>
+        <p>The Institute of Translational Health Science (ITHS) is an institute that teaches courses from B.Sc to PhD, in six departments, in collaboration with partner universities. It has taught since 2023. The partner university at each campus awards the degree or diploma.</p>
       </div>
     </section>
 
     <section className={`${styles.section} ${styles.why}`} aria-labelledby="about-why-title">
       <div className={styles.container}>
         <div className={styles.whyCopy}>
-          <h2 id="about-why-title">Why Choose <span>ITHS</span></h2>
-          <p>Discover a practical approach to health science: clinical exposure, experienced teachers and laboratory learning that connects your studies with professional practice.</p>
-          <p>Explore specialist disciplines and get guidance on the next step from education to a career in health science.</p>
-          <Link className={styles.inlineLink} href="/academics/">Explore our departments <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+          <h2 id="about-why-title">What ITHS is</h2>
+          <p>ITHS has six departments: Clinical Embryology &amp; ART, Cancer Biology, Stem Cell &amp; Regenerative Medicine, Nutrigenetics &amp; Personalized Nutrition, Molecular Medicine and Neuroscience. It teaches at four campuses: Mohali and Hoshiarpur in Punjab, Shimla Hills (Waknaghat) in Himachal Pradesh, and Bhopal in Madhya Pradesh.</p>
+          <p>&ldquo;Translational&rdquo; describes the aim of the subjects taught here: taking what is learned in a laboratory and applying it to human health.</p>
+          <Link className={styles.inlineLink} href="/departments/">Explore our departments <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
         </div>
         <div className={styles.whyImage}>
           <Image src={labPhotos.microscopy.src} alt={labPhotos.microscopy.alt} fill sizes="(max-width: 760px) 100vw, 48vw" />
         </div>
-        <div className={styles.highlights} aria-label="ITHS highlights">
+        <div className={styles.highlights} aria-label="ITHS key figures">
           {highlights.map(item => <div className={styles.highlight} key={item.label}><span className={styles.icon} aria-hidden="true">{item.icon}</span><strong>{item.value}</strong><p>{item.label}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section className={`${styles.section} ${styles.instituteSection}`} aria-labelledby="about-university-question">
+      <div className={styles.container}>
+        <div className={styles.institutePanel}>
+          <div>
+            <h2 id="about-university-question">Is ITHS a university?</h2>
+            <p>No. ITHS is an institute. Degrees and diplomas are awarded by the partner university of each campus: Rayat Bahra University at Mohali, Rayat Bahra Professional University at Hoshiarpur, Bahra University at Shimla Hills and Scope Global Skills University at Bhopal. Before you apply, check which campus you will study at and which university is named there.</p>
+          </div>
+          <Link className={styles.inlineLink} href="/partnerships/university-partners/">Meet our partner universities <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
         </div>
       </div>
     </section>
 
     <section className={`${styles.section} ${styles.tinted} ${styles.leadershipSection}`} aria-labelledby="about-leadership-title">
       <div className={styles.container}>
-        <div className={styles.sectionHead}><h2 id="about-leadership-title">Meet Our <span>Leadership</span></h2><p>The people guiding health science education at ITHS.</p></div>
+        <div className={`${styles.sectionHead} ${styles.leadershipHeading}`}>
+          <div className={styles.leadershipTitleRow}>
+            <span aria-hidden="true" />
+            <h2 id="about-leadership-title">Leadership</h2>
+            <span aria-hidden="true" />
+          </div>
+          <p>ITHS is led by its Founder &amp; Director and its Director.</p>
+        </div>
         <div className={styles.leaders}>
-          {leadership.map(person => <article className={styles.leader} key={person.href}>
-            <div className={styles.portrait}><span className={styles.badge}>{person.badge}</span><Image src={person.title === "Founder" ? "/home/founder.png" : "/home/director.webp"} alt={person.name} fill sizes="(max-width: 760px) 90vw, 450px" /></div>
-            <div className={styles.leaderBody}><h3>{person.name}</h3><p className={styles.role}>{person.title}</p><ul className={styles.credentials}>{person.credentials.map(credential => <li key={credential}>{credential}</li>)}</ul><p>{person.description}</p><blockquote>&ldquo;{person.quote}&rdquo;</blockquote><Link className={styles.inlineLink} href={person.href}>Read {person.title.toLowerCase()}&apos;s message <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+          {leadership.map(person => <article className={styles.leader} key={person.name}>
+            <div className={styles.portrait}>
+              <span className={styles.badge}>{person.badge}</span>
+              <Image src={person.image} alt={`${person.name}, ${person.badge}`} fill sizes="(max-width: 760px) 90vw, 450px" />
+            </div>
+            <div className={styles.leaderBody}>
+              <h3>{person.name}</h3>
+              <p className={styles.role}>{person.badge}</p>
+            </div>
           </article>)}
         </div>
-      </div>
-    </section>
-
-    <section className={`${styles.section} ${styles.purposeSection}`} aria-labelledby="about-purpose-title">
-      <div className={styles.container}>
-        <div className={styles.sectionHead}><p className={styles.badge}>Our Purpose</p><h2 id="about-purpose-title">Our <span>Mission &amp; Vision</span></h2><p>A shared purpose for learning, discovery and healthcare.</p></div>
-        <div className={styles.purposeGrid}>
-          <article className={styles.purposeCard}><span className={styles.icon} aria-hidden="true"><SiteIcon name="target" /></span><h3>Our Mission</h3><p>Prepare students for health science practice through clinical learning, faculty guidance and connections with industry.</p></article>
-          <article className={styles.purposeCard}><span className={styles.icon} aria-hidden="true"><SiteIcon name="eye" /></span><h3>Our Vision</h3><p>Advance health science education and research while developing knowledgeable, capable and compassionate professionals.</p></article>
+        <div className={styles.leadershipActions}>
+          <Link className={styles.inlineLink} href="/about/leadership/">Meet our leadership <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
         </div>
       </div>
     </section>
 
-    <section className={`${styles.section} ${styles.tinted}`} aria-labelledby="about-values-title">
+    <section className={styles.cta} aria-labelledby="about-cta-title">
       <div className={styles.container}>
-        <div className={styles.sectionHead}><p className={styles.badge}>What We Stand For</p><h2 id="about-values-title">Our Core <span>Values</span></h2><p>The principles behind our academic community.</p></div>
-        <div className={styles.valuesGrid}>{values.map(value => <article className={styles.valueCard} key={value.title}><span className={styles.icon} aria-hidden="true">{value.icon}</span><h3>{value.title}</h3><p>{value.text}</p></article>)}</div>
+        <div className={styles.ctaEyebrow}><span aria-hidden="true" />Your next step<span aria-hidden="true" /></div>
+        <h2 id="about-cta-title">Be part of <span>ITHS</span></h2>
+        <p>Choose a department, or talk to an admissions counsellor about your next step.</p>
+        <div className={styles.ctaContact}>
+          <span>Call or WhatsApp</span>
+          <a href="tel:+917696614978">+91 76966 14978</a>
+          <small>Monday to Saturday · 9 am to 6 pm</small>
+        </div>
+        <div className={styles.actions}>
+          <Link href="/apply/">Apply now <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+          <Link href="/contact/">Contact us <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+        </div>
       </div>
     </section>
 
-    <section className={styles.cta} aria-labelledby="about-cta-title"><div className={styles.container}><h2 id="about-cta-title">Be Part of the ITHS Family</h2><p>Explore your next step in health science.</p><div className={styles.actions}><Link href="/apply/">Apply Now <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><Link href="/contact/">Contact Us <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div></section>
+    <section className={`${styles.section} ${styles.questionsSection}`} aria-labelledby="about-questions-title">
+      <div className={styles.container}>
+        <div className={styles.sectionHead}>
+          <h2 id="about-questions-title">Questions</h2>
+        </div>
+        <AboutQuestionsAccordion items={aboutQuestions} />
+      </div>
+    </section>
   </main>;
 }
