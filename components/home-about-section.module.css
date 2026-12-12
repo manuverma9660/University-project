@@ -19,7 +19,7 @@
 .secondary:hover { border-color: #fff; background: #ffffff1c; color: #fff; transform: translateY(-1px); }
 .secondary > span { color: #fff; }
 .visual { min-width: 0; }
-.photo { position: relative; height: clamp(290px, 28vw, 385px); overflow: hidden; margin: 0; border-radius: 18px 18px 0 0; background: #253b51; }
+.photo { position: relative; height: clamp(290px, 28vw, 385px); overflow: hidden; margin: 0; border-radius: 18px; background: #253b51; }
 .photo > img { object-fit: cover; }
 .photo::after { position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #0b172bd9); content: ""; pointer-events: none; }
 .photo figcaption { position: absolute; z-index: 1; bottom: 24px; left: 24px; display: flex; align-items: center; gap: 12px; color: #e6edf5; font-size: 12px; line-height: 1.6; }

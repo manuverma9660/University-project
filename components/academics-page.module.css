@@ -256,6 +256,13 @@
   gap: 22px;
 }
 
+.departmentNote {
+  margin:22px 0 0;
+  color:var(--acad-muted);
+  font-size:14px;
+  text-align:center;
+}
+
 .deptCard {
   display: flex;
   min-width: 0;

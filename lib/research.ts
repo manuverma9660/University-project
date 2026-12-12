@@ -182,7 +182,7 @@ export function getResearchRecords(href: string, records = researchRecords, mous
 type Publication = { verifiedResearchPaths: readonly string[]; signedMouPaths: readonly string[] };
 export function isResearchPageAvailable(href: string, publication?: Publication) {
   if (href === "/partnerships/") return true;
-  return Object.hasOwn(researchTopics, href) || isResearchReady(href, publication);
+  return isResearchReady(href, publication);
 }
 export function getResearchMous(href: string, mous = researchMous) {
   return mous.filter(mou => mou.verified && mou.reference.trim() && mou.signedOn && validEvidence(mou.documentHref) && mou.sections.includes(href));

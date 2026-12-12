@@ -17,7 +17,7 @@ export const navigation: NavigationGroup[] = [
   {
     label: "Courses", href: "/academics/", columns: [
       { title: "Departments", items: [{ title: "All Departments", href: "/departments/" }, ...departments.map(department => ({ title: department.name, href: department.href }))] },
-      { title: "Programmes", items: pages([["All Programmes", "/programmes/"], ["Undergraduate", "/programmes/undergraduate/"], ["Postgraduate", "/programmes/postgraduate/"], ["Diploma", "/programmes/diploma/"], ["Doctoral (PhD)", "/programmes/doctoral/"], ["Certificate Programmes", "/programmes/certificate/"], ["PG Diploma", "/programmes/pg-diploma/"], ["Fellowship Programmes", "/programmes/fellowship/"], ["Training Programmes", "/programmes/training/"]]) },
+      { title: "Study pathways", items: pages([["All Programmes", "/programmes/"], ["Undergraduate (B.Sc)", "/programmes/undergraduate/"], ["Postgraduate (M.Sc)", "/programmes/postgraduate/"], ["PG Diploma", "/programmes/pg-diploma/"], ["Doctoral (PhD)", "/programmes/doctoral/"]]) },
     ]
   },
   {
@@ -28,9 +28,7 @@ export const navigation: NavigationGroup[] = [
       { title: "Bahra University", href: "/campuses/shimla-hills/", description: "Shimla Hills (Waknaghat)" },
       { title: "Rayat Bahra Professional University", href: "/campuses/hoshiarpur/", description: "Hoshiarpur, Punjab" },
       { title: "Rayat Bahra University", href: "/campuses/mohali/", description: "Mohali, Punjab" },
-      { title: "Dr. C.V. Raman University", href: "/campuses/vaishali/", description: "Vaishali, Bihar" },
-      { title: "AISECT University", href: "/campuses/hazaribagh/", description: "Hazaribagh, Jharkhand" },
-      { title: "All Campuses Overview", href: "/campuses/", description: "Explore all 6 partner campuses" },
+      { title: "All Campuses Overview", href: "/campuses/", description: "Explore the four current campuses" },
     ],
   },
   {
@@ -83,7 +81,7 @@ export const routePages: SitePage[] = [
   ...courseCatalogue.map(course => ({ title: course.title, href: course.departmentHref })),
   ...departments.map(department => ({ title: department.name, href: department.href })),
   { title: "Departments and courses at ITHS", href: "/departments/" },
-  { title: "Health Science Courses", href: "/programs/" },
+  { title: "Health Science Courses", href: "/academics/" },
   { title: "Enquire", href: "/enquire/" },
   { title: "Cancer Biology Course", href: "/programs/cancer-biology/" },
   { title: "Placed Students", href: "/placed-students/" },
@@ -104,9 +102,9 @@ export const pageDescriptions: Record<string, string> = {
   "/departments/molecular-medicine/": "Molecular medicine courses at Mohali with Rayat Bahra University: B.Sc, M.Sc and PhD. What the subject is, who can apply and how long each course takes.",
   "/departments/neuroscience/": "M.Sc and PhD in Neuroscience at Mohali with Rayat Bahra University. Who can apply, how long the M.Sc takes, and how PhD admission works.",
   "/about/": "ITHS is an institute that has taught courses from B.Sc to PhD since 2023, with partner universities that award the degree. Departments, campuses, leaders.",
-  "/about/leadership/": "The leadership of the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Director.",
+  "/about/leadership/": "The leadership of the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Co-Founder & Director.",
   "/about/founder-message/": "Ms. Jyoti Garhewal, Founder & Director at the Institute of Translational Health Science (ITHS).",
-  "/about/director-message/": "Prof. Pulakes Purkait, Director at the Institute of Translational Health Science (ITHS).",
+  "/about/director-message/": "Prof. Pulakes Purkait, Co-Founder & Director at the Institute of Translational Health Science (ITHS).",
   "/about/labs/": "Laboratory learning at ITHS: photos of the teaching labs, microscopes and bench work. Facilities differ by campus; ask the campus about your course.",
   "/partnerships/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",
   "/partnerships/university-partners/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",

@@ -2,66 +2,74 @@ import { SiteIcon } from "@/components/site-icon";
 import Image from "next/image";
 import Link from "next/link";
 import { AdmissionEnquiryForm } from "@/components/enquiry-form";
-import { admissionsGmailHref, siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import styles from "./contact-page.module.css";
 
 const campuses = [
-  { title: "Bhopal Campus", partner: "Scope Global Skills University, Bhopal", phone: "+91 98156-92195", image: "/images/campuses/bhopal.jpg", map: "https://maps.google.com/?q=SCOPE+Global+Skills+University+Bhopal" },
-  { title: "Shimla Campus", partner: "Bahra University, Shimla, HP", phone: "+91 84277-76481", image: "/images/campuses/shimla-hills.jpg", map: "https://maps.google.com/?q=Bahra+University+Waknaghat" },
-  { title: "Hoshiarpur Campus", partner: "Rayat Bahra Professional University, Hoshiarpur", phone: "+91 76966-08683", image: "/images/campuses/hoshiarpur.jpg", map: "https://maps.google.com/?q=Rayat+Bahra+Professional+University+Hoshiarpur" },
-  { title: "Chandigarh Campus", partner: "Rayat Bahra University, Chandigarh", phone: "+91 76966-14978", image: "/images/campuses/chandigarh-mohali.jpg", map: "https://maps.google.com/?q=Rayat+Bahra+University+Chandigarh" },
-  { title: "Vaishali Campus", partner: "Dr. C.V. Raman University, Vaishali, Bihar", phone: "+91 76966-14978", image: "/home/campus-cvru.jpg", map: "https://maps.google.com/?q=Dr+C+V+Raman+University+Vaishali+Bihar" },
-  { title: "Hazaribagh Campus", partner: "AISECT University, Hazaribagh, Jharkhand", phone: "+91 76966-14978", image: "/home/campus-aisect.webp", map: "https://maps.google.com/?q=AISECT+University+Hazaribagh+Jharkhand" },
+  { id: "mohali", title: "Mohali", partner: "Rayat Bahra University", address: "ITHS, Rayat Bahra University, VPO Sahauran, Tehsil Kharar, District Mohali, Punjab 140104", phone: "+91 76966 14978", phoneTel: "+917696614978", map: "https://maps.app.goo.gl/uThd44RKHLVJxB3k6", image: "/images/campuses/rayat-bahra-mohali-section.png", alt: "Rayat Bahra University campus in Mohali", href: "/campuses/mohali/" },
+  { id: "hoshiarpur", title: "Hoshiarpur", partner: "Rayat Bahra Professional University", address: "ITHS, Rayat Bahra Professional University, V.P.O. Bohan, Tehsil & District Hoshiarpur, Punjab 146101", phone: "+91 76966 08683", phoneTel: "+917696608683", map: "https://maps.app.goo.gl/bGEDLutChu7SwJo47", image: "/images/campuses/hoshiarpur.jpg", alt: "Rayat Bahra Professional University campus in Hoshiarpur", href: "/campuses/hoshiarpur/" },
+  { id: "shimla-hills", title: "Shimla Hills (Waknaghat)", partner: "Bahra University", address: "ITHS, Bahra University, Waknaghat, District Solan, Himachal Pradesh 173234", phone: "+91 84277 76481 · +91 84277 76984", phoneTel: "+918427776481", map: "https://maps.app.goo.gl/FDvJsJ9m6tLDnneM6", image: "/images/campuses/bahra-shimla-section.png", alt: "Bahra University campus at Waknaghat, Shimla Hills", href: "/campuses/shimla-hills/" },
+  { id: "bhopal", title: "Bhopal", partner: "Scope Global Skills University", address: "SCOPE Campus, NH-12, Near Misrod, Hoshangabad Road, Bhopal, Madhya Pradesh 462026", phone: "+91 98156 92195", phoneTel: "+919815692195", phoneLabel: "Phone and WhatsApp", map: "https://maps.app.goo.gl/iZBje7XSzzhAcBo96", image: "/images/campuses/bhopal.jpg", alt: "Scope Global Skills University campus in Bhopal", href: "/campuses/bhopal/" },
 ];
 
-const admissionsPhone = "+91 7696614978";
+const admissionsPhone = "+917696614978";
 
 export function ContactPage() {
   return <main id="main-content" className={styles.page}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact ITHS", url: "https://ithsedu.in/contact/", mainEntity: { "@type": "EducationalOrganization", name: siteConfig.name, telephone: "+91 76966 14978", location: [ { "@type": "Place", name: "Mohali", telephone: "+91 76966 14978", address: { "@type": "PostalAddress", streetAddress: "VPO Sahauran, Tehsil Kharar, District Mohali", addressRegion: "Punjab", postalCode: "140104", addressCountry: "IN" } }, { "@type": "Place", name: "Hoshiarpur", telephone: "+91 76966 08683", address: { "@type": "PostalAddress", streetAddress: "V.P.O. Bohan, Tehsil & District Hoshiarpur", addressRegion: "Punjab", postalCode: "146101", addressCountry: "IN" } }, { "@type": "Place", name: "Shimla Hills (Waknaghat)", telephone: "+91 84277 76481", address: { "@type": "PostalAddress", streetAddress: "Waknaghat, District Solan", addressRegion: "Himachal Pradesh", postalCode: "173234", addressCountry: "IN" } }, { "@type": "Place", name: "Bhopal", telephone: "+91 98156 92195", address: { "@type": "PostalAddress", streetAddress: "SCOPE Campus, NH-12, Near Misrod, Hoshangabad Road", addressLocality: "Bhopal", addressRegion: "Madhya Pradesh", postalCode: "462026", addressCountry: "IN" } } ] } }).replace(/</g, "\\u003c") }} />
     <section className={styles.hero}>
       <div className={styles.heroImage} aria-label="ITHS partner campuses">
-        {campuses.map((campus, index) => <Link className={styles.heroCampusCard} href={campus.map} target="_blank" rel="noreferrer" aria-label={`View ${campus.title} on Google Maps`} key={campus.title}>
-          <Image src={campus.image} alt={`${campus.partner} campus`} fill priority={index === 0} sizes="(max-width:760px) 50vw, 23vw" />
+        {campuses.map((campus, index) => <Link className={styles.heroCampusCard} href={`#campus-${campus.id}`} aria-label={`Go to ${campus.title} campus details`} key={campus.id}>
+          <Image src={campus.image} alt={campus.alt} fill priority={index === 0} sizes="(max-width:760px) 50vw, 23vw" />
           <span className={styles.heroCampusShade} aria-hidden="true" />
-          <span className={styles.heroCampusLabel}><small>ITHS CAMPUS 0{index + 1}</small><strong>{campus.title.replace(" Campus", "")}</strong></span>
+          <span className={styles.heroCampusLabel}><strong>{campus.title}</strong></span>
         </Link>)}
       </div>
       <div className={styles.heroShade} />
       <div className={styles.heroInner}>
         <p className={styles.eyebrow}>Contact ITHS</p>
-        <h1>Let’s plan your next step.</h1>
-        <p>Talk with our team about programmes, eligibility, fees or the campus that suits you.</p>
+        <h1>Contact ITHS</h1>
+        <p>Talk to an admissions counsellor about courses, eligibility, fees or the campus that suits you. Call or WhatsApp the admission helpline on +91 76966 14978, Monday to Saturday, 9 am to 6 pm.</p>
         <div className={styles.heroActions}><a href={`tel:${admissionsPhone}`}>Call admissions <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></a><Link href="#send-message">Send an enquiry <span aria-hidden="true"><SiteIcon name="arrowDown" /></span></Link></div>
       </div>
     </section>
 
     <section className={styles.quickSection} aria-label="Contact options">
       <div className={styles.container}>
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Contact options</p><h2>Choose how to reach us</h2></div><p>For course and admission questions, call, email or message the admissions team.</p></div>
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Contact options</p><h2>Choose how to reach us</h2></div><p>Call or WhatsApp ITHS admissions Monday to Saturday, 9 am to 6 pm.</p></div>
         <div className={styles.contactCards}>
-          <a href={`tel:${admissionsPhone}`}><span className={styles.contactIcon} aria-hidden="true"><SiteIcon name="phone" /></span><span><small>Phone</small><strong>+91 7696614978</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
-          <a href="https://wa.me/917696614978" target="_blank" rel="noreferrer"><span className={`${styles.contactIcon} ${styles.whatsapp}`} aria-hidden="true"><SiteIcon name="chat" /></span><span><small>WhatsApp</small><strong>Chat with us instantly</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
-          <a href={admissionsGmailHref} target="_blank" rel="noopener noreferrer"><span className={`${styles.contactIcon} ${styles.email}`} aria-hidden="true"><SiteIcon name="mail" /></span><span><small>Email</small><strong>Admission.iths@gmail.com</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
-          <article><span className={`${styles.contactIcon} ${styles.hours}`} aria-hidden="true"><SiteIcon name="clock" /></span><span><small>Office Hours</small><strong>Mon-Sat: 9AM-6PM</strong></span></article>
+          <a href={`tel:${admissionsPhone}`}><span className={styles.contactIcon} aria-hidden="true"><SiteIcon name="phone" /></span><span><small>Phone · Monday to Saturday, 9 am to 6 pm</small><strong>+91 76966 14978</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
+          <a href="https://wa.me/917696614978" target="_blank" rel="noreferrer"><span className={`${styles.contactIcon} ${styles.whatsapp}`} aria-hidden="true"><SiteIcon name="chat" /></span><span><small>WhatsApp</small><strong>+91 76966 14978</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
+          <a href={`mailto:${siteConfig.admissionsEmail}`}><span className={`${styles.contactIcon} ${styles.email}`} aria-hidden="true"><SiteIcon name="mail" /></span><span><small>Email</small><strong>{siteConfig.admissionsEmail}</strong></span><b aria-hidden="true"><SiteIcon name="arrowUpRight" /></b></a>
         </div>
       </div>
     </section>
 
     <section className={styles.messageSection} id="send-message">
       <div className={`${styles.container} ${styles.messageLayout}`}>
-        <div className={styles.messageIntro}><p className={styles.eyebrow}>Send a message</p><h2>Tell us what you’re looking for.</h2><p>Share your programme and campus preference, and include the question you’d like admissions to answer.</p><div className={styles.responseNote}><span aria-hidden="true"><SiteIcon name="arrowRight" /></span><p><strong>Helpful details</strong><br />Your qualification, programme and preferred campus help us understand your enquiry.</p></div><p className={styles.disclaimer}>Your enquiry is saved in ITHS records for the admissions team to review. For urgent help, call admissions.</p></div>
-        <div className={styles.formCard}><div className={styles.formHeading}><div><p className={styles.eyebrow}>Admissions enquiry</p><h2>How can we help?</h2></div><span>Programme · campus · question</span></div><AdmissionEnquiryForm variant="contact" /></div>
+        <div className={styles.messageIntro}><p className={styles.eyebrow}>Send a message</p><h2>Tell us what you would like to know</h2><p>Tell us the course and campus you are thinking about, and your question.</p><p className={styles.disclaimer}>For urgent help, call <a href={`tel:${admissionsPhone}`}>+91 76966 14978</a>.</p></div>
+        <div className={styles.formCard}><div className={styles.formHeading}><div><p className={styles.eyebrow}>Send a message</p><h2>Tell us what you would like to know</h2></div></div><AdmissionEnquiryForm variant="contact" /></div>
       </div>
     </section>
 
     <section className={styles.campusSection}>
       <div className={styles.container}>
-        <div className={styles.campusHeading}><div><p className={styles.eyebrow}>Six campus locations</p><h2>Contact a campus directly.</h2></div><p>Ask about local programmes, campus facilities or arranging a visit. Programme availability varies by location.</p></div>
-        <div className={styles.campusGrid}>{campuses.map(campus => <article className={styles.campusCard} key={campus.title}>
-          <Link className={styles.campusImage} href={campus.map} target="_blank" rel="noreferrer" aria-label={`Find ${campus.title} campus on Google Maps`}><Image src={campus.image} alt={`${campus.partner} campus at ${campus.title}`} fill sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,25vw" /></Link>
-          <div className={styles.campusBody}><p className={styles.eyebrow}>ITHS campus</p><h3>{campus.title}</h3><p>{campus.partner}</p><a href={`tel:${campus.phone.replaceAll(" ", "")}`}>{campus.phone}</a><Link className={styles.mapLink} href={campus.map} target="_blank" rel="noreferrer">View map <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link></div>
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Four campuses</p><h2>Contact a campus directly</h2></div><p>Call the campus about its courses and facilities, or before you visit. Mohali's number is the admission helpline.</p></div>
+        <div className={styles.campusGrid}>{campuses.map(campus => <article className={styles.campusCard} id={`campus-${campus.id}`} key={campus.id}>
+          <Link className={styles.campusImage} href={campus.href} aria-label={`View ${campus.title} campus page`}><Image src={campus.image} alt={campus.alt} fill sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,25vw" /></Link>
+          <div className={styles.campusBody}><p className={styles.eyebrow}>{campus.title}</p><h3>{campus.partner}</h3><p>{campus.address}</p><p>{campus.phoneLabel ?? "Phone"}: {campus.phone}</p><a href={`tel:${campus.phoneTel}`}>Call this campus</a>{campus.map && <a className={styles.mapLink} href={campus.map} target="_blank" rel="noopener noreferrer">View map <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></a>}<Link className={styles.mapLink} href={campus.href}>View campus page <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link></div>
         </article>)}</div>
+        <aside className={styles.partnerNote}>ITHS also has MoUs with Dr. C.V. Raman University, Vaishali, Bihar, and AISECT University, Hazaribagh, Jharkhand, for Clinical Embryology. For questions about these, call the admission helpline.</aside>
       </div>
+        <section className={styles.contactFaqSection} aria-labelledby="contact-questions-heading">
+          <div className={styles.contactFaqInner}>
+          <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Questions</p><h2 id="contact-questions-heading">Contact questions</h2></div></div>
+          <div className={styles.contactFaqList}>
+            <article className={styles.contactFaqCard}><h3>What is the ITHS admission helpline number?</h3><p>The admission helpline is +91 76966 14978, for calls and WhatsApp, Monday to Saturday, 9 am to 6 pm. Each campus also has its own number, given on this page and on the campus page.</p></article>
+            <article className={styles.contactFaqCard}><h3>Where are the ITHS campuses?</h3><p>ITHS teaches at four campuses: Mohali (Punjab) with Rayat Bahra University, Hoshiarpur (Punjab) with Rayat Bahra Professional University, Shimla Hills (Waknaghat, Himachal Pradesh) with Bahra University and Bhopal (Madhya Pradesh) with Scope Global Skills University.</p></article>
+          </div>
+          </div>
+        </section>
     </section>
   </main>;
 }

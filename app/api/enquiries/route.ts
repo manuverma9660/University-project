@@ -50,9 +50,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please enter a valid name and mobile number, and check your email address." }, { status: 400 });
   }
   const age = Number(body.age);
-  if (formType === "admissions" && ["homepage-enquiry", "department-callback"].includes(cleanText(body.topic, 80))) {
+  if (formType === "admissions" && ["homepage-enquiry", "department-callback", "enquire-page"].includes(cleanText(body.topic, 80))) {
     if (!Number.isInteger(age) || age < 1 || age > 100) return NextResponse.json({ error: "Please enter a valid age." }, { status: 400 });
-    if (body.consent !== "on" && body.consent !== true) return NextResponse.json({ error: "Please agree that ITHS may call you about this enquiry." }, { status: 400 });
+    if (body.topic !== "enquire-page" && body.consent !== "on" && body.consent !== true) return NextResponse.json({ error: "Please agree that ITHS may call you about this enquiry." }, { status: 400 });
+    if (body.topic === "enquire-page" && !["Student", "Parent or guardian"].includes(enquiry.role)) {
+      return NextResponse.json({ error: "Please select who is filling in the form." }, { status: 400 });
+    }
     if (body.topic === "department-callback" && (!enquiry.city || !["Student", "Parent or guardian"].includes(enquiry.role))) {
       return NextResponse.json({ error: "Please enter your city and select who is filling in the form." }, { status: 400 });
     }

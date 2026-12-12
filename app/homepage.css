@@ -2177,6 +2177,10 @@ body:has([data-notice-dock]) {
   color: #f05b5d;
 }
 
+.home-leader .text-link {
+  margin-top: auto;
+}
+
 .home-leader:hover {
   box-shadow: 0 22px 46px #1a1a4124;
 }

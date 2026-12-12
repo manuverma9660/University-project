@@ -8,56 +8,21 @@ import { HomeCampuses } from "@/components/home-campuses";
 import { siteConfig } from "@/lib/site-config";
 import { HomeAdmissionsProcess } from "@/components/home-admissions-process";
 import { CampusLifeSlideshow, campusLifeSlideGroups } from "@/components/campus-life-slideshow";
-import { btechCourseHref, courseCatalogue } from "@/lib/course-catalogue";
 import { PartnerUniversitiesSection } from "@/components/partner-universities-section";
 import { HomeFaqAccordion } from "@/components/home-faq-accordion";
 import { labPhotos } from "@/lib/lab-photos";
 import { HomeAboutSection } from "@/components/home-about-section";
 import { HomeNotices } from "@/components/home-notices";
-import whyClassroomImage from "@/public/images/why/department-classroom.jpg";
-import whyCounsellingImage from "@/public/images/why/counselling-discussion.jpg";
 import guideCoursesImage from "@/public/images/guidance/courses-after-12th.jpg";
 import guideEmbryologyImage from "@/public/images/guidance/clinical-embryology-pathway.jpg";
 import guideDegreeImage from "@/public/images/guidance/partner-university-degree.jpg";
 
 const faqs = [
-  ["What is ITHS?", "The Institute of Translational Health Science (ITHS) is an institute that teaches biomedical science from B.Sc to PhD in collaboration with partner universities. It has six departments, from clinical embryology to neuroscience. The partner university at each campus awards the degree or diploma."],
-  ["Which universities does ITHS work with?", "ITHS works with Rayat Bahra University (Mohali), Rayat Bahra Professional University (Hoshiarpur), Bahra University (Shimla Hills, Waknaghat), Scope Global Skills University (Bhopal), Dr. C.V. Raman University (Vaishali, Bihar) and AISECT University (Hazaribagh, Jharkhand). Campus pages for Mohali, Hoshiarpur, Shimla Hills and Bhopal give the courses taught there."],
   ["Which courses can I study?", "ITHS teaches Clinical Embryology & ART, Cancer Biology, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition, Molecular Medicine and Neuroscience across B.Sc, M.Sc, PG Diploma and PhD levels. Not every level runs at every campus; each department page lists the levels available."],
   ["Is there an entrance test for admission?", "There is no entrance test for B.Sc, M.Sc and PG Diploma admission. ITHS-SET is an optional scholarship test and does not decide admission. PhD admission includes an entrance test and an interview."],
   ["What is ITHS-SET?", "ITHS-SET is an optional, free online scholarship test run by ITHS. Anyone can take it. It has 50 questions in 30 minutes. Scholarships go up to \u20B91 Lakh, based on the score. The last date to apply is May 2027. Admission does not depend on ITHS-SET."],
   ["Is there a hostel?", "Separate boys' and girls' hostels with mess, security and Wi-Fi are available at Mohali, Hoshiarpur and Shimla Hills. At Shimla Hills, students can also attend as day scholars. Check each campus page for details."],
   ["What are the fees?", "Fee details are available from an admissions counsellor. Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm."],
-];
-
-const whyPoints = [
-  {
-    number: "01",
-    title: "Focused departments",
-    description: "Six departments, from clinical embryology to neuroscience.",
-    highlight: "6 departments",
-    image: whyClassroomImage,
-    imageAlt: "ITHS department laboratory and classroom workspace with microscopes and equipment",
-    imagePosition: "50% 52%",
-  },
-  {
-    number: "02",
-    title: "Laboratory practice",
-    description: "Learning at the bench, alongside classroom study.",
-    highlight: "Laboratory practice",
-    image: labPhotos.microscopy.src,
-    imageAlt: labPhotos.microscopy.alt,
-    imagePosition: labPhotos.microscopy.position,
-  },
-  {
-    number: "03",
-    title: "Guidance",
-    description: "An admissions counsellor helps with courses, eligibility and campus choice.",
-    highlight: "Admissions counsellor",
-    image: whyCounsellingImage,
-    imageAlt: "Students and faculty counsellor discussing courses and admissions at the ITHS desk",
-    imagePosition: "50% 35%",
-  },
 ];
 
 function SectionHead({ eyebrow, title, description, href, link = "Explore more" }: { eyebrow: string; title: React.ReactNode; description?: string; href?: string; link?: string }) {
@@ -118,13 +83,9 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="home-section" id="campuses"><div className="container"><SectionHead eyebrow="Campuses" title="Where you can study" description="Explore all six ITHS university partner campuses. Confirm course availability and campus facilities with admissions." href="/campuses/" link="All campuses" /><HomeCampuses /></div></section>
+    <section className="home-section" id="campuses"><div className="container"><SectionHead eyebrow="Campuses" title="Where you can study" description="Explore the four current ITHS campuses. Each campus page gives its courses, address and hostel information." href="/campuses/" link="All campuses" /><HomeCampuses /></div></section>
 
-    <section className="home-section home-labs" id="labs"><div className="container"><SectionHead eyebrow="Courses" title="Explore the subjects" description="Explore laboratory science across six health science departments." href="/programs/" link="All courses" /><div className="home-lab-grid">{courseCatalogue.filter(course => course.href !== btechCourseHref).map(item => {
-      return <Link href={item.href} className="home-lab-card" key={item.href}><Image className="home-lab-photo" src={item.image} alt={`Illustration for ${item.title}`} fill sizes="(max-width: 760px) 100vw, 33vw" /><div className="home-lab-overlay"><h3>{item.title}</h3><p>{item.description}</p><span className="home-lab-link-text">Explore course <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></span></div></Link>;
-    })}</div></div></section>
-
-    <section className="home-section"><div className="container"><SectionHead eyebrow="Leadership" title="People who lead ITHS" href="/about/leadership/" link="Meet our leadership" /><div className="home-leadership-grid">{leadership.map(person => <article className="home-leader" key={person.href}><div className="home-leader-photo"><Image src={person.title === "Director" ? "/home/director.webp" : "/home/founder.png"} alt={person.name} fill sizes="(max-width: 760px) 35vw, 180px" /></div><div><h3>{person.name}</h3><span>{person.badge}</span><p>{person.title === "Director" ? "Connecting specialist health science education with practical laboratory learning." : "Bringing a focus on genetics, nutrition and personalised health to the ITHS community."}</p><Link className="text-link" href={person.href}>Read message <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>)}</div></div></section>
+    <section className="home-section"><div className="container"><SectionHead eyebrow="Leadership" title="People who lead ITHS" href="/about/leadership/" link="Meet our leadership" /><div className="home-leadership-grid">{leadership.map(person => <article className="home-leader" key={person.href}><div className="home-leader-photo"><Image src={person.title === "Founder" ? "/home/founder.png" : "/home/director.webp"} alt={person.name} fill sizes="(max-width: 760px) 35vw, 180px" /></div><div><h3>{person.name}</h3><span>{person.badge}</span><p>{person.description}</p><Link className="text-link" href={person.href}>Read {person.title === "Founder" ? "her" : "his"} message <span aria-hidden="true">→</span></Link></div></article>)}</div></div></section>
     <section className="home-section home-research" id="research" aria-labelledby="home-research-title">
       <div className="container home-research-wrap">
         <div className="home-research-content">
@@ -142,14 +103,14 @@ export default function HomePage() {
     <section className="home-section home-careers" id="careers" aria-labelledby="careers-heading"><div className="container home-careers-grid"><div className="home-careers-intro"><p className="eyebrow">After your course</p><h2 id="careers-heading">Where a laboratory science course can lead</h2><p>A laboratory science course can lead on to laboratory work, research or further study. In clinical embryology the route has steps: a B.Sc alone does not qualify you as an embryologist. The usual route is the degree, then an M.Sc or supervised experience in a registered clinic lab, then senior roles.</p></div><div className="home-career-marquee" aria-label="Explore health science career pathways"><div className="home-career-track">{[
       { title: "Clinical Embryology & ART", href: "/academics/clinical-embryology-art/", role: "Laboratory and research pathways", image: "/images/departments/clinical-embryology-lab.jpg" },
       { title: "Cancer Biology Research", href: "/academics/cancer-biology/", role: "Laboratory and research pathways", image: "/images/departments/cancer-biology-pipette.jpg" },
-      { title: "Personalised Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", role: "Laboratory and research pathways", image: "/images/departments/nutrigenetics-lab.jpg" },
+      { title: "Personalized Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", role: "Laboratory and research pathways", image: "/images/departments/nutrigenetics-lab.jpg" },
       { title: "Stem Cell Science", href: "/academics/stem-cell-regenerative-medicine/", role: "Laboratory and research pathways", image: "/images/departments/stem-cell-microscope.jpg" },
       { title: "Molecular Diagnostics", href: "/academics/molecular-medicine/", role: "Laboratory and research pathways", image: "/images/departments/molecular-microscope.jpg" },
       { title: "Neuroscience Research", href: "/academics/neuroscience/", role: "Laboratory and research pathways", image: "/images/departments/neuroscience-students-lab.jpg" }
     ].map((item, index) => <Link href={item.href} className="home-career-card" key={`${item.title}-${index}`}><Image src={item.image} alt="" fill sizes="(max-width: 760px) 82vw, 390px" className="home-career-image" /><span className="home-career-shade" aria-hidden="true" /><div className="home-career-content"><h3>{item.title}</h3><p>{item.role}</p></div></Link>)}{[
       { title: "Clinical Embryology & ART", href: "/academics/clinical-embryology-art/", role: "Laboratory and research pathways", image: "/images/departments/clinical-embryology-lab.jpg" },
       { title: "Cancer Biology Research", href: "/academics/cancer-biology/", role: "Laboratory and research pathways", image: "/images/departments/cancer-biology-pipette.jpg" },
-      { title: "Personalised Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", role: "Laboratory and research pathways", image: "/images/departments/nutrigenetics-lab.jpg" },
+      { title: "Personalized Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", role: "Laboratory and research pathways", image: "/images/departments/nutrigenetics-lab.jpg" },
       { title: "Stem Cell Science", href: "/academics/stem-cell-regenerative-medicine/", role: "Laboratory and research pathways", image: "/images/departments/stem-cell-microscope.jpg" },
       { title: "Molecular Diagnostics", href: "/academics/molecular-medicine/", role: "Laboratory and research pathways", image: "/images/departments/molecular-microscope.jpg" },
       { title: "Neuroscience Research", href: "/academics/neuroscience/", role: "Laboratory and research pathways", image: "/images/departments/neuroscience-students-lab.jpg" }
@@ -172,29 +133,6 @@ export default function HomePage() {
             <div className="home-guide-visual"><Image unoptimized className="home-guide-photo" src={guideDegreeImage} alt="ITHS faculty and students outside the Institute of Translational Health Science at Rayat Bahra University" fill sizes="(max-width: 480px) 40vw, (max-width: 900px) 35vw, 22vw" style={{ objectPosition: "22% 42%" }} /></div>
             <div className="home-guide-copy"><p className="eyebrow">Understanding your degree</p><h3>Who awards your degree?</h3><p className="home-guide-description">Meet the universities ITHS works with.</p><span className="home-guide-action">Meet the universities <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></span></div>
           </Link>
-        </div>
-      </div>
-    </section>
-
-    <section className="home-section home-why" id="why" aria-labelledby="home-why-title">
-      <div className="container">
-        <SectionHead eyebrow="Why ITHS" title={<>Health science, close up</>} description="Laboratory science, taught with partner universities." href="/about/" link="About ITHS" />
-        <div className="home-why-grid">
-          {whyPoints.map((item, index) => (
-            <article className={`home-why-card home-why-card-${index + 1}`} key={item.title}>
-              <div className="home-why-media">
-                <Image unoptimized src={item.image} alt={item.imageAlt} style={{ objectPosition: item.imagePosition }} fill sizes="(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw" className="home-why-image" />
-              </div>
-              <div className="home-why-content">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <div className="home-why-highlight">
-                  <span className="home-why-sparkle" aria-hidden="true"><SiteIcon name="sparkles" /></span>
-                  <span>{item.highlight}</span>
-                </div>
-              </div>
-            </article>
-          ))}
         </div>
       </div>
     </section>

@@ -65,6 +65,9 @@
 .recordHero .actions { margin-top: 26px; }
 .topicSection { padding-block: 60px; scroll-margin-top: 120px; }
 .topicSection > h2 { max-width: 30ch; }
+.overviewContact { display:flex; flex-direction:column; align-items:center; text-align:center; }
+.overviewContact > p { margin:0 0 18px; }
+.overviewContact .contactButton { width:170px; justify-content:center; gap:14px; }
 .topicGrid, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 30px; }
 .topicCard { display: flex; min-width: 0; flex-direction: column; padding: 28px; border: 1px solid #e0e4ed; border-radius: 12px; background: #fff; }
 .topicCard h3, .steps h3, .topicContact h3 { margin: 0; color: #172640; font-size: 21px; line-height: 1.35; }

@@ -3,31 +3,22 @@ import Link from "next/link";
 import Image from "next/image";
 import { AnimatedVisual } from "@/components/animated-visual";
 import { departments } from "@/lib/site-content";
-import { admissionsGmailHref, siteConfig } from "@/lib/site-config";
-import { navigationPublication } from "@/lib/site-map";
-import { getResearchMous, getResearchRecords, isResearchPageAvailable, researchSections, researchTopics } from "@/lib/research";
+import { getResearchMous, getResearchRecords, researchSections, researchTopics } from "@/lib/research";
 import styles from "./research.module.css";
 
 export function ResearchOverview() {
   return <main id="main-content" className={styles.page}>
     <section className={styles.hero}>
       <div className={styles.heroImage}><Image src="/images/about-iths-biomedical.webp" alt="" fill priority sizes="(max-width:680px) 100vw, 50vw" style={{ objectPosition: "68% center" }} /></div>
-      <AnimatedVisual className="animated-visual--research" />
-      <div className={styles.heroContent}><Link className={styles.breadcrumb} href="/">Home <span aria-hidden="true">/</span> Research</Link><p className={styles.eyebrow}>Research &amp; innovation</p><h1>Research at ITHS<span>.</span></h1><p className={styles.heroDescription}>Explore research information, intellectual property and the people behind health science.</p><div className={styles.actions}><a href="#research-directory">Explore research <span aria-hidden="true"><SiteIcon name="arrowDown" /></span></a><Link href="/contact/">Contact ITHS <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div>
+      <div className={styles.heroContent}><Link className={styles.breadcrumb} href="/">Home <span aria-hidden="true">/</span> Research</Link><p className={styles.eyebrow}>Research</p><h1>Research at ITHS</h1><p className={styles.heroDescription}>Research at ITHS happens through its PhD courses and laboratory teaching. ITHS teaches a PhD in each of its six departments at Mohali, where Rayat Bahra University awards the degree, and in Clinical Embryology &amp; ART at Bhopal.</p><div className={styles.actions}><Link href="/programmes/doctoral/">PhD courses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><Link href="/contact/">Contact ITHS <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div>
     </section>
-    <section id="research-directory" className={`container ${styles.directory}`} aria-labelledby="research-directory-title">
-      <header className={styles.directoryHeading}><p className={styles.eyebrow}>Explore research</p><h2 id="research-directory-title">From scientific questions<br />to new possibilities.</h2><p className={styles.intro}>Explore research directions, student participation and information about publications and patents. Choose an area to find guidance and the next steps.</p></header>
-      <div className={styles.researchBody}><div className={styles.sectionGrid}>{researchSections.map((section, index) => {
-        const isAvailable = isResearchPageAvailable(section.href, navigationPublication);
-        const content = <><div className={styles.sectionTop}><span className={styles.number}>{String(index + 1).padStart(2, "0")}</span><span className={styles.availability}>{isAvailable ? "Explore area" : "Coming soon"}</span></div><span className={styles.cardGroup}>{section.group}</span><h3>{section.title}</h3><p>{section.description}</p>{isAvailable && <span className={styles.sectionArrow} aria-hidden="true"><SiteIcon name="arrowRight" /></span>}</>;
-        return isAvailable ? <Link className={`${styles.sectionCard} ${styles.availableCard}`} href={section.href} key={section.href}>{content}</Link> : <div className={styles.sectionCard} key={section.href} aria-disabled="true">{content}</div>;
-      })}</div>
-      <aside className={styles.helpCard}><span className={styles.helpIcon} aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M11 4h10m-8 0v9L5 26a2 2 0 0 0 2 3h18a2 2 0 0 0 2-3l-8-13V4M9 21h14"/></svg></span><p className={styles.eyebrow}>Get in touch</p><h2>Have a research<br/>enquiry?</h2><p>For information about research activity, academic records or a collaboration enquiry, contact ITHS directly.</p><Link className={styles.contactButton} href="/contact/">Contact ITHS <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><a className={styles.email} href={admissionsGmailHref} target="_blank" rel="noopener noreferrer">{siteConfig.admissionsEmail}</a><div className={styles.helpNote}><strong>Research information</strong><p>Detailed information is being prepared. Please contact ITHS for current records and documentation.</p></div></aside></div>
+    <section className={`${styles.container} ${styles.directory}`} aria-labelledby="research-directory-title">
+      <header className={styles.directoryHeading}><p className={styles.eyebrow}>PhD at ITHS</p><h2 id="research-directory-title">PhD at ITHS</h2><p className={styles.intro}>PhD admission includes an entrance test and an interview. In Clinical Embryology &amp; ART, admission is through an entrance test, an interview and a research proposal. Each department page gives who can apply.</p><Link className={styles.contactButton} href="/programmes/doctoral/">See the PhD courses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></header>
     </section>
-    <section className={styles.subjects} aria-labelledby="research-subjects-title"><div className="container"><p className={styles.eyebrow}>Academic disciplines</p><h2 id="research-subjects-title">Explore the science.</h2><p>Learn more about our specialist health science departments.</p><div className={styles.subjectGrid}>{departments.map(department => <Link href={department.href} key={department.href}>{department.shortTitle}<span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link>)}</div></div></section>
+    <section className={styles.subjects} aria-labelledby="research-subjects-title"><div className="container"><p className={styles.eyebrow}>PhD departments</p><h2 id="research-subjects-title">Explore the six departments</h2><div className={styles.subjectGrid}>{departments.map(department => <Link href={department.href} key={department.href}>{department.shortTitle}<span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link>)}</div></div></section>
+    <section className={`container ${styles.topicSection} ${styles.overviewContact}`}><p>Questions about PhD admission? Call or WhatsApp +91 76966 14978.</p><Link className={styles.contactButton} href="/contact/">Contact ITHS <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></section>
   </main>;
 }
-
 export function ResearchRecordPage({ href }: { href: string }) {
   if (Object.hasOwn(researchTopics, href)) return <ResearchTopicPage href={href} />;
   const section = researchSections.find(section => section.href === href)!;

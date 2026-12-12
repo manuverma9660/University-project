@@ -28,24 +28,26 @@ const departmentKeysByTitle: Record<string, DepartmentKey> = {
 const learningPillars: { icon: SiteIconName; title: string; text: string }[] = [
   {
     icon: "microscope",
-    title: "Bench-First Laboratory Training",
-    text: "Students work directly with microscopes, laminar airflow workstations, sample preparation, and molecular diagnostics rather than relying only on classroom slides.",
+    title: "Laboratory learning",
+    text: "Practical work at the laboratory bench, alongside classroom study.",
   },
   {
     icon: "dna",
-    title: "Clinical & Research Exposure",
-    text: "Department curricula connect foundational science with real clinical protocols, reproductive labs, personalised nutrition analysis, and translational healthcare teams.",
+    title: "Degree from a partner university",
+    text: "ITHS teaches in collaboration with partner universities at Mohali, Hoshiarpur, Shimla Hills and Bhopal; the university at your campus awards the degree or diploma.",
   },
   {
     icon: "university",
-    title: "UGC-Recognised University Degrees",
-    text: "Academic teaching at ITHS runs in collaboration with chartered partner universities across Mohali, Hoshiarpur, Shimla Hills, and Bhopal.",
+    title: "Counsellor support",
+    text: "An admissions counsellor helps you with courses, eligibility and campus choice.",
   },
 ];
 
 export function AcademicsPage() {
+  const departmentList = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Departments and courses at ITHS", url: "https://ithsedu.in/academics/", mainEntity: { "@type": "ItemList", itemListElement: departments.map((department, index) => ({ "@type": "ListItem", position: index + 1, name: department.shortTitle, url: `https://ithsedu.in${department.href}` })) } };
   return (
     <main id="main-content" className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(departmentList).replace(/</g, "\\u003c") }} />
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
@@ -56,27 +58,26 @@ export function AcademicsPage() {
 
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
-              <p className={styles.eyebrow}>ITHS Academics · 2027-28</p>
+              <p className={styles.eyebrow}>ITHS academics · 2027-28</p>
               <h1>
-                Specialist Health Science <span>Departments</span>
+                Departments and courses at ITHS
               </h1>
               <p className={styles.heroIntro}>
-                Explore six focused academic departments combining classroom instruction, active
-                laboratory training, clinical exposure, and UGC-recognised degree pathways.
+                ITHS has six departments and teaches courses from B.Sc to PhD, with laboratory learning alongside classroom study. The partner university at your campus awards your degree or diploma.
               </p>
 
               <div className={styles.heroStats}>
                 <div className={styles.heroStat}>
                   <strong>6</strong>
-                  <span>Specialist departments</span>
+                  <span>departments</span>
                 </div>
                 <div className={styles.heroStat}>
-                  <strong>UG · PG · PhD</strong>
-                  <span>Degree pathways</span>
+                  <strong>B.Sc to PhD</strong>
+                  <span>study levels</span>
                 </div>
                 <div className={styles.heroStat}>
                   <strong>4</strong>
-                  <span>Partner campuses</span>
+                  <span>campuses</span>
                 </div>
               </div>
 
@@ -84,7 +85,7 @@ export function AcademicsPage() {
                 <a className={styles.primaryBtn} href="#departments-grid">
                   Explore departments <SiteIcon name="arrowDown" />
                 </a>
-                <Link className={styles.ghostBtn} href="/programs/">
+                <Link className={styles.ghostBtn} href="/programmes/">
                   Browse all courses <SiteIcon name="arrowRight" />
                 </Link>
               </div>
@@ -112,10 +113,6 @@ export function AcademicsPage() {
             <h2 id="departments-heading">
               Explore health science at <span>ITHS</span>
             </h2>
-            <p>
-              Browse our six departments and their study pathways. Specific campus availability and
-              admission dates can be confirmed directly with the admissions team.
-            </p>
           </header>
 
           <div className={styles.deptGrid}>
@@ -151,6 +148,7 @@ export function AcademicsPage() {
               );
             })}
           </div>
+          <p className={styles.departmentNote}>Not every level runs at every campus. Each department page shows which levels run where.</p>
         </div>
       </section>
 
@@ -158,17 +156,14 @@ export function AcademicsPage() {
         <div className={styles.container}>
           <header className={styles.sectionHead}>
             <p className={styles.eyebrow}>Study Pathways</p>
-            <h2 id="pathways-heading">
-              Browse by <span>qualification level</span>
-            </h2>
+            <h2 id="pathways-heading">Browse by level</h2>
             <p>
-              Whether you are starting after Class 12 or advancing through postgraduate, diploma, or
-              doctoral research, choose the pathway that fits your stage.
+              Browse the four study levels at ITHS.
             </p>
           </header>
 
           <div className={styles.pathwayGrid}>
-            {programmeCategories.map((category) => (
+            {programmeCategories.filter(category => ["/programmes/undergraduate/", "/programmes/postgraduate/", "/programmes/pg-diploma/", "/programmes/doctoral/"].includes(category.href)).map((category) => (
               <Link className={styles.pathwayCard} href={category.href} key={category.href}>
                 <span className={styles.pathwayIcon} aria-hidden="true">
                   <SiteIcon name={pathwayIcons[category.href] ?? "book"} />
@@ -192,14 +187,10 @@ export function AcademicsPage() {
       <section className={styles.section} aria-labelledby="pillars-heading">
         <div className={styles.container}>
           <header className={styles.sectionHead}>
-            <p className={styles.eyebrow}>Academic Approach</p>
+            <p className={styles.eyebrow}>How you learn</p>
             <h2 id="pillars-heading">
               How you learn at <span>ITHS</span>
             </h2>
-            <p>
-              Applied health science education built around laboratory skill, clinical context, and
-              recognised university credentials.
-            </p>
           </header>
 
           <div className={styles.pillarsGrid}>
@@ -216,19 +207,19 @@ export function AcademicsPage() {
 
           <div className={styles.pillarLinks}>
             <Link className={styles.textLink} href="/about/labs/">
-              Explore teaching laboratories
+              Explore the labs
               <span aria-hidden="true">
                 <SiteIcon name="arrowRight" />
               </span>
             </Link>
             <Link className={styles.textLink} href="/campuses/">
-              Compare our 6 campuses
+              Compare our 4 campuses
               <span aria-hidden="true">
                 <SiteIcon name="arrowRight" />
               </span>
             </Link>
-            <Link className={styles.textLink} href="/admissions/">
-              Admissions &amp; eligibility guide
+            <Link className={styles.textLink} href="/admissions/eligibility/">
+              Admissions and eligibility
               <span aria-hidden="true">
                 <SiteIcon name="arrowRight" />
               </span>
@@ -242,10 +233,9 @@ export function AcademicsPage() {
           <div className={styles.ctaGrid}>
             <div>
               <p className={styles.eyebrow}>Admissions · 2027-28</p>
-              <h2>Need help choosing the right department?</h2>
+              <h2>Need help choosing a department?</h2>
               <p>
-                Speak with the ITHS admissions team to confirm eligibility, campus availability,
-                scholarships through ITHS-SET, and upcoming deadlines.
+                An admissions counsellor can tell you about eligibility, campuses and ITHS-SET scholarships. Call or WhatsApp +91 76966 14978.
               </p>
             </div>
             <div className={styles.ctaActions}>
@@ -257,9 +247,6 @@ export function AcademicsPage() {
                   Apply online <SiteIcon name="arrowUpRight" />
                 </Link>
               </div>
-              <a className={styles.ctaPhone} href="tel:+917696614978">
-                <SiteIcon name="phone" /> Admissions Helpline: +91 76966 14978
-              </a>
             </div>
           </div>
         </div>

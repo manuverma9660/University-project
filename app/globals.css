@@ -2143,6 +2143,10 @@ h2 em {
   padding-block: 52px;
 }
 
+.content-page-partners > .page-banner {
+  display: none;
+}
+
 .page-content-layout.page-content-partners {
   display: block;
   width: min(1480px, calc(100% - var(--page-gutter) * 2));

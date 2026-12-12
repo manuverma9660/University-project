@@ -1,43 +1,61 @@
 import { SiteIcon } from "@/components/site-icon";
 import Image from "next/image";
 import Link from "next/link";
-import { departments, programmeCategories } from "@/lib/site-content";
-import { courseCatalogue, getProgrammeHref } from "@/lib/course-catalogue";
+import { departments } from "@/lib/site-content";
+import { courseCatalogue } from "@/lib/course-catalogue";
 import styles from "./programme-directory-page.module.css";
 
-const categoryImages: Record<string, { image: string; alt: string; intro: string }> = {
-  "/programmes/": { image: "/images/programmes-directory-hero.png", alt: "Biomedical science laboratory with DNA and microscope", intro: "Explore study routes across specialist health science subjects, from undergraduate learning to postgraduate and research pathways." },
-  "/programmes/undergraduate/": { image: "/images/undergraduate-programmes-hero.png", alt: "Undergraduate health science students learning in a biomedical laboratory", intro: "Start after Class 12 with a health science or engineering route. Check the subject requirements for each programme." },
-  "/programmes/postgraduate/": { image: "/images/postgraduate-programmes-hero.png", alt: "Biomedical research with DNA and microscope imagery", intro: "Build on a relevant undergraduate qualification with specialist postgraduate study in health science." },
-  "/programmes/diploma/": { image: "/stem-cell.webp", alt: "Stem cell and regenerative medicine laboratory work", intro: "Explore listed diploma pathways and ask admissions about the current course, duration and entry requirements." },
-  "/programmes/doctoral/": { image: "/images/about-iths-biomedical.webp", alt: "Biomedical research for doctoral study", intro: "Explore doctoral study areas and discuss research topics, supervision and current admission requirements with ITHS." },
-  "/programmes/certificate/": { image: "/nutrigenetics.webp", alt: "Nutrigenetics and personalised nutrition", intro: "Ask ITHS about current certificate options, subject areas, duration and upcoming availability." },
-  "/programmes/pg-diploma/": { image: "/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp", alt: "Students gaining practical laboratory exposure", intro: "Review postgraduate diploma options listed by ITHS and confirm current availability with admissions." },
-  "/programmes/fellowship/": { image: "/iths-learning-01.webp", alt: "Collaborative health science learning", intro: "Contact ITHS to ask about current fellowship opportunities, eligibility and application timelines." },
-  "/programmes/training/": { image: "/images/notices/New-Batch-at-ITHS-2026.webp", alt: "ITHS students taking part in academic induction", intro: "Ask about practical training options, intended participants, schedules and current registration details." },
+const pathPages = [
+  { href: "/programmes/undergraduate/", title: "Undergraduate (B.Sc)", image: "/images/undergraduate-programmes-hero.png" },
+  { href: "/programmes/postgraduate/", title: "Postgraduate (M.Sc)", image: "/images/postgraduate-programmes-hero.png" },
+  { href: "/programmes/pg-diploma/", title: "PG Diploma", image: "/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" },
+  { href: "/programmes/doctoral/", title: "Doctoral (PhD)", image: "/images/about-iths-biomedical.webp" },
+];
+
+const pathwayContent: Record<string, { title: string; meta: string; intro: string; departments: string[] }> = {
+  "/programmes/undergraduate/": {
+    title: "B.Sc courses (undergraduate)", meta: "B.Sc Courses at ITHS: Five Departments",
+    intro: "After Class 12 with Physics, Chemistry and Biology (PCB), you can study a B.Sc in five ITHS departments. The B.Sc takes 3 years, or 4 years for B.Sc (Hons with Research). There is no entrance test for admission.",
+    departments: ["Clinical Embryology & ART", "Cancer Biology", "Stem Cell & Regenerative Medicine", "Nutrigenetics & Personalized Nutrition", "Molecular Medicine"],
+  },
+  "/programmes/postgraduate/": {
+    title: "M.Sc courses (postgraduate)", meta: "M.Sc Courses at ITHS: Six Departments",
+    intro: "After a related bachelor's degree, you can study an M.Sc in any of the six ITHS departments. The M.Sc takes 2 years, and there is no entrance test for admission.",
+    departments: departments.map(item => item.shortTitle),
+  },
+  "/programmes/doctoral/": {
+    title: "PhD courses (doctoral)", meta: "PhD Courses at ITHS: Six Departments",
+    intro: "After a master's degree, you can apply for a PhD in any of the six ITHS departments at Mohali, where Rayat Bahra University awards the degree. The PhD in Clinical Embryology & ART also runs at Bhopal. Admission includes an entrance test and an interview.",
+    departments: departments.map(item => item.shortTitle),
+  },
 };
 
-export function ProgrammeDirectoryPage({ href }: { href: string }) {
-  const category = programmeCategories.find(item => item.href === href);
-  const isUndergraduateLanding = href === "/programmes/undergraduate/";
-  const isPostgraduateLanding = href === "/programmes/postgraduate/";
-  const isFellowshipLanding = href === "/programmes/fellowship/";
-  const isCertificateLanding = href === "/programmes/certificate/";
-  const isTrainingLanding = href === "/programmes/training/";
-  const hasAvailabilityVisual = isFellowshipLanding || isCertificateLanding || isTrainingLanding;
-  const visual = categoryImages[href] ?? categoryImages["/programmes/"];
-  const heading = category?.title ?? "Programmes at ITHS";
-  const offerings = category ? departments.flatMap(department => {
-    const matched = department.programmes.filter(programme => category.levels.some(level => programme.startsWith(level)));
-    return matched.length ? [{ department, matched }] : [];
-  }) : [];
+const diplomaCards = [
+  { title: "PG Diploma in Clinical Embryology & ART", text: "At Mohali, for B.Sc, MBBS, BDS, BAMS or BHMS graduates with 50% marks. At Bhopal, ask an admissions counsellor.", href: "/academics/clinical-embryology-art/", image: "/images/departments/clinical-embryology-lab-sharp.webp" },
+  { title: "PG Diploma in Nutrigenetics & Dietetics", text: "For graduates in Nutrition & Dietetics, Food Science, Home Science, Biotechnology, Biochemistry, Microbiology, Genetics, Life Sciences, Biomedical Sciences, Nursing or an allied health science.", href: "/academics/nutrigenetics-personalised-nutrition/", image: "/nutrigenetics.webp" },
+];
 
-  return <main id="main-content" className={`${styles.page} ${!category ? styles.directoryLanding : ""} ${isUndergraduateLanding ? styles.undergraduateLanding : ""} ${isPostgraduateLanding ? styles.postgraduateLanding : ""} ${isFellowshipLanding ? styles.fellowshipLanding : ""} ${isCertificateLanding ? styles.certificateLanding : ""} ${isTrainingLanding ? styles.trainingLanding : ""}`}>
-    <section className={styles.hero}><Image src={visual.image} alt={visual.alt} fill priority sizes="100vw" unoptimized /><div className={styles.shade} /><div className={styles.heroContent}><p className={styles.eyebrow}>{category ? "Study pathway" : "Courses & study pathways"}</p><h1>{heading}</h1><p>{visual.intro}</p><div className={styles.actions}><Link href="#pathways">Explore pathways <span aria-hidden="true"><SiteIcon name="arrowDown" /></span></Link><Link href="/enquire/">Ask admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div></section>
-    <section id="pathways" className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>{category ? "Find a programme" : "Choose your direction"}</p><h2>{category ? `Explore ${heading.toLowerCase()} options` : "Browse study pathways"}</h2><p>Programme duration, eligibility, campus and awarding university can differ. Confirm current details with ITHS admissions before applying.</p></header>
-      {!category ? <div className={styles.categoryGrid}>{programmeCategories.map((item,index)=>{const image=categoryImages[item.href];return <article className={styles.categoryCard} key={item.href}><Link href={item.href} className={styles.cardImage}><Image src={image.image} alt={image.alt} fill sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,25vw" /></Link><div><span className={styles.number}>PATHWAY 0{index+1}</span><h3><Link href={item.href}>{item.title}</Link></h3><p>{image.intro}</p><Link className={styles.cardLink} href={item.href}>Explore pathway <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>;})}</div>
-      : offerings.length ? <div className={styles.courseGrid}>{offerings.map(({department,matched})=>{const course=courseCatalogue.find(item=>item.departmentHref===department.href);const destination=getProgrammeHref(department.href,matched.length===1?matched[0]:"");return <article className={styles.courseCard} key={department.href}><Link href={destination} className={styles.cardImage}><Image src={course?.image ?? "/images/about-iths-biomedical.webp"} alt={`${department.shortTitle} study`} fill sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,33vw" /></Link><div><span className={styles.number}>{matched.join(" · ")}</span><h3><Link href={destination}>{department.shortTitle}</Link></h3><p>{department.description}</p><div className={styles.tags}>{matched.map(level=><span key={level}>{level}</span>)}</div><Link className={styles.cardLink} href={destination}>View course <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>;})}</div>
-      : <div className={styles.emptyPathway}><div><p className={styles.eyebrow}>Availability enquiry</p><h3>Ask about current {heading.toLowerCase()} options.</h3><p>ITHS has not published a confirmed list for this pathway here. Contact admissions for current offerings, eligibility, duration and upcoming dates.</p><Link className={styles.cardLink} href="/enquire/">Ask admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div><div className={hasAvailabilityVisual ? styles.availabilityVisual : undefined} aria-hidden={!isTrainingLanding}>{hasAvailabilityVisual && <Image src={isTrainingLanding ? "/iths-learning-01.webp" : "/images/fellowship-programmes-visual-v2.png"} alt={isTrainingLanding ? "Hands-on laboratory training session at ITHS" : ""} fill sizes="(max-width:680px) 100vw, 40vw" unoptimized />}</div></div>}
+export function ProgrammeDirectoryPage({ href }: { href: string }) {
+  const content = pathwayContent[href];
+  const isDiploma = href === "/programmes/pg-diploma/";
+  const isKnownPath = Boolean(content || isDiploma);
+  const displayedDepartments = content?.departments.map(name => departments.find(item => item.shortTitle === name)).filter((item): item is (typeof departments)[number] => Boolean(item)) ?? [];
+  const visibleDepartmentItems = isDiploma ? diplomaCards.map(card => ({ name: card.title, href: card.href })) : displayedDepartments.map(item => ({ name: item.shortTitle, href: item.href }));
+  const heroTitle = content?.title ?? (isDiploma ? "PG Diploma courses" : "Courses and study pathways at ITHS");
+  const heroIntro = content?.intro ?? (isDiploma ? "ITHS teaches two PG Diplomas: Clinical Embryology & ART, at Mohali and Bhopal, which takes 1 year; and Nutrigenetics & Dietetics, at Mohali. Both follow a related bachelor's degree. The partner university at your campus awards the diploma." : "Explore the four study levels at ITHS.");
+  const departmentList = { "@context": "https://schema.org", "@type": "CollectionPage", name: heroTitle, url: `https://ithsedu.in${href}`, mainEntity: { "@type": "ItemList", itemListElement: visibleDepartmentItems.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: `https://ithsedu.in${item.href}` })) } };
+
+  return <main id="main-content" className={styles.page}>
+    {isKnownPath && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(departmentList).replace(/</g, "\\u003c") }} />}
+    <section className={styles.hero}><Image src={isDiploma ? "/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" : pathPages.find(item => item.href === href)?.image ?? "/images/programmes-directory-hero.png"} alt="" fill priority sizes="100vw" /><div className={styles.shade} /><div className={styles.heroContent}><p className={styles.eyebrow}>{isKnownPath ? "Study pathway" : "ITHS academics · 2027-28"}</p><h1>{heroTitle}</h1><p>{heroIntro}</p><div className={styles.actions}><Link href="#pathways">Explore courses <span aria-hidden="true"><SiteIcon name="arrowDown" /></span></Link><Link href="/enquire/">Ask admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div></section>
+    <section id="pathways" className={styles.section}><div className={styles.container}>
+      <header className={styles.sectionHead}><p className={styles.eyebrow}>{isKnownPath ? "Courses" : "Study levels"}</p><h2>{isKnownPath ? `Courses in ${isDiploma ? "PG Diploma" : heroTitle.split(" ")[0]}` : "Browse by level"}</h2>{!isKnownPath && <p>Select a study level to view its courses.</p>}</header>
+      {!isKnownPath ? <div className={styles.categoryGrid}>{pathPages.map((item, index) => <article className={styles.categoryCard} key={item.href}><Link href={item.href} className={styles.cardImage}><Image src={item.image} alt="" fill sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,25vw" /></Link><div><span className={styles.number}>LEVEL 0{index + 1}</span><h3><Link href={item.href}>{item.title}</Link></h3><Link className={styles.cardLink} href={item.href}>View pathway <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>)}</div>
+      : isDiploma ? <div className={styles.courseGrid}>{diplomaCards.map(card => <article className={styles.courseCard} key={card.title}><Link href={card.href} className={styles.cardImage}><Image src={card.image} alt="" fill sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,33vw" /></Link><div><h3><Link href={card.href}>{card.title}</Link></h3><p>{card.text}</p><Link className={styles.cardLink} href={card.href}>View department <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>)}</div>
+      : <div className={styles.courseGrid}>{displayedDepartments.map(department => { const image = courseCatalogue.find(course => course.departmentHref === department.href)?.image ?? "/images/about-iths-biomedical.webp"; return <article className={styles.courseCard} key={department.href}><Link href={department.href} className={styles.cardImage}><Image src={image} alt="" fill sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,33vw" /></Link><div><h3><Link href={department.href}>{department.shortTitle}</Link></h3><p>{department.description}</p><Link className={styles.cardLink} href={department.href}>View department <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>; })}</div>}
+      {isKnownPath && <p className={styles.sectionNote}>Each department page gives the campuses, who can apply and the university that awards the degree.</p>}
+      {href === "/programmes/undergraduate/" && <p className={styles.sectionNote}>Neuroscience starts at M.Sc level.</p>}
+      {href === "/programmes/doctoral/" && <p className={styles.sectionNote}>For the length of a PhD, ask an admissions counsellor.</p>}
     </div></section>
   </main>;
 }

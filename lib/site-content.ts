@@ -2,20 +2,16 @@ export const departments = [
   { title: "Department of Clinical Embryology & ART", shortTitle: "Clinical Embryology & ART", href: "/academics/clinical-embryology-art/", programmes: ["B.Sc", "M.Sc", "PG Diploma", "PhD"], description: "The laboratory side of fertility treatment: eggs, sperm and embryos, from culture to freezing." },
   { title: "Department of Cancer Biology", shortTitle: "Cancer Biology", href: "/academics/cancer-biology/", programmes: ["B.Sc", "M.Sc", "PhD"], description: "How cancer starts, grows and spreads, studied in cells and genes at the laboratory bench." },
   { title: "Department of Stem Cell & Regenerative Medicine", shortTitle: "Stem Cell & Regenerative Medicine", href: "/academics/stem-cell-regenerative-medicine/", programmes: ["B.Sc", "M.Sc", "PhD"], description: "The cells the body uses to build and repair itself, taught as a research science." },
-  { title: "Department of Nutrigenetics & Personalized Nutrition", shortTitle: "Nutrigenetics & Personalized Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", programmes: ["B.Sc", "M.Sc", "PG Diploma", "PhD"], description: "How small differences in our genes change the way our bodies use food." },
+  { title: "Department of Nutrigenetics & Personalized Nutrition", shortTitle: "Nutrigenetics & Personalized Nutrition", href: "/academics/nutrigenetics-personalised-nutrition/", programmes: ["B.Sc", "M.Sc", "PG Diploma", "PhD"], description: "How differences in our genes can affect the way our bodies use food." },
   { title: "Department of Molecular Medicine", shortTitle: "Molecular Medicine", href: "/academics/molecular-medicine/", programmes: ["B.Sc", "M.Sc", "PhD"], description: "Disease at the level of genes, proteins and cells, and how laboratories study it." },
   { title: "Department of Neuroscience", shortTitle: "Neuroscience", href: "/academics/neuroscience/", programmes: ["M.Sc", "PhD"], description: "The brain and nerves, from single nerve cells to memory and behaviour." },
 ];
 
 export const programmeCategories = [
-  { title: "Undergraduate", href: "/programmes/undergraduate/", levels: ["B.Sc", "B.Tech"] },
-  { title: "Postgraduate", href: "/programmes/postgraduate/", levels: ["M.Sc"] },
-  { title: "Diploma", href: "/programmes/diploma/", levels: ["PG Diploma"] },
-  { title: "Doctoral (PhD)", href: "/programmes/doctoral/", levels: ["PhD"] },
-  { title: "Certificate Programmes", href: "/programmes/certificate/", levels: [] },
+  { title: "Undergraduate (B.Sc)", href: "/programmes/undergraduate/", levels: ["B.Sc"] },
+  { title: "Postgraduate (M.Sc)", href: "/programmes/postgraduate/", levels: ["M.Sc"] },
   { title: "PG Diploma", href: "/programmes/pg-diploma/", levels: ["PG Diploma"] },
-  { title: "Fellowship Programmes", href: "/programmes/fellowship/", levels: [] },
-  { title: "Training Programmes", href: "/programmes/training/", levels: [] },
+  { title: "Doctoral (PhD)", href: "/programmes/doctoral/", levels: ["PhD"] },
 ];
 
 export const leadership = [
@@ -26,18 +22,18 @@ export const leadership = [
     image: "/home/founder.png",
     href: "/about/founder-message/",
     credentials: [] as string[],
-    description: "",
-    quote: "",
+    description: "Brings a focus on genetics, nutrition and personalized health to the ITHS community.",
+    message: "We want every student who dreams of a career in healthcare to have the chance to grow in it. Fields like cancer biology, embryology and stem cell science are shaping the future of medicine, and India needs well-trained young scientists to lead them. That is why we offer scholarships of up to ₹1 Lakh through ITHS-SET: so that talent, and not financial limits, decides who gets to learn.",
   },
   {
     name: "Prof. Pulakes Purkait",
-    title: "Director",
-    badge: "Director",
+    title: "Co-Founder",
+    badge: "Co-Founder & Director",
     image: "/home/director.webp",
     href: "/about/director-message/",
     credentials: [] as string[],
-    description: "",
-    quote: "",
+    description: "Connects specialist health science education with practical laboratory learning.",
+    message: "Our aim is to help students move from classroom learning to real laboratory practice. We hope you will work hard, stay curious and use this opportunity to build a meaningful career. We are proud to support deserving students with scholarships of up to ₹1 Lakh through ITHS-SET, and our team will stand by you at every step of your journey with ITHS.",
   },
 ];
 

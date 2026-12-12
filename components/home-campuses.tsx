@@ -30,7 +30,7 @@ function getPathwaySummary(detail: (typeof campusDetails)[CampusKey]) {
 export function HomeCampuses() {
   return (
     <div className={styles.grid}>
-      {campuses.map((campus, index) => {
+      {campuses.filter(campus => campus.href !== "/campuses/vaishali/" && campus.href !== "/campuses/hazaribagh/").map((campus, index) => {
         const title = campus.title.replace(/\s*\([^)]*\)/g, "");
         const stateName = getStateName(campus.location);
         const indexLabel = String(index + 1).padStart(2, "0");

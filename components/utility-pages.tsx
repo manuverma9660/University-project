@@ -1,37 +1,24 @@
 import { SiteIcon } from "@/components/site-icon";
-import { FaqAccordion } from "@/components/faq-accordion";
 import Image from "next/image";
 import Link from "next/link";
 import articles from "@/lib/news-articles.json";
 import styles from "./utility-pages.module.css";
 
-const campusGallery = [
-  ["/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp", "Students gaining hands-on laboratory exposure", "Learning in the lab"],
-  ["/images/notices/New-Batch-at-ITHS-2026.webp", "New students meeting the ITHS community", "A warm campus welcome"],
-  ["/images/notices/Teachers-day-Celebration-3-1024x771.webp", "Students celebrating Teachers’ Day at ITHS", "Celebrations together"],
-  ["/home/nutrition-event.webp", "Students and faculty at a nutrition event", "Ideas, shared"],
-];
-
 export function CampusLifePage() {
   return <main id="main-content" className={`${styles.page} ${styles.campusPage}`}>
-    <PageHero className={styles.campusHero} label="Learning · Community · Discovery" title="Life at ITHS" description="Some of the best learning happens beyond a lecture. Step into the labs, meet the community and see the moments that make campus life memorable." image="/images/notices/New-Batch-at-ITHS-2026.webp" imagePosition="center 42%" />
+    <PageHero className={styles.campusHero} label="Learning · Community · Campus life" title="Life at ITHS" description="At ITHS, much of the learning happens at the laboratory bench. Outside class, campus life depends on the campus: Mohali, Hoshiarpur and Shimla Hills have hostels, a library and a cafeteria, and Mohali and Hoshiarpur also have indoor and outdoor sports." image="/images/notices/New-Batch-at-ITHS-2026.webp" imagePosition="center 42%" />
     <section className={`${styles.container} ${styles.campusSection}`} aria-labelledby="campus-intro-title">
-      <div className={styles.campusIntro}>
-        <div className={styles.campusIntroCopy}><p className={styles.eyebrow}>A glimpse of campus</p><h2 id="campus-intro-title">Learn together.<br/><span>Grow together.</span></h2><p>At ITHS, practical learning and a close-knit student community come together. From time in the laboratory to shared celebrations, each experience adds something to the journey.</p><Link className={styles.button} href="/campuses/">Explore our campuses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
-        <div className={styles.campusFeature}><Image src="/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" alt="Students taking part in a laboratory exposure session" fill priority sizes="(max-width: 760px) 100vw, 52vw" /><span>Curiosity in action</span></div>
-      </div>
+      <div className={styles.campusIntro}><div className={styles.campusIntroCopy}><p className={styles.eyebrow}>Campus life</p><h2 id="campus-intro-title">Learn together</h2></div></div>
       <div className={styles.campusPillars} aria-label="Campus life highlights">
-        <article><span>01 / LEARN</span><h3>Make it hands-on</h3><p>Explore practical learning and get closer to the tools and techniques used in health sciences.</p></article>
-        <article><span>02 / CONNECT</span><h3>Find your people</h3><p>Meet classmates and faculty, share ideas and build connections along the way.</p></article>
-        <article><span>03 / CELEBRATE</span><h3>Mark the moments</h3><p>Take part in campus gatherings that bring the ITHS community together.</p></article>
+        <article><span>01 / LEARN</span><h3>Learn</h3><p>Laboratory learning alongside classroom study.</p></article>
+        <article><span>02 / LIVE</span><h3>Live</h3><p>Separate hostels for boys and girls at Mohali, Hoshiarpur and Shimla Hills, with mess, security and Wi-Fi. Bhopal has a partner hostel outside the campus.</p></article>
+        <article><span>03 / PLAY</span><h3>Play</h3><p>Indoor and outdoor sports at Mohali and Hoshiarpur, and a cafeteria at Mohali, Hoshiarpur and Shimla Hills.</p></article>
       </div>
-      <div className={styles.campusGalleryHead}><div><p className={styles.eyebrow}>The ITHS experience</p><h2>Moments that stay with you.</h2></div><Link className={styles.inlineLink} href="/events/">See campus events <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
-      <div className={styles.gallery}>{campusGallery.map(([src,alt,title],index)=><figure key={src} className={index === 0 ? styles.galleryFeature : undefined}><div><Image src={src} alt={alt} fill sizes={index === 0 ? "(max-width: 760px) 100vw, 55vw" : "(max-width: 760px) 100vw, 30vw"} /></div><figcaption>{title}</figcaption></figure>)}</div>
-      <div className={styles.help}><div><p className={styles.eyebrow}>Your next chapter starts here</p><h2>Come see where learning happens.</h2><p>Explore our campuses and find out which programmes are available at each location.</p></div><Link className={styles.button} href="/contact/">Talk to admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      <div className={styles.campusExplore}><Link className={styles.button} href="/campuses/">Explore our campuses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      <div className={styles.help}><div><p className={styles.eyebrow}>Campus visits</p><h2>Come and see a campus</h2><p>Call the campus before you visit. Each campus page gives its address and phone number.</p></div><Link className={styles.button} href="/contact/">Talk to admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
     </section>
   </main>;
 }
-
 export function WellnessStudioPage() {
   return <main id="main-content" className={styles.page}>
     <section className={styles.wellnessHero}>
@@ -61,33 +48,53 @@ export function WellnessStudioPage() {
 }
 
 const questions: [string, string][] = [
-  ["Which courses can I study at ITHS?", "Explore Clinical Embryology & ART, Cancer Biology, Nutrigenetics & Personalised Nutrition, Stem Cell & Regenerative Medicine, Molecular Medicine, Neuroscience and B.Tech Stem Cell & Tissue Engineering. Study levels differ by course."],
-  ["How do I check my eligibility?", "Open the relevant course page to review its listed entry requirements. Contact admissions with your qualification, subjects and marks to confirm eligibility for your chosen intake."],
-  ["Which university awards the qualification?", "ITHS programmes are delivered in collaboration with partner universities. Confirm the awarding university for your specific course and campus with admissions."],
-  ["Where are the campuses?", "Explore campus information for Chandigarh (Mohali), Hoshiarpur, Shimla Hills and Bhopal. Course availability differs by location."],
-  ["How can I get the current fee details?", "Ask admissions for the fee structure for your programme and campus, including any additional charges, accommodation costs and payment terms."],
-  ["What is ITHS-SET?", "ITHS-SET is a scholarship test for applicants. Check the scholarship page or contact admissions for current dates, eligibility and award conditions."],
-  ["Is hostel accommodation available?", "Accommodation arrangements depend on the partner campus. Ask about current availability, facilities and fees before making your plans."],
-  ["How do I apply or enquire?", "Use the Enquire or Apply links on this website, or contact the admissions team directly for guidance on your course and the required documents."],
+  ["What is ITHS?", "The Institute of Translational Health Science (ITHS) is an institute that teaches courses from B.Sc to PhD, in six departments, in collaboration with partner universities. It has taught since 2023. The partner university at each campus awards the degree or diploma."],
+  ["Is ITHS a university?", "No. ITHS is an institute. Degrees and diplomas are awarded by the partner university of each campus: Rayat Bahra University at Mohali, Rayat Bahra Professional University at Hoshiarpur, Bahra University at Shimla Hills and Scope Global Skills University at Bhopal."],
+  ["Which universities does ITHS work with?", "ITHS works with six universities: Rayat Bahra University (Mohali), Rayat Bahra Professional University (Hoshiarpur), Bahra University (Waknaghat), Scope Global Skills University (Bhopal), Dr. C.V. Raman University (Vaishali, Bihar) and AISECT University (Hazaribagh, Jharkhand). With the last two, the course is Clinical Embryology; levels and session are not announced yet."],
+  ["Which courses can I study at ITHS?", "ITHS teaches B.Sc, M.Sc, PG Diploma and PhD courses in Clinical Embryology & ART, Cancer Biology, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition, Molecular Medicine and Neuroscience. Not every level runs at every campus; each department page shows which levels run where."],
+  ["Where are the campuses, and what does each teach?", "ITHS teaches at Mohali and Hoshiarpur (Punjab), Shimla Hills (Waknaghat, Himachal Pradesh) and Bhopal (Madhya Pradesh). Mohali teaches all six departments. Hoshiarpur and Bhopal teach Clinical Embryology & ART. Shimla Hills teaches Clinical Embryology at B.Sc and M.Sc level, and Stem Cell & Regenerative Medicine and Nutrigenetics & Personalized Nutrition at B.Sc level."],
+  ["How long are the courses?", "The B.Sc takes 3 years, or 4 years for B.Sc (Hons with Research). The M.Sc takes 2 years and the PG Diploma in Clinical Embryology & ART 1 year. For the PhD, ask an admissions counsellor."],
+  ["Who can apply for a B.Sc?", "Students who have passed Class 12 with Physics, Chemistry and Biology (PCB). At Mohali, Clinical Embryology & ART, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition and Cancer Biology ask for 50% marks; for Molecular Medicine, minimum marks follow the university's rules. For other campuses, an admissions counsellor confirms the marks."],
+  ["Is there an entrance test for admission?", "No. There is no entrance test for admission to the B.Sc, M.Sc and PG Diploma. The only test is ITHS-SET, which is for scholarships, and admission does not depend on it. PhD admission includes an entrance test and an interview."],
+  ["How do I apply?", "Applying takes five steps: send an enquiry, apply online, talk to an admissions counsellor, get your documents verified, and confirm your seat. Keep your mark sheets, ID proof and a photograph ready."],
+  ["When do admissions open?", "Admissions are for the 2027-28 session. The dates for applications and the start of classes are not announced yet. The last date to apply for ITHS-SET is May 2027."],
+  ["What is ITHS-SET?", "ITHS-SET is an optional scholarship test run by ITHS, and anyone can take it. It is free and online, with 50 questions in 30 minutes. Scholarships go up to ₹1 Lakh, and the amount depends on your score. Admission does not depend on ITHS-SET."],
+  ["What are the fees?", "Fee details come from an admissions counsellor, for your course and campus. Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm."],
+  ["Is there a hostel?", "Yes. Mohali, Hoshiarpur and Shimla Hills have separate hostels for boys and girls, with mess, security and Wi-Fi; at Shimla Hills you can also come as a day scholar. Bhopal has a partner hostel outside the campus, with security and Wi-Fi."],
+  ["How do I contact ITHS?", "Call or WhatsApp the admission helpline on +91 76966 14978, Monday to Saturday, 9 am to 6 pm. Each campus page gives that campus's address and phone number."],
+];
+
+const faqGroups = [
+  { title: "About ITHS", items: questions.slice(0, 3) },
+  { title: "Courses", items: questions.slice(3, 6) },
+  { title: "Admissions", items: questions.slice(6, 10) },
+  { title: "Scholarships and fees", items: questions.slice(10, 12) },
+  { title: "Campus life", items: questions.slice(12, 14) },
 ];
 
 function PageHero({label,title,description,image,imagePosition,className,primaryAction,secondaryAction}:{label:string;title:string;description:string;image:string;imagePosition?:string;className?:string;primaryAction?:{href:string;label:string};secondaryAction?:{href:string;label:string}}) {
   return <section className={`${styles.hero} ${className ?? ""}`}><Image className={styles.heroImage} src={image} alt="" fill priority sizes="100vw" style={imagePosition ? { objectPosition:imagePosition } : undefined} /><div className={styles.heroShade} /><div className={styles.container}><p className={styles.eyebrow}>{label}</p><h1>{title}</h1><p>{description}</p>{(primaryAction || secondaryAction) && <div className={styles.heroActions}>{primaryAction && <Link className={styles.button} href={primaryAction.href}>{primaryAction.label}<span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}{secondaryAction && <Link className={styles.heroSecondary} href={secondaryAction.href}>{secondaryAction.label}<span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}</div>}</div></section>;
 }
 
+function FaqGroup({ group }: { group: typeof faqGroups[number] }) {
+  const id = `faq-${group.title.toLowerCase().replaceAll(" ", "-")}`;
+  return <section className={styles.faqGroup} aria-labelledby={id}>
+    <h2 id={id}>{group.title}</h2>
+    <div className={styles.faqCards}>{group.items.map(([question, answer]) => <article className={styles.faqCard} key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div>
+  </section>;
+}
+
 export function FaqPage() {
   return <main id="main-content" className={styles.page}>
-    <PageHero className={styles.faqHero} label="Your questions, answered" title="Frequently Asked Questions" description="Useful information about courses, admissions, campuses and your next step at ITHS." image="/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp" imagePosition="center 42%" />
-    <section className={styles.faqSection} aria-label="Admissions questions">
+    <section className={styles.faqIntro}><div className={`${styles.container} ${styles.faqIntroInner}`}><div><p className={styles.eyebrow}>Your questions, answered</p><h1>Frequently asked questions</h1><p>Answers to the questions students and parents ask most about ITHS. For your course and campus, an admissions counsellor can tell you more.</p></div><Link className={styles.button} href="/academics/">Browse courses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></section>
+    <section className={styles.faqSection} aria-label="Frequently asked questions">
       <div className={`${styles.container} ${styles.section}`}>
-      <div className={styles.faqFeature}>
-        <div className={styles.faqImage}><Image src="/images/labs/student-microscopy.jpeg" alt="ITHS students working with a microscope in the teaching laboratory" fill sizes="(max-width: 760px) 100vw, 36vw" /></div>
-        <div><p className={styles.eyebrow}>A good place to start</p><h2>Planning your next step?</h2><p>Explore the answers below, then contact admissions for details about your course and campus.</p><Link className={styles.inlineLink} href="/programmes/">Browse programmes <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      <div className={styles.faqColumns}>
+        <div className={styles.faqColumn}>{[faqGroups[0], faqGroups[2]].map(group => <FaqGroup group={group} key={group.title} />)}</div>
+        <div className={styles.faqColumn}>{[faqGroups[1], faqGroups[3], faqGroups[4]].map(group => <FaqGroup group={group} key={group.title} />)}</div>
       </div>
-      <header className={styles.faqListHeading}><p className={styles.eyebrow}>Quick answers</p><h2>Common questions</h2><p>Choose a question to see the details. For the latest course and campus information, contact admissions.</p></header>
-      <FaqAccordion items={questions} itemClassName={styles.faqItem} questionClassName={styles.faqQuestion} iconClassName={styles.faqToggle} answerClassName={styles.faqAnswer} answerInnerClassName={styles.faqAnswerInner} openClassName={styles.faqToggleOpen} answerOpenClassName={styles.faqAnswerOpen} />
       <div className={styles.help}>
-        <div><h2>Still have a question?</h2><p>Talk to the admissions team about your course and campus.</p></div>
+        <div><h2>Still have a question?</h2><p>Talk to an admissions counsellor about your course and campus.</p></div>
         <Link className={styles.button} href="/contact/">Contact ITHS <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
       </div>
       </div>
@@ -130,6 +137,12 @@ export function BlogPage() {
 }
 
 export function WorkAtIthsPage() {
-  return <main id="main-content" className={styles.page}><PageHero label="Teach. Discover. Support." title="Work at ITHS" description="Explore how your experience could contribute to health science education, research and the student community." image="/iths-learning-02.webp" imagePosition="center 44%" /><section className={`${styles.container} ${styles.section}`} aria-labelledby="work-areas-title"><div className={styles.workFeature}><Image src="/iths-learning-02.webp" alt="ITHS academic learning and collaboration" fill sizes="(max-width: 760px) 100vw, 50vw" /><div><p className={styles.eyebrow}>Join the community</p><h2>Bring your expertise to health science education.</h2><p>ITHS welcomes conversations with people who care about teaching, research and student support.</p></div></div><h2 id="work-areas-title">Find your area of interest.</h2><p className={styles.intro}>Contact ITHS to ask about current vacancies, role requirements and the application process.</p><div className={styles.workGrid}>{[["Teaching & academic guidance","Share your subject expertise and interest in helping students learn."],["Research & laboratory work","Tell us about your scientific interests, practical experience and research background."],["Student & campus support","Explore how your experience in academic operations or student services could contribute."]].map(([title,text])=><article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div><div className={styles.application}><h2>Start a conversation.</h2><p>Include your area of interest, qualifications and relevant experience when asking about opportunities. The ITHS team can confirm current openings and how to share an application.</p><Link className={styles.button} href="/contact/?topic=careers">Enquire about opportunities <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></section></main>;
+  return <main id="main-content" className={styles.page}>
+    <PageHero label="Teach · Discover · Support" title="Work at ITHS" description="ITHS teaches courses from B.Sc to PhD in six departments, at four campuses. We welcome people who care about teaching, laboratory work and student support." image="/iths-learning-02.webp" imagePosition="center 44%" />
+    <section className={`${styles.container} ${styles.section}`} aria-labelledby="work-areas-title">
+      <h2 id="work-areas-title">Areas you can work in</h2>
+      <div className={styles.workGrid}>{[["Teaching","Share your subject knowledge with B.Sc, M.Sc and PhD students."],["Laboratory work","Support practical teaching in the laboratory."],["Student and campus support","Help with admissions, academic operations or student services."]].map(([title,text])=><article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
+      <div className={styles.application}><h2>Send us your details</h2><p>Send your CV, the area you are interested in and the campus you prefer to <a href="mailto:careers@ithsedu.in">careers@ithsedu.in</a>. Current openings, when there are any, are listed on this page.</p><p>Until the careers form is built, email is the way to apply.</p><a className={styles.button} href="mailto:careers@ithsedu.in">Email the careers team <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></a></div>
+    </section>
+  </main>;
 }
-

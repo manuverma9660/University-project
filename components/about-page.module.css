@@ -22,7 +22,7 @@
 .hero {
   position: relative;
   display: flex;
-  min-height: 560px;
+  min-height: 620px;
   align-items: center;
   overflow: hidden;
   background: #061b3a;
@@ -101,24 +101,25 @@
 .leadershipTitleRow > span:last-child { background: linear-gradient(90deg, #e31837, transparent); }
 .leadershipHeading > p { margin-top: 14px; color: #5f7189; font-size: 16px; }
 
-.leaders { display: grid; max-width: 920px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items:stretch; gap: clamp(22px, 3vw, 30px); margin-inline: auto; }
-.leader { position: relative; display: grid; min-width: 0; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "portrait" "body"; align-content: start; overflow: hidden; border: 1px solid #d9e4ef; border-radius: 26px; background: #fff; box-shadow: 0 22px 55px #08265318; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
-.leader::before { position: absolute; z-index: 5; top: 0; right: 32px; left: 32px; height: 4px; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, #e31837, #f3425b); content: ""; }
-.leader:hover { transform: translateY(-8px); border-color: #cbd9e7; box-shadow: 0 30px 68px #08265324; }
+.leaders { display: grid; max-width: 920px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: clamp(22px, 3vw, 30px); margin-inline: auto; }
+.leader { position: relative; display: grid; height: 524px; min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: 154px minmax(0, 1fr); overflow: hidden; border: 1px solid #ffffff38; border-radius: 26px; background: #061d42; box-shadow: 0 22px 55px #08265324, inset 0 0 0 1px #ffffff10; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.leader::before { display: none; }
+.leader:hover { transform: translateY(-5px); border-color: #ffffff66; box-shadow: 0 30px 68px #08265338, inset 0 0 0 1px #ffffff16; }
 
-.portrait { position: relative; isolation: isolate; grid-area: portrait; height: clamp(260px, 24vw, 300px); min-width: 0; overflow: hidden; background: radial-gradient(circle at 50% 20%, #1d4d82 0%, #082653 62%, #061f45 100%); }
+.portrait { position: relative; z-index: 1; isolation: isolate; grid-row: 2; min-width: 0; min-height: 0; overflow: hidden; background: #061d42; }
 .portrait::before,
 .portrait::after { display: none; }
-.portrait > img { z-index: 2; padding: 22px 42px 0; object-fit: contain; object-position: center bottom; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-.portrait > .badge { position: absolute; z-index: 6; top: 22px; left: 22px; padding: 9px 15px; border: 1px solid #ffffff52; border-radius: 999px; background: #ffffffef; color: #082653; font-size: 12px; font-weight: 800; letter-spacing: .03em; text-transform: none; box-shadow: 0 10px 24px #061f4540; }
-.portrait > .badge::before { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #e31837; content: ""; box-shadow: 0 0 0 3px #e3183722; }
+.portrait > img { z-index: 2; padding: 0 30px; object-fit: contain; object-position: center bottom; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 .leader:hover .portrait > img { transform: scale(1.035); }
 
-.leaderBody { display: flex; min-width: 0; min-height: 164px; grid-area: body; flex-direction: column; align-items: flex-start; justify-content: center; padding: 24px 28px 26px; background: #fff; }
-.leaderBody h3 { color: #082653; font-size: clamp(24px, 2.3vw, 31px); line-height: 1.15; letter-spacing: -.035em; }
-.leaderBody .role { position: relative; margin: 10px 0 0; padding-left: 14px; color: #e31837; font-size: 14px; font-weight: 800; line-height: 1.4; }
-.leaderBody .role::before { position: absolute; top: 2px; bottom: 2px; left: 0; width: 3px; border-radius: 99px; background: #e31837; content: ""; }
+.leaderBody { position: relative; z-index: 3; display: flex; min-width: 0; grid-row: 1; flex-direction: column; align-items: flex-start; justify-content: center; padding: 18px 30px 10px; background: #061d42; }
+.leaderBody h3 { color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: clamp(23px, 2.1vw, 29px); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
+.leaderDivider { width: 76px; height: 4px; margin-top: 14px; border-radius: 99px; background: #a2d2e8; }
+.leaderBadge { display: inline-flex; min-height: 38px; align-items: center; gap: 10px; margin-top: 13px; padding: 5px 15px 5px 12px; border: 1px solid #ffffffc9; border-radius: 999px; background: #061d4240; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .01em; }
+.leaderBadge svg { width: 24px; height: 24px; flex: 0 0 24px; padding: 3px; border-right: 1px solid #ffffff80; fill: currentColor; }
 .profileLink { display: inline-flex; min-height: 44px; align-items: center; gap: 12px; margin-top: 18px; padding: 6px 8px 6px 16px; border-radius: 999px; background: #082653; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; box-shadow: 0 9px 20px #08265324; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+.leaderBody .profileLink { min-height: 23px; gap: 7px; margin-top: 5px; padding: 0; background: transparent; font-size: 11px; box-shadow: none; }
+.leaderBody .profileLink span { width: 19px; height: 19px; background: #ffffff24; }
 .profileLink span { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; background: #e31837; color: #fff; transition: transform .25s ease, background .25s ease; }
 .profileLink:hover { transform: translateY(-2px); background: #061f45; box-shadow: 0 12px 26px #08265335; }
 .profileLink:hover span { transform: translateX(3px); background: #f02a49; }
@@ -130,8 +131,8 @@
 
 @media (max-width: 900px) {
   .leaders { gap: 22px; }
-  .portrait { height: 280px; }
-  .leaderBody { padding: 24px; }
+  .leader { height: 500px; grid-template-rows: 150px minmax(0, 1fr); }
+  .leaderBody { padding-inline: 24px; }
 }
 
 @media (max-width: 760px) {
@@ -140,8 +141,8 @@
   .leadershipTitleRow h2 { font-size: clamp(34px, 10vw, 46px); }
   .leadershipTitleRow > span { width: clamp(28px, 9vw, 52px); }
   .leaders { max-width: 560px; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .portrait { height: 270px; }
-  .leaderBody { min-height: 0; padding: 24px; }
+  .leader { width: 100%; max-width: 450px; height: 500px; grid-template-rows: 150px minmax(0, 1fr); justify-self: center; }
+  .leaderBody { padding-inline: 24px; }
   .leadershipActions { margin-top: 30px; }
 }
 
@@ -225,7 +226,7 @@
 
 @media (max-width: 760px) {
   .container { width: calc(100% - 40px); }
-  .hero { min-height: 460px; margin-bottom:0; border:0; outline:0; box-shadow:none; align-items: flex-start; }
+  .hero { min-height: 520px; margin-bottom:0; border:0; outline:0; box-shadow:none; align-items: flex-start; }
   .hero::before,.hero::after { display:none; }
   .heroImage img { object-position: 62% 50%; }
   .heroImage::after { background: linear-gradient(90deg, #10063fcf 0%, #10063fa3 55%, #10063f66 100%); }
@@ -251,7 +252,7 @@
 
 @media (max-width: 480px) {
   .container { width: calc(100% - 32px); }
-  .hero { min-height: 460px; }
+  .hero { min-height: 520px; }
   .heroContent { width: calc(100% - 32px); padding: 100px 0 48px; }
   .hero h1 { font-size: 46px; }
   .heroImage { min-height: 230px; }

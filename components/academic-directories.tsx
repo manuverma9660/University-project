@@ -33,7 +33,7 @@ export function ProgrammeDirectory({ href }: { href: string }) {
 
 export function CampusDirectory() {
   return <div className="campus-grid">
-    {campuses.map((campus, index) => <Link href={campus.href} className="campus-card" key={campus.href}>
+    {campuses.filter(campus => campus.href !== "/campuses/vaishali/" && campus.href !== "/campuses/hazaribagh/").map((campus, index) => <Link href={campus.href} className="campus-card" key={campus.href}>
       <div className="campus-directory-photo"><Image src={campus.image} alt={`${campus.partner} campus`} fill sizes="(max-width: 760px) 90vw, 33vw" /></div>
       <span className="directory-number">CAMPUS 0{index + 1}</span>{campus.status && <span className="content-pending">{campus.status}</span>}
       <h2>{campus.title}</h2><p>{campus.location}</p><strong>In collaboration with</strong><div className="campus-directory-logo"><Image src={campus.logo} alt={`${campus.partner} logo`} width={170} height={65} /></div><p>{campus.partner}</p><b>Explore campus <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></b>
@@ -77,13 +77,37 @@ export function LeadershipProfiles({ variant = "cards" }: { variant?: "cards" | 
         <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/about/">About ITHS</Link><span aria-hidden="true">/</span><span aria-current="page">Leadership</span>
       </nav>
       <h1>Leadership</h1>
-      <p>ITHS is led by its Founder & Director, Ms. Jyoti Garhewal, and its Director, Prof. Pulakes Purkait.</p>
+      <p>ITHS is led by its Founder & Director, Ms. Jyoti Garhewal, and its Co-Founder & Director, Prof. Pulakes Purkait.</p>
     </header>}
-    {leadership.map((person, index) => <article className={showcase ? `leadership-showcase-card leadership-showcase-card-${index + 1}` : "leadership-profile"} key={person.name}>
-      <div className="leadership-photo-wrap"><img className="leadership-profile-photo" src={showcase ? (person.title === "Founder" ? "/home/founder.png" : "/home/director.webp") : person.image} alt={person.name} /><span className="leadership-badge">{person.badge}</span></div>
-      <div className={showcase ? "leadership-showcase-content" : "leadership-profile-content"}><h2>{person.name}</h2><span className="leadership-role">{person.badge}</span>
-        {!showcase && person.description && <p>{person.description}</p>}
-      </div>
-    </article>)}
+    {leadership.map((person, index) => <LeadershipCard key={person.name} person={person} index={index} showcase={showcase} />)}
   </div>;
+}
+
+function LeadershipCard({ person, index, showcase }: { person: (typeof leadership)[number]; index: number; showcase: boolean }) {
+  if (!showcase) {
+    return <article className="leadership-profile">
+      <div className="leadership-photo-wrap"><img className="leadership-profile-photo" src={person.image} alt={person.name} /><span className="leadership-badge">{person.badge}</span></div>
+      <div className="leadership-profile-content"><h2>{person.name}</h2><span className="leadership-role">{person.badge}</span>{person.description && <p>{person.description}</p>}</div>
+    </article>;
+  }
+
+  return <article className={`leadership-showcase-card leadership-showcase-card-${index + 1}`}>
+    <div className="leadership-card-copy">
+      <h2>{person.name}</h2>
+      <span className="leadership-card-divider" aria-hidden="true" />
+      <span className="leadership-card-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4" /><path d="M5.5 21v-2.2A5.8 5.8 0 0 1 11.3 13h1.4a5.8 5.8 0 0 1 5.8 5.8V21" /></svg>
+        <span>{person.badge}</span>
+      </span>
+      <p className="leadership-card-summary">{person.description}</p>
+      <Link className="leadership-card-message-link" href={person.href}>Read {person.title === "Founder" ? "her" : "his"} message <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+    </div>
+    <div className="leadership-photo-wrap">
+      <img className="leadership-profile-photo" src={person.image} alt={person.name} />
+    </div>
+    <svg className="leadership-card-wave" viewBox="0 0 440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M-24 70C55 46 124 45 190 72C275 106 360 80 464 23" />
+      <path d="M-24 78C64 56 132 58 198 83C280 113 366 90 464 39" />
+    </svg>
+  </article>;
 }

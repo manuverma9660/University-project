@@ -29,7 +29,7 @@ const aboutQuestions = [
   {
     question: "Who leads ITHS?",
     answer:
-      "ITHS is led by Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Director.",
+      "ITHS is led by Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Co-Founder & Director.",
   },
 ];
 
@@ -48,10 +48,10 @@ const aboutStructuredData = {
     logo: "https://ithsedu.in/iths-logo.webp",
     foundingDate: "2023",
     telephone: "+91-7696614978",
-    founder: {
-      "@type": "Person",
-      name: "Jyoti Garhewal",
-    },
+    founder: [
+      { "@type": "Person", name: "Jyoti Garhewal" },
+      { "@type": "Person", name: "Pulakes Purkait" },
+    ],
   },
 };
 
@@ -109,22 +109,57 @@ export function AboutPage() {
             <h2 id="about-leadership-title">Leadership</h2>
             <span aria-hidden="true" />
           </div>
-          <p>ITHS is led by its Founder &amp; Director and its Director.</p>
+          <p>ITHS is led by its Founder &amp; Director and its Co-Founder &amp; Director.</p>
         </div>
         <div className={styles.leaders}>
           {leadership.map(person => <article className={styles.leader} key={person.name}>
-            <div className={styles.portrait}>
-              <span className={styles.badge}>{person.badge}</span>
-              <Image src={person.image} alt={`${person.name}, ${person.badge}`} fill sizes="(max-width: 760px) 90vw, 450px" />
-            </div>
             <div className={styles.leaderBody}>
               <h3>{person.name}</h3>
-              <p className={styles.role}>{person.badge}</p>
+              <span className={styles.leaderDivider} aria-hidden="true" />
+              <span className={styles.leaderBadge}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4" /><path d="M5.5 21v-2.2A5.8 5.8 0 0 1 11.3 13h1.4a5.8 5.8 0 0 1 5.8 5.8V21" /></svg>
+                {person.badge}
+              </span>
+              <Link className={styles.profileLink} href={person.href}>Read {person.title === "Founder" ? "her" : "his"} message <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+            </div>
+            <div className={styles.portrait}>
+              <Image src={person.image} alt={`${person.name}, ${person.badge}`} fill sizes="(max-width: 760px) 90vw, 450px" />
             </div>
           </article>)}
         </div>
         <div className={styles.leadershipActions}>
           <Link className={styles.inlineLink} href="/about/leadership/">Meet our leadership <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+        </div>
+      </div>
+    </section>
+
+    <section className={`${styles.section} ${styles.purposeSection}`} aria-labelledby="about-purpose-title">
+      <div className={styles.container}>
+        <div className={styles.sectionHead}>
+          <span className={styles.badge}>Our purpose</span>
+          <h2 id="about-purpose-title">Why ITHS teaches</h2>
+        </div>
+        <div className={styles.purposeGrid}>
+          <article className={styles.purposeCard}><h3>Our mission</h3><p>To teach the laboratory science behind human health, from B.Sc to PhD, in collaboration with partner universities, and to give students clear information on courses, eligibility and campuses before they apply.</p></article>
+          <article className={styles.purposeCard}><h3>Our vision</h3><p>Graduates who understand how laboratory science serves human health, who work with care and accuracy, and who know the routes open to them into further study, research and laboratory work.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section className={styles.section} aria-labelledby="about-values-title">
+      <div className={styles.container}>
+        <div className={styles.sectionHead}>
+          <span className={styles.badge}>What we stand for</span>
+          <h2 id="about-values-title">Our values</h2>
+        </div>
+        <div className={styles.valuesGrid}>
+          {[
+            ["Honesty", "We tell students and parents what is confirmed, and we say plainly what is not confirmed yet."],
+            ["Careful science", "We teach accuracy, patience and careful work at the laboratory bench."],
+            ["Clear advice", "An admissions counsellor answers questions about courses, eligibility and campus choice."],
+            ["Respect for people", "Health science is about people, so we teach it with respect."],
+            ["Partnership", "We teach in collaboration with partner universities; the university at each campus awards the degree or diploma."],
+          ].map(([title, description]) => <article className={styles.valueCard} key={title}><h3>{title}</h3><p>{description}</p></article>)}
         </div>
       </div>
     </section>

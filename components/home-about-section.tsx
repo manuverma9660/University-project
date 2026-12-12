@@ -8,13 +8,11 @@ export function HomeAboutSection() {
   return <section className={styles.section} id="about" aria-labelledby="home-about-title">
     <div className={`container ${styles.layout}`}>
       <div className={styles.copy}>
-        <p className={styles.eyebrow}><span aria-hidden="true" />ABOUT ITHS</p>
-        <h2 id="home-about-title">Where laboratory science meets <span>health care.</span></h2>
-        <p className={styles.lead}>A closer look at science.<br />A clearer path to your future.</p>
-        <p>At ITHS you learn how embryos develop, how cancer grows, how our genes shape the way the body uses food, and how stem cells and the nervous system work.</p>
-        <p>ITHS began in 2023. Teaching joins classroom study with laboratory practice across six departments.</p>
-        <ul className={styles.features} aria-label="Our approach"><li>Specialist departments</li><li>Laboratory practice</li><li>University partners</li></ul>
-        <div className={styles.actions}><Link className={styles.primary} href="/about/">About ITHS <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><Link className={styles.secondary} href="/partnerships/university-partners/">How degrees are awarded <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link></div>
+        <p className={styles.eyebrow}><span aria-hidden="true" />EXPLORE YOUR FIELD</p>
+        <h2 id="home-about-title">Find the science that interests you.</h2>
+        <p className={styles.lead}>Explore six fields, from clinical embryology and cancer biology to neuroscience.</p>
+        <p>Compare courses by subject, level and campus before you apply.</p>
+        <div className={styles.actions}><Link className={styles.primary} href="/academics/">Explore departments <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><Link className={styles.secondary} href="/partnerships/university-partners/">How degrees are awarded <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link></div>
       </div>
       <div className={styles.visual}>
         <figure className={styles.photo}>
@@ -22,7 +20,6 @@ export function HomeAboutSection() {
           <figcaption><span className={styles.photoMark} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M10 2v7m4-7v7M8 2h8M10 9a7 7 0 1 0 4 0M7 16h10" /></svg></span><span>From classroom<br /><strong>to laboratory.</strong></span></figcaption>
           <Link className={styles.galleryLink} href="/about/labs/" aria-label="Explore ITHS laboratories"><SiteIcon name="arrowUpRight" /></Link>
         </figure>
-        <aside className={styles.note} aria-label="Our purpose and degree awards"><div><p className={styles.kicker}>OUR PURPOSE</p><h3>Learn. Discover. Apply.</h3><p className={styles.degreeNote}>ITHS is an institute. Degrees and diplomas are awarded by the partner university of each campus.</p></div></aside>
       </div>
     </div>
   </section>;

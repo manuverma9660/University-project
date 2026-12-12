@@ -2,7 +2,7 @@ import { SiteIcon, type SiteIconName } from "@/components/site-icon";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
-import { AdmissionEnquiryForm } from "@/components/enquiry-form";
+import { HomeEnquiryForm } from "@/components/home-enquiry-form";
 import { ApplyLandingPage } from "@/components/apply-landing-page";
 import { IthsSetLandingPage } from "@/components/iths-set-page";
 import { courseCatalogue } from "@/lib/course-catalogue";
@@ -136,9 +136,11 @@ export function ApplicationPage() {
 }
 
 export function AdmissionEnquiryPage() {
-  return <main id="main-content" className={styles.page}><Hero eyebrow="Admissions help" title="Let’s plan your next step" intro="Ask about course fit, eligibility, fees, scholarships, dates or campus options. Share your qualification and programme of interest so admissions can guide you." image="/admissions/admissions-hero.png" /><section className={styles.formSection}><div className={styles.container}><div><p className={styles.eyebrow}>Get in touch</p><h2>Share your question</h2><p>Tell us what you would like to study and where you hope to study. The admissions team can help you understand the next step.</p><div className={styles.enquiryContactCards}><a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}><span><SiteIcon name="phone" /></span><span><small>Call admissions</small><strong>{siteConfig.admissionsPhone}</strong></span></a><a href={admissionsGmailHref} target="_blank" rel="noopener noreferrer"><span><SiteIcon name="mail" /></span><span><small>Email admissions</small><strong>{siteConfig.admissionsEmail}</strong></span></a></div><p className={styles.formNote}>Your enquiry is saved in ITHS records for the admissions team to review.</p></div><AdmissionEnquiryForm /></div></section></main>;
+  return <main id="main-content" className={styles.page}>
+    <section className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>Admissions help</p><h1>Send an enquiry</h1><p>Ask about courses, eligibility, fees, ITHS-SET scholarships or campuses. Tell us what you would like to study and where, and an admissions counsellor will call you back.</p><div className={styles.enquireActions}><Link href="/apply/">Apply online <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><Link href="/contact/">Contact admissions</Link></div></header></div></section>
+    <section className={styles.formSection}><div className={styles.container}><HomeEnquiryForm variant="enquire" /></div></section>
+  </main>;
 }
-
 export function IthsSetPage() {
   return <IthsSetLandingPage />;
 }

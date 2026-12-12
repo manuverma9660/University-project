@@ -44,8 +44,6 @@ const lookup = (href: string) => allRoutePages.find(page => page.href === href);
 
 function pageCopy(href: string, title: string) {
   const copy: Record<string, { intro: string; points: string[] }> = {
-    "/about/founder-message/": { intro: "Ms. Jyoti Garhewal is Founder & Director of the Institute of Translational Health Science (ITHS).", points: ["Approved profile and message will be published once confirmed (D-019)."] },
-    "/about/director-message/": { intro: "Prof. Pulakes Purkait is Director of the Institute of Translational Health Science (ITHS).", points: ["Approved profile and message will be published once confirmed (D-019)."] },
     "/about/labs/": { intro: "ITHS courses are taught in the laboratory as well as the classroom. Mohali, Hoshiarpur and Shimla Hills list labs, a library and a computer lab among their facilities. Facilities differ by campus.", points: ["Call the campus or the admission helpline on +91 76966 14978 to ask about lab facilities for your course."] },
     "/about/approvals-and-recognition/": { intro: "ITHS delivers programmes in association with six university partners. Confirm the awarding university and recognition status for your specific programme and campus before applying.", points: ["Check the programme and campus combination", "Ask admissions for current recognition and awarding-body documentation"] },
     "/about/awards-and-recognitions/": { intro: "ITHS highlights its specialist teaching, research activity, and university partnerships. Recognition claims should be reviewed against the issuing body and the specific programme or campus.", points: ["Request the relevant award or recognition details from ITHS", "University recognition and programme approval can vary by course"] },
@@ -82,8 +80,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (href.startsWith("/research/") && !isResearchPageAvailable(href, navigationPublication)) notFound();
   if (href === "/programs/") return { title: { absolute: "Departments and Courses: B.Sc to PhD | ITHS" }, description: pageDescriptions["/departments/"], alternates: { canonical: "https://ithsedu.in/departments/" } };
   const canonicalTitles: Record<string, string> = {
+    "/contact/": "Contact ITHS: Admission Helpline and Campuses",
+    "/enquire/": "Send an Enquiry to ITHS Admissions",
+    "/faqs/": "ITHS FAQs: Courses, Admissions, ITHS-SET, Hostels",
+    "/academics/": "ITHS Departments and Courses: B.Sc to PhD",
+    "/programmes/undergraduate/": "B.Sc Courses at ITHS: Five Departments",
+    "/programmes/postgraduate/": "M.Sc Courses at ITHS: Six Departments",
+    "/programmes/pg-diploma/": "PG Diploma Courses at ITHS",
+    "/programmes/doctoral/": "PhD Courses at ITHS: Six Departments",
+    "/campus-life/": "Life at ITHS: Labs, Hostels and Campus Life",
+    "/work-at-iths/": "Work at ITHS: Teaching and Laboratory Roles",
+    "/research/": "Research at ITHS: PhD in Six Departments",
     "/about/": "About ITHS: Institute of Translational Health Science",
     "/about/leadership/": "Leadership at ITHS",
+    "/about/founder-message/": "A message from the ITHS Founder",
+    "/about/director-message/": "A message from the ITHS Co-Founder",
     "/about/labs/": "Laboratories at ITHS",
     "/partnerships/": "ITHS Partner Universities",
     "/partnerships/university-partners/": "ITHS Partner Universities",
@@ -96,7 +107,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "/departments/neuroscience/": "M.Sc and PhD Neuroscience | ITHS",
   };
   const seoDescriptions: Record<string, string> = {
-    "/about/leadership/": "The leadership of the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Director.",
+    "/contact/": "Call or WhatsApp ITHS admissions on +91 76966 14978, Monday to Saturday. Addresses and phone numbers for Mohali, Hoshiarpur, Shimla Hills and Bhopal.",
+    "/enquire/": "Send an enquiry to ITHS admissions about courses, eligibility, fees, ITHS-SET scholarships or campuses. An admissions counsellor will call you back.",
+    "/faqs/": "Answers to common questions about ITHS: courses, who can apply, entrance tests, ITHS-SET scholarships, who awards the degree, hostels and fees.",
+    "/academics/": "Six departments at ITHS, from clinical embryology to neuroscience: the levels each one teaches, the campuses and the university that awards the degree.",
+    "/programmes/undergraduate/": "B.Sc courses at ITHS after Class 12 with PCB: clinical embryology, cancer biology, stem cell, nutrigenetics and molecular medicine. No entrance test.",
+    "/programmes/postgraduate/": "M.Sc courses at ITHS in six departments, from clinical embryology to neuroscience. Two years, after a related bachelor's degree, with no entrance test.",
+    "/programmes/pg-diploma/": "PG Diplomas at ITHS in Clinical Embryology & ART and in Nutrigenetics & Dietetics, after a related bachelor's degree. The partner university awards them.",
+    "/programmes/doctoral/": "PhD at ITHS in six departments, at Mohali and, for Clinical Embryology & ART, at Bhopal. Admission includes an entrance test and an interview.",
+    "/campus-life/": "Student life at ITHS: laboratory learning, hostels, libraries and sports. Facilities differ by campus; each campus page lists what its campus offers.",
+    "/work-at-iths/": "Work at the Institute of Translational Health Science (ITHS): teaching, laboratory and student support roles. Send your details to the ITHS careers team.",
+    "/research/": "Research at ITHS: PhD study in six departments at Mohali, with Rayat Bahra University, and in Clinical Embryology & ART at Bhopal. How admission works.",
+    "/about/leadership/": "The leadership of the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Co-Founder & Director.",
+    "/about/founder-message/": "A message from Ms. Jyoti Garhewal, Founder & Director of the Institute of Translational Health Science (ITHS), to students and their families.",
+    "/about/director-message/": "A message from Prof. Pulakes Purkait, Co-Founder & Director of the Institute of Translational Health Science (ITHS), to students joining ITHS.",
   };
   if (canonicalTitles[href]) return { title: { absolute: canonicalTitles[href] }, description: seoDescriptions[href] ?? pageDescriptions[href], alternates: { canonical: `https://ithsedu.in${href}` } };
   const page = lookup(href);
@@ -156,6 +180,7 @@ function EventsOverview() {
 export default async function ContentPage({ params }: Props) {
   const { slug } = await params;
   const href = getCourseDestination(normalizedPath(slug));
+  if (href === "/campuses/vaishali/" || href === "/campuses/hazaribagh/") notFound();
   if (href === "/departments/") return <DepartmentDirectoryPage />;
   if (departmentByPath[href]) return <DepartmentPage department={departmentByPath[href]} />;
   const page = lookup(href);
@@ -235,7 +260,7 @@ export default async function ContentPage({ params }: Props) {
       {isCancerBiologyPage ? <CancerBiologyPage /> : null}{isMolecularMedicinePage ? <MolecularMedicinePage /> : null}{isClinicalEmbryologyPage ? <ClinicalEmbryologyPage /> : null}{isNutrigeneticsPage ? <NutrigeneticsPage /> : null}{isStemCellPage ? <StemCellPage /> : null}{isNeurosciencePage ? <NeurosciencePage /> : null}{isBtechPage ? <BtechTissueEngineeringPage /> : null}
       {href === "/about/leadership/" ? <LeadershipProfiles variant="showcase" /> : null}
       {href === "/partnerships/" || href === "/partnerships/university-partners/" ? <UniversityPartnersSection /> : null}
-      {leader ? <><div className="leader-profile-heading"><nav className="leader-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/about/">About ITHS</Link><span aria-hidden="true">/</span><span aria-current="page">{page.title}</span></nav><p className="eyebrow">ITHS leadership</p><h1>{page.title}</h1><p>Learn about the leader guiding ITHS and the institute&apos;s academic community.</p></div><div className="leader-message"><img src={leader.image} alt={leader.name} /><div><p className="eyebrow">{leader.badge}</p><h2>{leader.name}</h2>{leader.description ? <p>{leader.description}</p> : <p>Profile and message in approved wording will be added once confirmed.</p>}{leader.credentials.length > 0 && <ul className="profile-credentials">{leader.credentials.map(item => <li key={item}>{item}</li>)}</ul>}{leader.quote && <blockquote>{leader.quote}</blockquote>}</div></div><p>Explore more about ITHS leadership and its academic community.</p><Link className="text-link" href="/about/leadership/">Meet ITHS leadership <span><SiteIcon name="arrowRight" /></span></Link></> : null}
+      {leader ? <><div className="leader-profile-heading"><nav className="leader-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/about/">About ITHS</Link><span aria-hidden="true">/</span><span aria-current="page">{page.title}</span></nav><p className="eyebrow">ITHS leadership</p><h1>{href === "/about/founder-message/" ? "A message from our Founder" : "A message from our Co-Founder"}</h1></div><div className="leader-message"><img src={leader.image} alt={leader.name} /><div><p className="eyebrow">{leader.badge}</p><h2>{leader.name}</h2>{leader.description && <p>{leader.description}</p>}<p>{leader.message}</p><p><strong>Signed: {leader.name}, {leader.badge}, ITHS</strong></p></div></div><p>Related pages: <Link href="/about/">About ITHS</Link> · <Link href="/about/labs/">Labs</Link> · <Link href="/partnerships/university-partners/">Partner universities</Link></p></> : null}
       {href === "/about/faculty/" ? <><p className="eyebrow">Faculty</p><h2>Meet our academic community.</h2><p>Faculty profiles and department appointments will be added as ITHS provides approved details.</p><div className="content-notice"><strong>Faculty directory in preparation</strong><p>Department and faculty profiles will be published after ITHS confirms the names, roles, and approved biographies.</p></div><Link className="text-link" href="/academics/">Explore academic departments <span><SiteIcon name="arrowRight" /></span></Link></> : null}
       {href === "/admissions/" ? <><p className="eyebrow">Admissions · 2027-28</p><h2>Plan your application.</h2><p>Review programme options, entry requirements, campuses, and the application steps for the 2027-28 admissions cycle. Requirements and availability can vary by programme and campus.</p><div className="admissions-link-grid">{[["Courses after 10+2", "/admissions/courses-after-12th/"], ["Courses after graduation", "/admissions/courses-after-graduation/"], ["Eligibility", "/admissions/eligibility/"], ["How to apply", "/admissions/how-to-apply/"], ["Important dates", "/admissions/important-dates/"], ["Scholarships and ITHS-SET", "/admissions/scholarships-iths-set/"], ["ITHS-SET", "/iths-set/"], ["Ask admissions", "/enquire/"]].map(([label, link]) => <Link href={link} key={link}>{label}<span><SiteIcon name="arrowUpRight" /></span></Link>)}</div><div className="content-notice"><strong>Need help choosing?</strong><p>Send your programme, study level, and preferred campus to the admissions team.</p><Link className="text-link" href="/enquire/">Start an enquiry <span><SiteIcon name="arrowRight" /></span></Link></div><p className="admission-contact-note">Admissions helpline: <a href="tel:+917696614978">+91 76966 14978</a> · <a href={admissionsGmailHref} target="_blank" rel="noopener noreferrer">{siteConfig.admissionsEmail}</a></p></> : null}
       {href === "/placed-students/" ? <PlacedStudentsDirectory /> : null}
